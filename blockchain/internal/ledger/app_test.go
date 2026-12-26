@@ -100,6 +100,43 @@ func accept(t *testing.T, s State, n int) State {
 	}
 	return next
 }
+func TestTargetRounds(t *testing.T) {
+	for _, tc := range []struct {
+		target int
+		valid  bool
+	}{
+		{0, false}, {1, true}, {50, true}, {51, true}, {100, true}, {101, false},
+	} {
+		t.Run(fmt.Sprint(tc.target), func(t *testing.T) {
+			initial := fresh()
+			m := tx(0)
+			m["payload"].(Object)["target_rounds"] = tc.target
+			next, why := initial.Apply(signed(m), 1)
+			if !tc.valid {
+				if why != "initial" || !bytes.Equal(next.AppHash(), initial.AppHash()) {
+					t.Fatalf("invalid target changed state or returned %q", why)
+				}
+				return
+			}
+			if why != "" || len(next.Events) != 1 {
+				t.Fatalf("expected one initialization, got %q", why)
+			}
+			payload := next.Events[0]["tx"].(Object)["payload"].(Object)
+			if num(payload, "target_rounds") != int64(tc.target) {
+				t.Fatal("accepted target was altered")
+			}
+			if tc.target == 1 {
+				last := accept(t, next, 1)
+				before := last.AppHash()
+				beyond, reason := last.Apply(signed(tx(2)), 3)
+				if reason != "target" || !bytes.Equal(beyond.AppHash(), before) {
+					t.Fatalf("round beyond target changed state or returned %q", reason)
+				}
+			}
+		})
+	}
+}
+
 func TestRules(t *testing.T) {
 	s := accept(t, fresh(), 0)
 	tests := []struct {

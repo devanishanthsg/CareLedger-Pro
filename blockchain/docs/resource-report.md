@@ -41,3 +41,15 @@ Windows FileStandardInfo allocation sizes for files, excluding directory metadat
 | Inspect | 0.563 | 36,438,016 | 36,438,016 | 0.21875 |
 
 CPU times include user and kernel time for the embedded process. Startup includes readiness polling. These single runs are development observations only.
+
+## N09-A-R1 offline regression
+
+Reused the installed toolchain, caches, virtual environment and chain. No new dependencies or paid services. Measurements include Git and ignored files. The final row precedes the documentation commit.
+
+| Checkpoint | Project allocated bytes | Go build cache bytes | Chain home bytes |
+|---|---:|---:|---:|
+| Before regression | 1,087,106,592 | 301,360,968 | 294,272 |
+| After tests and rebuild | 1,091,964,576 | 306,214,856 | 294,272 |
+| After retained-chain inspection | 1,092,013,288 | 306,214,856 | 342,984 |
+
+Net growth was 4,906,696 bytes. The project used 1,092.01 MB, with 1,050.93 MB above the pre-N09-A baseline. This stayed below the 1,550 MB review threshold and the 3,000 MB project preference at these checkpoints. Free storage after inspection was 80.34 GB on C and 113.67 GB on D, above the 1 GB reserve on each. These observations do not establish continuous peaks.

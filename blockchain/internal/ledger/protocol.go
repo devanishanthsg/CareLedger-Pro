@@ -90,7 +90,10 @@ func (s State) Apply(raw []byte, height int64) (State, string) {
 	var model string
 	switch kind {
 	case Init:
-		if !fields(p, "session_id initial_model_id model_version model_hash feature_contract_hash training_config_hash required_participants target_rounds model_format_version") || num(p, "model_version") != 0 || num(p, "model_format_version") != 1 || num(p, "required_participants") != 3 || num(p, "target_rounds") < 1 || num(p, "target_rounds") > 50 {
+		rounds := num(p, "target_rounds")
+		if !fields(p, "session_id initial_model_id model_version model_hash feature_contract_hash training_config_hash required_participants target_rounds model_format_version") ||
+			num(p, "model_version") != 0 || num(p, "model_format_version") != 1 ||
+			num(p, "required_participants") != 3 || rounds < 1 || rounds > 100 {
 			return s, "initial"
 		}
 		model = str(p, "initial_model_id")

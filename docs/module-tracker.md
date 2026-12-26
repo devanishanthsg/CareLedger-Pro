@@ -15,7 +15,7 @@ All 30 individual implementation modules are unstarted.
 | N06 | Role-based access control | NOT_STARTED |
 | N07 | Hospital management | NOT_STARTED |
 | N08 | Federated training orchestration | NOT_STARTED |
-| N09 | CometBFT blockchain network | N09-A single-validator [feasibility verified](../blockchain/docs/feasibility.md), Monish review pending. Go 1.26.12 and embedded CometBFT v0.38.27. Six Go test groups and five Python tests passed. Three synthetic commitments, seven live rejections and graceful recovery verified. About 1,046 MB attributable at checkpoints. N09-B four-validator quorum and recovery remain open. |
+| N09 | CometBFT blockchain network | N09-A single-validator [feasibility verified](../blockchain/docs/feasibility.md), Monish review pending. Go 1.26.12 and embedded CometBFT v0.38.27. Original experiment recorded three synthetic commitments, seven live rejections and graceful recovery. R1 aligned targets to 1–100, passed seven Go groups and five Python tests and rechecked all three commitments. About 1,051 MB attributable. N09-B four-validator quorum and recovery remain open. |
 | N10 | Blockchain transaction management | NOT_STARTED |
 | N11 | Merkle tree system | NOT_STARTED |
 | N12 | Model integrity verification | NOT_STARTED |
