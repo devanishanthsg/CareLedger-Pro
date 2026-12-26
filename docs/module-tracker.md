@@ -8,7 +8,7 @@ All 30 individual implementation modules are unstarted.
 | ID | Module | Status |
 |---|---|---|
 | N01 | Backend architecture | NOT_STARTED |
-| N02 | Database design | NOT_STARTED |
+| N02 | Database design | DESIGN COMPLETE — Monish review pending. Nishanth owns the [reference DDL, ERDs, dictionary, transactions, indexes, estimates and test plan](../database/README.md). Static structure and documentation checks passed for 23 tables. C-FIX-03 physical design only. Shared ML, ledger and recovery decisions open. MySQL execution, migrations and runtime verification pending N03. |
 | N03 | Database integration | NOT_STARTED |
 | N04 | REST API development | NOT_STARTED |
 | N05 | Authentication | NOT_STARTED |
