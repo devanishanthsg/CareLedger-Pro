@@ -171,6 +171,8 @@ CREATE TABLE round_participants (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
 
 -- Only accepted contributions, with context inherited from the attempt.
+-- T07 must validate exact CLM1 length and the approved profile count before insert.
+-- Separate uniqueness per hospital and per submission protects all frozen inputs.
 CREATE TABLE model_updates (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     public_id BINARY(16) NOT NULL,
@@ -187,14 +189,16 @@ CREATE TABLE model_updates (
     PRIMARY KEY (id),
     CONSTRAINT uq_update_public UNIQUE (public_id),
     CONSTRAINT uq_update_slot UNIQUE (round_id, hospital_id),
+    CONSTRAINT uq_update_submission UNIQUE (round_id, submission_id),
     CONSTRAINT uq_update_round UNIQUE (round_id, id),
     KEY ix_update_actor (submitted_by),
     CONSTRAINT fk_update_slot FOREIGN KEY (round_id, hospital_id) REFERENCES round_participants (round_id, hospital_id),
     CONSTRAINT fk_update_actor FOREIGN KEY (submitted_by) REFERENCES users (id),
-    CONSTRAINT ck_update_size CHECK (artifact_bytes BETWEEN 1 AND 1048576 AND sample_count BETWEEN 1 AND 10000000)
+    CONSTRAINT ck_update_size CHECK (artifact_bytes BETWEEN 1 AND 16384 AND sample_count BETWEEN 1 AND 10000000)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
 
 -- Immutable model lineage with gated distribution.
+-- Apply the same CLM1 validation to initial models and every successor.
 CREATE TABLE global_models (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     public_id BINARY(16) NOT NULL,
@@ -220,7 +224,7 @@ CREATE TABLE global_models (
     CONSTRAINT fk_model_session FOREIGN KEY (session_id) REFERENCES training_sessions (id),
     CONSTRAINT fk_model_round FOREIGN KEY (session_id, producing_round_id) REFERENCES training_rounds (session_id, id),
     CONSTRAINT ck_model_origin CHECK ((model_version = 0 AND producing_round_id IS NULL) OR (model_version > 0 AND producing_round_id IS NOT NULL)),
-    CONSTRAINT ck_model_size CHECK (artifact_bytes BETWEEN 1 AND 1048576),
+    CONSTRAINT ck_model_size CHECK (artifact_bytes BETWEEN 1 AND 16384),
     CONSTRAINT ck_model_state CHECK (model_state IN ('CANDIDATE', 'PENDING_LEDGER_COMMIT', 'COMMITTED', 'AVAILABLE', 'QUARANTINED', 'FAILED', 'RETIRED')),
     CONSTRAINT ck_model_verification CHECK (verification_state IN ('UNCHECKED', 'VERIFIED', 'MISMATCH', 'MISSING')),
     CONSTRAINT ck_model_verified CHECK (model_state <> 'AVAILABLE' OR (verification_state = 'VERIFIED' AND verified_at IS NOT NULL))
@@ -378,18 +382,21 @@ CREATE TABLE blockchain_signers (
     state_version BIGINT UNSIGNED NOT NULL DEFAULT 1,
     updated_at DATETIME(6) NOT NULL,
     PRIMARY KEY (chain_id, signer_id),
+    CONSTRAINT ck_signer_ids CHECK (CHAR_LENGTH(chain_id) BETWEEN 1 AND 64 AND OCTET_LENGTH(chain_id) = CHAR_LENGTH(chain_id) AND CHAR_LENGTH(signer_id) BETWEEN 1 AND 64 AND OCTET_LENGTH(signer_id) = CHAR_LENGTH(signer_id)),
     CONSTRAINT ck_signer_state CHECK (recovery_state IN ('READY', 'RESERVED', 'UNKNOWN', 'HALTED')),
+    CONSTRAINT ck_signer_range CHECK (last_confirmed <= 9007199254740991 AND (pending_sequence IS NULL OR pending_sequence BETWEEN 1 AND 9007199254740991)),
     CONSTRAINT ck_signer_slot CHECK ((recovery_state = 'READY' AND pending_sequence IS NULL) OR (recovery_state IN ('RESERVED', 'UNKNOWN', 'HALTED') AND pending_sequence IS NOT NULL AND pending_sequence = last_confirmed + 1))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
 
 -- Source of immutable logical ledger intent and delivery state.
+-- Payload capacity alone cannot guarantee that the entire signed v1 envelope fits.
 CREATE TABLE outbox_events (
     chain_id VARCHAR(64) NOT NULL,
     event_id BINARY(16) NOT NULL,
     event_type VARCHAR(32) NOT NULL,
     model_id BIGINT UNSIGNED NULL DEFAULT NULL,
     checkpoint_id BIGINT UNSIGNED NULL DEFAULT NULL,
-    payload_bytes VARBINARY(8192) NOT NULL,
+    payload_bytes VARBINARY(4096) NOT NULL,
     payload_digest BINARY(32) NOT NULL,
     work_state VARCHAR(24) NOT NULL,
     attempt_count SMALLINT UNSIGNED NOT NULL DEFAULT 0,
@@ -410,6 +417,7 @@ CREATE TABLE outbox_events (
     CONSTRAINT fk_intent_model FOREIGN KEY (model_id) REFERENCES global_models (id),
     CONSTRAINT fk_intent_batch FOREIGN KEY (checkpoint_id) REFERENCES audit_checkpoints (id),
     CONSTRAINT ck_intent_target CHECK ((event_type IN ('SESSION_INITIALIZED', 'ROUND_MODEL_COMMITTED') AND model_id IS NOT NULL AND checkpoint_id IS NULL) OR (event_type = 'AUDIT_CHECKPOINT_COMMITTED' AND checkpoint_id IS NOT NULL AND model_id IS NULL)),
+    CONSTRAINT ck_intent_chain CHECK (CHAR_LENGTH(chain_id) BETWEEN 1 AND 64 AND OCTET_LENGTH(chain_id) = CHAR_LENGTH(chain_id)),
     CONSTRAINT ck_intent_payload CHECK (OCTET_LENGTH(payload_bytes) > 0),
     CONSTRAINT ck_intent_state CHECK (work_state IN ('PENDING', 'CLAIMED', 'SUBMITTED', 'OUTCOME_UNKNOWN', 'CONFIRMED', 'RETRY_PENDING', 'FAILED')),
     CONSTRAINT ck_intent_attempts CHECK (max_attempts > 0 AND attempt_count <= max_attempts),
@@ -417,12 +425,13 @@ CREATE TABLE outbox_events (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
 
 -- One ordered signing reservation and resulting evidence per intent.
+-- Bound the complete signed envelope including the signature. Evidence is separate.
 CREATE TABLE blockchain_transactions (
     chain_id VARCHAR(64) NOT NULL,
     event_id BINARY(16) NOT NULL,
     signer_id VARCHAR(64) NOT NULL,
     signer_sequence BIGINT UNSIGNED NOT NULL,
-    signed_bytes VARBINARY(12288) NULL DEFAULT NULL,
+    signed_bytes VARBINARY(4096) NULL DEFAULT NULL,
     transaction_hash BINARY(32) NULL DEFAULT NULL,
     submission_state VARCHAR(24) NOT NULL,
     application_code INT UNSIGNED NULL DEFAULT NULL,
@@ -438,6 +447,7 @@ CREATE TABLE blockchain_transactions (
     CONSTRAINT uq_tx_hash UNIQUE (chain_id, transaction_hash),
     CONSTRAINT fk_tx_intent FOREIGN KEY (chain_id, event_id) REFERENCES outbox_events (chain_id, event_id),
     CONSTRAINT fk_tx_signer FOREIGN KEY (chain_id, signer_id) REFERENCES blockchain_signers (chain_id, signer_id),
+    CONSTRAINT ck_tx_sequence CHECK (signer_sequence BETWEEN 1 AND 9007199254740991),
     CONSTRAINT ck_tx_state CHECK (submission_state IN ('RESERVED', 'SIGNED', 'SUBMITTED', 'OUTCOME_UNKNOWN', 'REJECTED', 'CONFIRMED')),
     CONSTRAINT ck_tx_bytes CHECK ((submission_state = 'RESERVED' AND signed_bytes IS NULL AND transaction_hash IS NULL) OR (submission_state <> 'RESERVED' AND signed_bytes IS NOT NULL AND OCTET_LENGTH(signed_bytes) > 0 AND transaction_hash IS NOT NULL)),
     CONSTRAINT ck_tx_confirm CHECK ((submission_state = 'CONFIRMED' AND application_code IS NOT NULL AND application_code = 0 AND block_height IS NOT NULL AND block_height > 0 AND confirmation_mode IS NOT NULL AND confirmation_mode = 'TRUSTED_LOCAL_RPC' AND confirmation_bytes IS NOT NULL AND OCTET_LENGTH(confirmation_bytes) > 0 AND confirmed_at IS NOT NULL) OR (submission_state <> 'CONFIRMED' AND confirmed_at IS NULL))

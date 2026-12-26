@@ -181,20 +181,20 @@ Only accepted contributions, with context inherited from the attempt. Integrity 
 |---|---|---|---|---|---|
 | id | BIGINT UNSIGNED | no | AUTO_INCREMENT | PRIMARY[1], uq_update_round[2] | Internal row identity |
 | public_id | BINARY(16) | no | — | uq_update_public[1] | Opaque UUIDv4 exposed instead of the internal key |
-| submission_id | BINARY(16) | no | — | — | Hospital submission UUIDv4 scoped to slot |
-| round_id | BIGINT UNSIGNED | no | — | uq_update_slot[1], uq_update_round[1], fk_update_slot[1] | Fixes session, profile and exact base version |
+| submission_id | BINARY(16) | no | — | uq_update_submission[2] | Distinct submission UUIDv4 within each round |
+| round_id | BIGINT UNSIGNED | no | — | uq_update_slot[1], uq_update_submission[1], uq_update_round[1], fk_update_slot[1] | Fixes session, profile and exact base version |
 | hospital_id | BIGINT UNSIGNED | no | — | uq_update_slot[2], fk_update_slot[2] | Approved participant |
 | submitted_by | BIGINT UNSIGNED | no | — | fk_update_actor[1] | Live authenticated principal |
 | artifact_ref | VARCHAR(128) | no | — | — | Immutable opaque storage key |
 | artifact_hash | BINARY(32) | no | — | — | Exact numerical file SHA-256 |
-| artifact_bytes | INT UNSIGNED | no | — | — | Validated file length in bytes |
-| sample_count | INT UNSIGNED | no | — | — | Unique local training examples asserted |
+| artifact_bytes | INT UNSIGNED | no | — | — | CLM1 bytes, exactly 50 + 8d for approved d up to 1,024. SQL outer cap 16,384 |
+| sample_count | INT UNSIGNED | no | — | — | Unique eligible local examples, bounded by approved profile, never multiplied by epochs. SQL ceiling only 10,000,000 |
 | fingerprint | BINARY(32) | no | — | — | Digest of validated submission semantics |
 | accepted_at | DATETIME(6) | no | — | — | UTC receipt time |
 
 - `CONSTRAINT fk_update_slot FOREIGN KEY (round_id, hospital_id) REFERENCES round_participants (round_id, hospital_id)`
 - `CONSTRAINT fk_update_actor FOREIGN KEY (submitted_by) REFERENCES users (id)`
-- ck_update_size requires `artifact_bytes BETWEEN 1 AND 1048576 AND sample_count BETWEEN 1 AND 10000000`
+- ck_update_size requires `artifact_bytes BETWEEN 1 AND 16384 AND sample_count BETWEEN 1 AND 10000000`
 
 ## global_models
 
@@ -209,7 +209,7 @@ Immutable model lineage with gated distribution. Training coordinator · Restric
 | producing_round_id | BIGINT UNSIGNED | yes | NULL | uq_model_producer[1], fk_model_round[2] | Absent for initial model only |
 | artifact_ref | VARCHAR(128) | no | — | — | Immutable opaque storage key |
 | artifact_hash | BINARY(32) | no | — | — | Exact numerical file SHA-256 |
-| artifact_bytes | INT UNSIGNED | no | — | — | Validated file length in bytes |
+| artifact_bytes | INT UNSIGNED | no | — | — | CLM1 bytes, exactly 50 + 8d for approved d up to 1,024. SQL outer cap 16,384 |
 | model_state | VARCHAR(32) | no | — | — | Registry lifecycle |
 | verification_state | VARCHAR(16) | no | — | — | Exact-byte verification disposition |
 | verified_at | DATETIME(6) | yes | NULL | — | Last successful byte check |
@@ -221,7 +221,7 @@ Immutable model lineage with gated distribution. Training coordinator · Restric
 - `CONSTRAINT fk_model_session FOREIGN KEY (session_id) REFERENCES training_sessions (id)`
 - `CONSTRAINT fk_model_round FOREIGN KEY (session_id, producing_round_id) REFERENCES training_rounds (session_id, id)`
 - ck_model_origin requires `(model_version = 0 AND producing_round_id IS NULL) OR (model_version > 0 AND producing_round_id IS NOT NULL)`
-- ck_model_size requires `artifact_bytes BETWEEN 1 AND 1048576`
+- ck_model_size requires `artifact_bytes BETWEEN 1 AND 16384`
 - ck_model_state requires `model_state IN ('CANDIDATE', 'PENDING_LEDGER_COMMIT', 'COMMITTED', 'AVAILABLE', 'QUARANTINED', 'FAILED', 'RETIRED')`
 - ck_model_verification requires `verification_state IN ('UNCHECKED', 'VERIFIED', 'MISMATCH', 'MISSING')`
 - ck_model_verified requires `model_state <> 'AVAILABLE' OR (verification_state = 'VERIFIED' AND verified_at IS NOT NULL)`
@@ -251,7 +251,7 @@ Ordered aggregation input and leaf evidence. Integrity service · Restricted imm
 | Column | SQL type | Nullable | Default | Key positions | Meaning and validation |
 |---|---|---|---|---|---|
 | round_id | BIGINT UNSIGNED | no | — | PRIMARY[1], fk_entry_manifest[1], fk_entry_input[1] | Manifest identity |
-| leaf_position | TINYINT UNSIGNED | no | — | PRIMARY[2] | Zero-based deterministic ordinal |
+| leaf_position | TINYINT UNSIGNED | no | — | PRIMARY[2] | Zero-based ordinal by ascending canonical hospital UUID ASCII bytes |
 | update_id | BIGINT UNSIGNED | no | — | uq_entry_update[1], fk_entry_input[2] | One accepted input |
 | leaf_digest | BINARY(32) | no | — | — | Versioned leaf digest |
 
@@ -385,15 +385,17 @@ Per-chain signer mutex and trusted sequence cursor. Worker service · Restricted
 
 | Column | SQL type | Nullable | Default | Key positions | Meaning and validation |
 |---|---|---|---|---|---|
-| chain_id | VARCHAR(64) | no | — | PRIMARY[1] | Chain namespace |
-| signer_id | VARCHAR(64) | no | — | PRIMARY[2] | Public signer identifier |
-| last_confirmed | BIGINT UNSIGNED | no | — | — | Trusted sequence baseline, no guessed genesis default |
+| chain_id | VARCHAR(64) | no | — | PRIMARY[1] | Chain namespace, 1–64 ASCII characters |
+| signer_id | VARCHAR(64) | no | — | PRIMARY[2] | Public signer identifier, 1–64 ASCII characters |
+| last_confirmed | BIGINT UNSIGNED | no | — | — | Trusted sequence cursor, zero only if verified as pre-first baseline |
 | pending_sequence | BIGINT UNSIGNED | yes | NULL | — | One reserved sequence, joins transaction by signer tuple |
 | recovery_state | VARCHAR(16) | no | — | — | Dispatch gate |
 | state_version | BIGINT UNSIGNED | no | 1 | — | Compare with caller version and increment on mutation |
 | updated_at | DATETIME(6) | no | — | — | UTC last transition |
 
+- ck_signer_ids requires `CHAR_LENGTH(chain_id) BETWEEN 1 AND 64 AND OCTET_LENGTH(chain_id) = CHAR_LENGTH(chain_id) AND CHAR_LENGTH(signer_id) BETWEEN 1 AND 64 AND OCTET_LENGTH(signer_id) = CHAR_LENGTH(signer_id)`
 - ck_signer_state requires `recovery_state IN ('READY', 'RESERVED', 'UNKNOWN', 'HALTED')`
+- ck_signer_range requires `last_confirmed <= 9007199254740991 AND (pending_sequence IS NULL OR pending_sequence BETWEEN 1 AND 9007199254740991)`
 - ck_signer_slot requires `(recovery_state = 'READY' AND pending_sequence IS NULL) OR (recovery_state IN ('RESERVED', 'UNKNOWN', 'HALTED') AND pending_sequence IS NOT NULL AND pending_sequence = last_confirmed + 1)`
 
 ## outbox_events
@@ -402,12 +404,12 @@ Source of immutable logical ledger intent and delivery state. Worker service · 
 
 | Column | SQL type | Nullable | Default | Key positions | Meaning and validation |
 |---|---|---|---|---|---|
-| chain_id | VARCHAR(64) | no | — | PRIMARY[1] | Chain namespace |
+| chain_id | VARCHAR(64) | no | — | PRIMARY[1] | Chain namespace, 1–64 ASCII characters |
 | event_id | BINARY(16) | no | — | PRIMARY[2] | Stable logical event UUIDv4 |
 | event_type | VARCHAR(32) | no | — | — | Commitment category |
 | model_id | BIGINT UNSIGNED | yes | NULL | uq_outbox_model[1], fk_intent_model[1] | Target initial or resulting model |
 | checkpoint_id | BIGINT UNSIGNED | yes | NULL | uq_outbox_batch[1], fk_intent_batch[1] | Target frozen audit batch |
-| payload_bytes | VARBINARY(8192) | no | — | — | Exact canonical application payload |
+| payload_bytes | VARBINARY(4096) | no | — | — | Exact application bytes. Complete CJ1 v1 envelope including signature must fit 4,096 bytes |
 | payload_digest | BINARY(32) | no | — | — | Exact payload SHA-256 |
 | work_state | VARCHAR(24) | no | — | — | Dispatch lifecycle |
 | attempt_count | SMALLINT UNSIGNED | no | 0 | — | Number of claims including recovery |
@@ -424,6 +426,7 @@ Source of immutable logical ledger intent and delivery state. Worker service · 
 - `CONSTRAINT fk_intent_model FOREIGN KEY (model_id) REFERENCES global_models (id)`
 - `CONSTRAINT fk_intent_batch FOREIGN KEY (checkpoint_id) REFERENCES audit_checkpoints (id)`
 - ck_intent_target requires `(event_type IN ('SESSION_INITIALIZED', 'ROUND_MODEL_COMMITTED') AND model_id IS NOT NULL AND checkpoint_id IS NULL) OR (event_type = 'AUDIT_CHECKPOINT_COMMITTED' AND checkpoint_id IS NOT NULL AND model_id IS NULL)`
+- ck_intent_chain requires `CHAR_LENGTH(chain_id) BETWEEN 1 AND 64 AND OCTET_LENGTH(chain_id) = CHAR_LENGTH(chain_id)`
 - ck_intent_payload requires `OCTET_LENGTH(payload_bytes) > 0`
 - ck_intent_state requires `work_state IN ('PENDING', 'CLAIMED', 'SUBMITTED', 'OUTCOME_UNKNOWN', 'CONFIRMED', 'RETRY_PENDING', 'FAILED')`
 - ck_intent_attempts requires `max_attempts > 0 AND attempt_count <= max_attempts`
@@ -435,11 +438,11 @@ One ordered signing reservation and resulting evidence per intent. Integrity ser
 
 | Column | SQL type | Nullable | Default | Key positions | Meaning and validation |
 |---|---|---|---|---|---|
-| chain_id | VARCHAR(64) | no | — | PRIMARY[1], uq_tx_sequence[1], uq_tx_hash[1], fk_tx_intent[1], fk_tx_signer[1] | Chain namespace |
+| chain_id | VARCHAR(64) | no | — | PRIMARY[1], uq_tx_sequence[1], uq_tx_hash[1], fk_tx_intent[1], fk_tx_signer[1] | Chain namespace, 1–64 ASCII characters |
 | event_id | BINARY(16) | no | — | PRIMARY[2], fk_tx_intent[2] | Outbox identity fixes type, resource, payload and digest |
-| signer_id | VARCHAR(64) | no | — | uq_tx_sequence[2], fk_tx_signer[2] | Coordinator public identity |
-| signer_sequence | BIGINT UNSIGNED | no | — | uq_tx_sequence[3] | Reserved consecutive sequence |
-| signed_bytes | VARBINARY(12288) | yes | NULL | — | Exact transaction for rebroadcast |
+| signer_id | VARCHAR(64) | no | — | uq_tx_sequence[2], fk_tx_signer[2] | Coordinator public identity, 1–64 ASCII characters |
+| signer_sequence | BIGINT UNSIGNED | no | — | uq_tx_sequence[3] | Positive JSON-safe consecutive sequence |
+| signed_bytes | VARBINARY(4096) | yes | NULL | — | Exact complete signed v1 transaction for rebroadcast, at most 4,096 bytes |
 | transaction_hash | BINARY(32) | yes | NULL | uq_tx_hash[2] | Digest of signed transaction |
 | submission_state | VARCHAR(24) | no | — | — | Transmission and execution disposition |
 | application_code | INT UNSIGNED | yes | NULL | — | Observed application result |
@@ -453,6 +456,7 @@ One ordered signing reservation and resulting evidence per intent. Integrity ser
 
 - `CONSTRAINT fk_tx_intent FOREIGN KEY (chain_id, event_id) REFERENCES outbox_events (chain_id, event_id)`
 - `CONSTRAINT fk_tx_signer FOREIGN KEY (chain_id, signer_id) REFERENCES blockchain_signers (chain_id, signer_id)`
+- ck_tx_sequence requires `signer_sequence BETWEEN 1 AND 9007199254740991`
 - ck_tx_state requires `submission_state IN ('RESERVED', 'SIGNED', 'SUBMITTED', 'OUTCOME_UNKNOWN', 'REJECTED', 'CONFIRMED')`
 - ck_tx_bytes requires `(submission_state = 'RESERVED' AND signed_bytes IS NULL AND transaction_hash IS NULL) OR (submission_state <> 'RESERVED' AND signed_bytes IS NOT NULL AND OCTET_LENGTH(signed_bytes) > 0 AND transaction_hash IS NOT NULL)`
 - ck_tx_confirm requires `(submission_state = 'CONFIRMED' AND application_code IS NOT NULL AND application_code = 0 AND block_height IS NOT NULL AND block_height > 0 AND confirmation_mode IS NOT NULL AND confirmation_mode = 'TRUSTED_LOCAL_RPC' AND confirmation_bytes IS NOT NULL AND OCTET_LENGTH(confirmation_bytes) > 0 AND confirmed_at IS NOT NULL) OR (submission_state <> 'CONFIRMED' AND confirmed_at IS NULL)`

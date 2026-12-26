@@ -36,6 +36,7 @@ The inventory includes every declared key. Left prefixes serve FK checks without
 | model_updates | PRIMARY | id | Row lookup and clustered identity | yes | H | Clustered |
 | model_updates | uq_update_public | public_id | Resolve API UUID | yes | H | Unique × 1 fields |
 | model_updates | uq_update_slot | round_id, hospital_id | Find original receipt or reject second contribution | yes | H | Unique × 2 fields covers fk_update_slot |
+| model_updates | uq_update_submission | round_id, submission_id | Detect a reused submission UUID across hospitals before freeze | yes | H | Unique × 2 fields plus clustered ID |
 | model_updates | uq_update_round | round_id, id | Constrain frozen entry to its own round | yes | H | Unique × 2 fields |
 | model_updates | ix_update_actor | submitted_by | Inspect contributions by principal | no | M | Secondary × 1 fields covers fk_update_actor |
 | global_models | PRIMARY | id | Row lookup and clustered identity | yes | H | Clustered |
@@ -83,7 +84,7 @@ The inventory includes every declared key. Left prefixes serve FK checks without
 
 ## Review and plan tests
 
-Composite unique parents round_session and update_round (uq_ prefix) deliberately include an already unique ID. They certify context for child references. The entry round pair serves a differently ordered FK from the update-only unique lookup. Session plus producer and producer alone serve distinct scope and uniqueness rules. The slot key already rejects a second submission ID. Nullable unique keys constrain only populated producer, target or hash values. The receipt primary key supports principal-first replay. No payload, verifier or free text index.
+Composite unique parents round_session and update_round (uq_ prefix) deliberately include an already unique ID. They certify context for child references. The entry round pair serves a differently ordered FK from the update-only unique lookup. Session plus producer and producer alone serve distinct scope and uniqueness rules. The slot key limits each hospital to one accepted update. The independent submission key rejects reuse by a different hospital in that attempt. The two keys together make a three-column unique index unnecessary. Verify both access paths under concurrent inserts. Nullable unique keys constrain only populated producer, target or hash values. The receipt primary key supports principal-first replay. No payload, verifier or free text index.
 
 N03 should compare SHOW INDEX with this inventory and run EXPLAIN on synthetic small and skewed populations. Check login and UUID equality, membership and enrollment joins, due rounds, accepted slot lookup, latest AVAILABLE by descending version LIMIT 1, model history, signer sequence and event lookups, audit timeline ranges, uncovered events by anti-join and evaluation joins. For both queues test one state per ordered scan, due time and expiry separately, with a small LIMIT. Confirm actual lock behavior with two sessions.
 

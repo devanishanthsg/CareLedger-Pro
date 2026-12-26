@@ -16,7 +16,7 @@ Rows = fixed + slope × R. The two byte columns are arithmetic assumptions per l
 | session_hospitals | Core | 3 | 0 | 45 | 49 |
 | training_rounds | Core | 0 | 1 | 151 | 208 |
 | round_participants | Core | 0 | 3 | 93 | 64 |
-| model_updates | Core | 0 | 3 | 238 | 112 |
+| model_updates | Core | 0 | 3 | 238 | 152 |
 | global_models | Core | 1 | 1 | 272 | 165 |
 | round_manifests | Freeze | 0 | 1 | 161 | 0 |
 | round_manifest_entries | Freeze | 0 | 3 | 69 | 50 |
@@ -36,18 +36,35 @@ Use the [type storage guide](https://dev.mysql.com/doc/refman/8.4/en/storage-req
 
 Allow 20 approximate clustered record overhead bytes plus a rounded nullable bitmap. For each secondary allow 8 overhead bytes plus declared key bytes and any missing primary columns once. Include the primary data in its category. Sum each column times row counts, then divide by 1024. These approximations omit page fill, separate overflow pages, B-tree internal nodes and allocation minima.
 
-## Illustrative totals
+## Illustrative relational totals in KiB
 
-All relational columns including secondary indexes and DB sum are KiB. External numerical files assume 64 KiB each, with a sensitivity column for the proposed 1 MiB file ceiling. Exclude additional copies. Round displayed figures independently.
+The added round/submission unique index budgets 40 bytes per update (8 overhead + 8 round + 16 submission + 8 clustered ID). Both reduced ledger capacities still use two length bytes. The assumed 640-byte payload and 832-byte signed envelope are sizing examples only. The complete signed transaction must fit 4,096 bytes. Round each displayed figure independently.
 
-| R | Core | Freeze | Proof | Evaluation | Audit | Work and ledger | Secondary | DB sum | Files KiB | Ceiling files MiB |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 5 | 12.5 | 1.8 | 1.6 | 5.8 | 33.5 | 33.7 | 34.1 | 122.9 | 1344 | 21 |
-| 10 | 22.2 | 3.6 | 3.1 | 11.6 | 62.3 | 62.1 | 63.4 | 228.4 | 2624 | 41 |
-| 20 | 41.7 | 7.2 | 6.2 | 23.3 | 120.0 | 118.9 | 121.9 | 439.3 | 5184 | 81 |
-| 50 | 100.3 | 18.0 | 15.5 | 58.2 | 293.1 | 289.4 | 297.5 | 1072.0 | 12864 | 201 |
+| R | Core | Freeze | Proof | Evaluation | Audit | Work and ledger | Secondary | DB sum |
+|---|---|---|---|---|---|---|---|---|
+| 5 | 12.5 | 1.8 | 1.6 | 5.8 | 33.5 | 33.7 | 34.7 | 123.5 |
+| 10 | 22.2 | 3.6 | 3.1 | 11.6 | 62.3 | 62.1 | 64.5 | 229.5 |
+| 20 | 41.7 | 7.2 | 6.2 | 23.3 | 120.0 | 118.9 | 124.2 | 441.6 |
+| 50 | 100.3 | 18.0 | 15.5 | 58.2 | 293.1 | 289.4 | 303.3 | 1077.9 |
 
-External file count is 1 + 4R. For example, 50 rounds mean 150 updates and 51 global models. Add actual spec, manifest, evidence, staging, quarantine, recovery and backup bytes separately. Restricted artifacts and database files may be on different volumes.
+## External CLM1 files in exact bytes
+
+For a common dimension d, each artifact occupies 50 + 8d bytes. The sum is (4R + 1) × (50 + 8d). Each column uses a synthetic dimension, with 1,024 the proposed maximum. The study dimension remains undecided. The 16,384-byte ingestion limit is an outer bound. A valid maximum-dimension CLM1 file uses 8,242 bytes. No padding, staging copies or filesystem allocation rounding are included.
+
+| R | Updates 3R | Models R + 1 | Files 4R + 1 | d = 8 | d = 64 | d = 256 | d = 1024 |
+|---|---|---|---|---|---|---|---|
+| 5 | 15 | 6 | 21 | 2394 | 11802 | 44058 | 173082 |
+| 10 | 30 | 11 | 41 | 4674 | 23042 | 86018 | 337922 |
+| 20 | 60 | 21 | 81 | 9234 | 45522 | 169938 | 667602 |
+| 50 | 150 | 51 | 201 | 22914 | 112962 | 421698 | 1656642 |
+
+For example, 50 rounds at d = 1,024 require 201 × 8,242 = 1,656,642 numerical bytes. Budget actual external specifications, manifest files, separate evidence, staging, quarantine and backups in addition to the relational rows above.
+
+| Unmeasured component | Future evidence |
+|---|---|
+| MySQL installation | Per-volume change after installation |
+| Tablespaces and runtime | Empty baseline, allocated table and index pages, startup and peak working files |
+| Logs and temporary files | Redo, undo, binary and service log growth, temporary operations and peak migration workspace |
 
 ## Capacity gate
 

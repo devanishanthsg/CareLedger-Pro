@@ -8,7 +8,7 @@ Start with the [four ER diagrams](docs/erd.md), then consult the [reference SQL]
 
 Target a patched [MySQL 8.4 LTS](https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html) with InnoDB, strict mode and UTC sessions. Pin the actual release in N03. Require enforced [CHECK constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html), exact primary or unique [foreign key targets](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html), utf8mb4_0900_bin and queue-only [locking reads with SKIP LOCKED](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html). Use restrictive FK defaults without cascades. No JSON, generated columns or deferred enforcement needed. The single ALTER closes a table definition cycle. No row needs a missing parent.
 
-The [baseline](../docs/project-baseline.md), [registry](../contracts/contract-registry.md), [corrections](../contracts/corrections-register.md), earlier G02/G03 task briefs and explicit N02 requirements inform this proposal. The full resulting architecture and wire reports were unavailable. The registry indexes interfaces only. Treat additional state edges, identifiers, encodings, sizing, timing, signer rejection rules, receipt fields and comparison mappings as review proposals. Do not freeze a wire contract from these column choices.
+The [baseline](../docs/project-baseline.md), [registry](../contracts/contract-registry.md), [corrections](../contracts/corrections-register.md), earlier G02/G03 task briefs and explicit N02 and N02-R1 requirements inform this proposal. The full resulting architecture and wire reports were unavailable. The registry indexes interfaces only. N02-R1 supplies the G03 working limits below. Shared approval remains pending. Additional state edges, timing, signer rejection rules, receipt fields and comparison mappings are proposals. Do not freeze a wire contract from these column choices.
 
 ## Inventory and sources of truth
 
@@ -40,7 +40,18 @@ Fifteen baseline tables plus eight supporting relations. The coordinator owns SQ
 - DATETIME(6) holds UTC without implicit conversion. Bind explicit times and update updated_at on each guarded write. Lease comparisons use the database UTC clock. Unsigned counts and versions must fit before arithmetic. Fail closed on overflow. Approximate metrics use finite DOUBLE. Integer-valued measures must round-trip exactly or be rejected.
 - utf8mb4 text uses explicit case-sensitive binary comparison. Restrict codes to agreed ASCII syntax, trim and lowercase login names, uppercase organization codes and reject whitespace, ambiguous variants and empty identifiers. User-facing synthetic labels may use Unicode. Allowlist reason codes and units by version. No SQL default implies a business approval. Nullable fields represent absent or pending facts as specified in the dictionary.
 - Store exact canonical application payload and signed envelope separately. No JSON reserialization, regeneration from current state or unbounded message storage. Preserve versioned original bytes in immutable storage for referenced specifications, manifests and externally retained evidence. Each reference is an opaque approved key, never an arbitrary path. Bind digest, version and byte size where applicable.
-- Provisional ceilings for review are 1 MiB per numerical file and 10 million unique examples per contribution. Enforce the smaller approved profile limits and byte bounds at ingestion. Counts exclude repeat epochs and remain hospital assertions. The G03 32 KiB ordinary JSON ceiling is separate. Ledger payload, signed envelope, evidence and audit metadata budgets are 8192, 12288, 4096 and 1024 bytes respectively. Reject oversize data before writes. No clinical feature names, preprocessing rules or ML parameters have been selected.
+## G03 working limits · N02-R1
+
+| Boundary | Proposed enforcement |
+|---|---|
+| CLM1 | Binary logistic model, big-endian float64 coefficients (1, d) and intercept, labels 0 and 1, raw 32-byte feature hash. Match approved d up to 1,024 and exactly 50 + 8d bytes, at most 8,242. Monish's approval is pending. |
+| Multipart | At most 8,192 metadata bytes, 16,384 artifact bytes and 32,768 total bytes including overhead. Check every bound. SQL caps both file size fields. N04 must count actual bytes. |
+| Training weight | Positive integer bounded by the approved profile. Count unique eligible local examples once regardless of epochs. The 10,000,000 SQL ceiling grants no scientific approval. The actual dataset and dimension remain open. |
+| Manifest | Three accepted updates, distinct hospital, update and submission UUIDs, sorted by canonical hospital UUID ASCII bytes. |
+| Ledger v1 | Proposed CJ1, Ed25519 candidate with 64 decoded signature bytes. Complete signed bytes including signature must fit 4,096. Payload capacity is also 4,096. Separate confirmation evidence capacity is 4,096 and audit metadata capacity is 1,024. |
+| Signer | Chain and signer IDs use 1–64 ASCII characters. Positive sequence through 9007199254740991, one unresolved reservation at most. Never assume rejection consumes a sequence. |
+
+See [validation and recovery](docs/transactions.md) for guards beyond SQL. No medical feature names, dataset dimensions or preprocessing rules have been selected.
 
 ## Security and retention
 
@@ -52,7 +63,7 @@ Hospital isolation requires explicit backend authorization on every read, mutati
 
 ## Static review boundary
 
-The N02 structural check read the SQL as text with Python's standard library. It compared 23 primary keys, 27 alternate unique keys, 26 other indexes, 234 column definitions, 32 references and 49 checks with the supporting documents. It checked FK types and parent tuples, creation order, the supplied lifecycle sets, diagram edges, local links, file scope and common secret patterns. The acceptance plan contains 50 future cases. This check does not parse the full MySQL grammar, render Mermaid, execute a migration or verify engine behavior.
+The N02 structural check read the SQL as text with Python's standard library. It compared 23 primary keys, 28 alternate unique keys, 26 other indexes, 234 column definitions, 32 references and 53 checks with the supporting documents. It checked FK types and parent tuples, creation order, the supplied lifecycle sets, diagram edges, local links, file scope and common secret patterns. The acceptance plan contains 60 future cases. This check does not parse the full MySQL grammar, render Mermaid, execute a migration or verify engine behavior.
 
 ## Review and implementation gates
 

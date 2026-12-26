@@ -2,6 +2,8 @@
 
 Each edge represents one physical FK, labeled with its child constraint. Read from parent to child. A circle at the parent end permits an absent reference. A circle and bar at the child end mean zero or one dependent. A circle and crow's foot mean zero or more. Required counts and exclusive choices are guarded separately. A solid edge means the complete child FK participates in its primary key. Other edges are dotted.
 
+N02-R1 retains the same FK edges. The two independent unique pairs on model_updates are (round_id, hospital_id) and (round_id, submission_id). Each frozen set therefore contains at most one update per hospital and per submission UUID. T08 checks the complete set and its order. The narrower ledger byte columns and sequence checks do not alter cardinality.
+
 ## Overall
 
 ```mermaid
