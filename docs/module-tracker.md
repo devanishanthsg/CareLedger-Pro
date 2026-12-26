@@ -1,0 +1,65 @@
+# Module tracker
+
+40 original modules, comprising 15 for Nishanth, 15 for Monish and 10 shared.
+All 30 individual implementation modules are unstarted.
+
+## Nishanth
+
+| ID | Module | Status |
+|---|---|---|
+| N01 | Backend architecture | NOT_STARTED |
+| N02 | Database design | NOT_STARTED |
+| N03 | Database integration | NOT_STARTED |
+| N04 | REST API development | NOT_STARTED |
+| N05 | Authentication | NOT_STARTED |
+| N06 | Role-based access control | NOT_STARTED |
+| N07 | Hospital management | NOT_STARTED |
+| N08 | Federated training orchestration | NOT_STARTED |
+| N09 | CometBFT blockchain network | NOT_STARTED |
+| N10 | Blockchain transaction management | NOT_STARTED |
+| N11 | Merkle tree system | NOT_STARTED |
+| N12 | Model integrity verification | NOT_STARTED |
+| N13 | Audit trail | NOT_STARTED |
+| N14 | Backend security testing | NOT_STARTED |
+| N15 | Performance and resource optimization | NOT_STARTED |
+
+N09-A covers early feasibility and single-validator development. N09-B covers
+the full network and four-validator research. Both are subdivisions of N09.
+
+## Monish
+
+| ID | Module | Status |
+|---|---|---|
+| M01 | Dataset selection | NOT_STARTED |
+| M02 | Data preprocessing | NOT_STARTED |
+| M03 | Feature engineering | NOT_STARTED |
+| M04 | Diabetes prediction | NOT_STARTED |
+| M05 | Heart disease prediction | NOT_STARTED |
+| M06 | Readmission prediction | NOT_STARTED |
+| M07 | Hospital simulation | NOT_STARTED |
+| M08 | Local training | NOT_STARTED |
+| M09 | FedAvg aggregation | NOT_STARTED |
+| M10 | Global model management | NOT_STARTED |
+| M11 | Comparative experiments | NOT_STARTED |
+| M12 | Model evaluation | NOT_STARTED |
+| M13 | Frontend architecture | NOT_STARTED |
+| M14 | User interfaces | NOT_STARTED |
+| M15 | Visualization | NOT_STARTED |
+
+## Shared
+
+| ID | Module | Status |
+|---|---|---|
+| G01 | Requirements | Nishanth approved, Monish confirmation pending |
+| G02 | Architecture | Conditionally approved by Nishanth, peer review and feasibility pending |
+| G03 | Communication contracts | Conditionally approved by Nishanth, shared approval and six corrections pending |
+| G04 | Repository setup | Local foundation prepared, remote synchronization and shared review pending |
+| G05 | Integration | NOT_STARTED |
+| G06 | End-to-end testing | NOT_STARTED |
+| G07 | Research validation | NOT_STARTED |
+| G08 | Resource optimization | NOT_STARTED |
+| G09 | Documentation | NOT_STARTED |
+| G10 | Final demonstration and viva | NOT_STARTED |
+
+Review [outstanding verifications](outstanding-verifications.md) before changing
+approval or implementation status.
