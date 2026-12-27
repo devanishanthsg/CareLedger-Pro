@@ -7,9 +7,10 @@ import { useDemoWorkspace } from '../context/DemoWorkspaceContext'
 
 export default function PublicLayout({ children, simulated = false }) {
   const { workspace } = useDemoWorkspace()
-  const home = useLocation().pathname === '/'
+  const { pathname } = useLocation()
+  const home = pathname === '/'
   return (
-    <div className={home ? "landing" : undefined}>
+    <div className={home ? 'landing' : pathname === '/login' ? 'selector' : undefined}>
       <a className="skip" href="#main">Skip to content</a>
       {home ? <LandingHeader /> : <Header><Navigation /></Header>}
       {(workspace || simulated) && (

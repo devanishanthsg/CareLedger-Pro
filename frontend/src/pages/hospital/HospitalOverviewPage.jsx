@@ -6,7 +6,7 @@ export default function HospitalOverviewPage() {
   return (
     <>
       <h1>{workspace.label} dashboard</h1>
-      <p>Explore the research tasks and local training planned for this simulated site.</p>
+      <p>Review the prediction studies and local training planned for this simulated site.</p>
       <OverviewPanels />
     </>
   )

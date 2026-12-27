@@ -1,9 +1,63 @@
+:is(.selector, .dashboard) {
+  --font: var(--ui-font);
+  --info: var(--forest);
+  --info-bg: var(--sage);
+  --background: var(--canvas);
+  --line: #dbe5df;
+  --panel-radius: 1.35rem;
+  background: var(--canvas);
+  color: var(--forest);
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  min-height: 100vh;
+}
+:is(.selector, .dashboard) :is(h1,h2,h3,.brand,.bar strong) { font-family: var(--heading-font) }
+.dashboard :is(code, samp) { font-family: ui-monospace, Consolas, monospace }
+.selector header { border-bottom: var(--border) }
+.selector .brand-mark { display: none }
+.selector .bar strong::before, .topbar .brand::before {
+  content: '';
+  width: 2rem;
+  height: 2rem;
+  background: url('../assets/mark.svg') center / contain no-repeat;
+}
+.selector .page { max-width: 62rem; padding-block: clamp(2.5rem, 5vw, 5rem); text-align: center }
+.selector .page h1 { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.05em }
+.selector .page > p { margin: 0 auto 2rem }
+.selector .choices { text-align: left; gap: var(--space) }
+.selector .card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--s4);
+  align-items: center;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+.choice-symbol {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: var(--sage);
+}
+.selector .card:first-child { background: var(--forest); color: white }
+.selector .card:first-child p { color: var(--sage) }
+.selector .card:first-child .choice-symbol { color: var(--forest) }
+.selector .card p, .selector .card button { grid-column: 1 / -1 }
+.selector .card p { margin: 1rem 0 1.5rem }
+.selector .card button { justify-content: space-between; align-self: end; border-radius: var(--pill) }
+.selector .button--primary { background: white; color: var(--forest) }
+.selector .button--primary:hover:not(:disabled) { background: var(--sage) }
+.selector .button--primary:focus-visible { outline-color: white; box-shadow: none }
+.selector .choices h2 { font-size: clamp(1.2rem, 2vw, 1.6rem) }
+.selector .choices .button { font-size: var(--sm) }
+
 .dashboard {
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-columns: 16rem minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
   min-height: 100vh;
-  --sidebar-text: #dbeafe;
+  --sidebar-text: var(--sage);
 }
 .dashboard.compact { grid-template-columns: 5rem minmax(0, 1fr) }
 .topbar, .dashboard > .simulation { grid-column: 1 / -1 }
@@ -14,12 +68,23 @@
   flex-wrap: wrap;
 }
 .topbar { padding: var(--s3) var(--space); border-bottom: var(--border) }
-.brand { font-weight: var(--bold); color: var(--navy); text-decoration: none; font-size: var(--title) }
-.topbar .identity { margin-left: auto; font-weight: var(--medium); font-size: var(--sm) }
+.brand { font-weight: var(--bold); color: var(--forest); text-decoration: none; font-size: var(--title) }
+.topbar .identity {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--touch);
+  padding-inline: var(--s3);
+  background: var(--canvas);
+  border-radius: var(--pill);
+  text-decoration: none;
+  margin-left: auto; font-weight: var(--medium); font-size: var(--sm) }
+.topbar .identity:hover { text-decoration: underline }
+.topbar .button--outline { border-radius: var(--pill) }
 .rail-toggle { font-size: 1.5rem; line-height: 1 }
 .menu-toggle { display: none }
 .dashboard > .simulation { background: var(--info-bg); color: var(--info); font-size: var(--sm) }
-.rail, .drawer { background: var(--navy); color: var(--surface); padding: var(--s3) }
+.rail, .drawer { background: var(--forest); color: var(--surface); padding: var(--s3) }
 .rail-label {
   color: var(--sidebar-text);
   margin: var(--s4) var(--s3);
@@ -42,14 +107,14 @@
   text-decoration: none;
   scroll-margin: 6rem;
 }
-:is(.rail, .drawer) a:hover { background: var(--secondary) }
+:is(.rail, .drawer) a:hover { background: #204a44 }
 :is(.rail, .drawer) a[aria-current] {
-  background: var(--blue);
-  color: var(--surface);
-  box-shadow: inset var(--s1) 0 var(--surface);
+  background: var(--sage);
+  color: var(--forest);
+  box-shadow: inset var(--s1) 0 var(--teal);
 }
 :is(.rail, .drawer) :focus-visible { outline-color: var(--surface) }
-:is(.rail, .drawer) svg {
+.workspace-icon {
   width: 1.25rem;
   flex: none;
   fill: none;
@@ -68,13 +133,15 @@
   border: none;
   overscroll-behavior: contain;
 }
+.drawer .button { background: white; color: var(--forest) }
+.drawer .button:hover:not(:disabled) { background: var(--sage) }
 .drawer::backdrop { background: rgb(15 23 42 / 55%) }
 body:has(.drawer[open]) { overflow: hidden }
 .canvas > .wrap { width: min(var(--content), 100% - 2 * var(--space)) }
 .crumbs { font-size: var(--sm); color: var(--muted); padding-block: var(--s4); gap: var(--s2) }
 
 .canvas main { min-height: 55vh; padding-bottom: var(--s8) }
-.canvas h1 { font-size: clamp(1.625rem, 3vw, 2.125rem); margin-bottom: var(--s2) }
+.canvas h1 { font-size: clamp(1.8rem, 3vw, 2.35rem); margin-bottom: var(--s2) }
 .canvas main > p { max-width: 70ch }
 .canvas .page { padding-block: 0; width: 100% }
 .stats, .panels {
@@ -83,19 +150,27 @@ body:has(.drawer[open]) { overflow: hidden }
   gap: var(--s4);
   margin-top: var(--s6);
 }
-.stats .card { border-top: 3px solid var(--teal) }
+.stats .card { background: var(--sage); border: none }
+.stats .card:last-child { background: #dceeed }
+.stat { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+.stat dt { font-weight: 600 }
+.dashboard .stat dd { font-size: 2rem }
 .stats dd { margin-bottom: 0; color: var(--info) }
 .panels h2 { font-size: var(--title); margin-bottom: var(--s4) }
 .panels p { margin-top: var(--s3) }
 .task-list { list-style: none; padding: 0; margin: 0 }
-.task-list li { justify-content: space-between; padding-block: var(--s2); gap: var(--s1); color: var(--secondary) }
-.task-list li + li { border-top: var(--border) }
+.availability { margin: 0 }
+.availability dd { margin: 0; font-weight: 600; color: var(--muted); font-size: var(--sm) }
+.availability div { display: flex; flex-wrap: wrap; align-items: center; min-height: 2.875rem }
+.availability div, .task-list li { justify-content: space-between; padding-block: var(--s2); gap: var(--s1); color: var(--secondary) }
+.availability div + div, .task-list li + li { border-top: var(--border) }
 .shortcuts { grid-column: 1 / -1 }
-.shortcuts div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--s2) }
+.shortcuts div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--s2) }
 .shortcuts a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--s2);
+  text-decoration: none;
   padding: var(--s2) var(--s3);
   background: var(--background);
   border-radius: var(--radius);
@@ -103,7 +178,8 @@ body:has(.drawer[open]) { overflow: hidden }
   font-weight: var(--medium);
   min-height: var(--touch);
 }
-.shortcuts a:hover { background: var(--info-bg) }
+.shortcuts a span { margin-left: auto }
+.shortcuts a:hover { background: var(--info-bg); text-decoration: underline }
 @media (width < 64rem) {
   .dashboard, .dashboard.compact { grid-template-columns: minmax(0, 1fr) }
   .rail, .rail-toggle { display: none }
@@ -113,6 +189,29 @@ body:has(.drawer[open]) { overflow: hidden }
   .stats, .panels { grid-template-columns: minmax(0, 1fr) }
   .topbar { gap: var(--s2); justify-content: space-between }
   .topbar .identity { margin-left: 0 }
+  .selector .choice-symbol { width: 2.5rem; height: 2.5rem }
   .brand { font-size: var(--body); gap: var(--s2) }
   .dashboard > .simulation { padding-inline: var(--s4); text-wrap: balance }
+}
+@media (width < 36rem) {
+  .topbar { display: grid; grid-template-columns: 1fr auto; padding: var(--s3) }
+  .topbar .button { padding-inline: var(--s2) }
+  .topbar .menu-toggle { justify-self: start }
+  .topbar .identity { justify-self: start; padding-inline: var(--s2) }
+  .topbar .brand::before { width: 1.5rem }
+  .topbar .brand { justify-self: end }
+  .topbar .button--outline { justify-self: end }
+  .selector .bar { gap: var(--s1) }
+  .selector .bar .badge { display: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .selector .card, .shortcuts a { transition: transform 180ms ease-out }
+  .dashboard .drawer[open], .selector .page, .dashboard .panels { animation: workspace-entry 200ms ease-out }
+  @media (hover: hover) {
+    .selector .card:hover, .shortcuts a:hover { transform: translateY(-3px) }
+  }
+}
+@keyframes workspace-entry {
+  from { opacity: .85; transform: translateY(6px) }
+  to { opacity: 1; transform: none }
 }

@@ -11,8 +11,8 @@ export default function DashboardTopbar({ compact, toggle, open, desktopToggle }
         <span aria-hidden="true">{compact ? '»' : '«'}</span>
       </Button>
       <Button variant="ghost" className="menu-toggle" aria-haspopup="dialog" onClick={open}>☰ Menu</Button>
-      <Link className="brand" to="/"><span className="brand-mark" aria-hidden="true">✚</span>CareLedger-Pro</Link>
-      <Link className="identity" to="/login" title="Change demo workspace">{workspace.label}</Link>
+      <Link className="brand" to="/">CareLedger-Pro</Link>
+      <Link className="identity" to="/login" title="Change demo workspace">{workspace.label} <span aria-hidden="true">⌄</span></Link>
       <Button variant="outline" size="small" onClick={exit}>Exit demo</Button>
     </header>
   )

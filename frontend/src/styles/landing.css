@@ -12,9 +12,6 @@
 }
 
 .landing {
-  --forest: #102e2b;
-  --sage: #e1ebe4;
-  --canvas: #f5f7f5;
   --space-y: clamp(3rem, 6vw, 6rem);
   background: var(--canvas);
   color: var(--forest);

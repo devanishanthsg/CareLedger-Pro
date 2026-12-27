@@ -7,7 +7,7 @@ export default function AdminOverviewPage() {
   return (
     <>
       <h1>Administrator dashboard</h1>
-      <p>Explore the planned setup for collaborative healthcare research. Counts describe the study design, not live activity.</p>
+      <p>Review the study design and availability of research tools across simulated sites.</p>
       <div className="stats">
         <StatCard label="Planned hospitals" value={sites.length} />
         <StatCard label="Planned prediction tasks" value={tasks.length} />
