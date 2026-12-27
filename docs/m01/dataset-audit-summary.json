@@ -1,0 +1,221 @@
+{
+  "diabetes": {
+    "records": 253680,
+    "columns": 22,
+    "header": true,
+    "valid_width": 253680,
+    "malformed": 0,
+    "duplicate_excess": 23899,
+    "missing": {
+      "Diabetes_012": 0,
+      "HighBP": 0,
+      "HighChol": 0,
+      "CholCheck": 0,
+      "BMI": 0,
+      "Smoker": 0,
+      "Stroke": 0,
+      "HeartDiseaseorAttack": 0,
+      "PhysActivity": 0,
+      "Fruits": 0,
+      "Veggies": 0,
+      "HvyAlcoholConsump": 0,
+      "AnyHealthcare": 0,
+      "NoDocbcCost": 0,
+      "GenHlth": 0,
+      "MentHlth": 0,
+      "PhysHlth": 0,
+      "DiffWalk": 0,
+      "Sex": 0,
+      "Age": 0,
+      "Education": 0,
+      "Income": 0
+    },
+    "missing_cells": 0,
+    "incomplete_rows": 0,
+    "markers": {},
+    "literal_none": {},
+    "unknown_invalid": {},
+    "targets": {
+      "0.0": 213703,
+      "1.0": 4631,
+      "2.0": 35346
+    },
+    "unexpected_targets": 0,
+    "percentages": {
+      "0.0": 84.2412,
+      "1.0": 1.8255,
+      "2.0": 13.9333
+    },
+    "prospective_0_vs_2": 249049,
+    "published_records": 253680,
+    "dimensions_match": true
+  },
+  "heart": {
+    "records": 303,
+    "columns": 14,
+    "header": false,
+    "valid_width": 303,
+    "malformed": 0,
+    "duplicate_excess": 0,
+    "missing": {
+      "age": 0,
+      "sex": 0,
+      "cp": 0,
+      "trestbps": 0,
+      "chol": 0,
+      "fbs": 0,
+      "restecg": 0,
+      "thalach": 0,
+      "exang": 0,
+      "oldpeak": 0,
+      "slope": 0,
+      "ca": 4,
+      "thal": 2,
+      "num": 0
+    },
+    "missing_cells": 6,
+    "incomplete_rows": 6,
+    "markers": {
+      "?": 6
+    },
+    "literal_none": {},
+    "unknown_invalid": {},
+    "targets": {
+      "0": 164,
+      "1": 55,
+      "2": 36,
+      "3": 35,
+      "4": 13
+    },
+    "unexpected_targets": 0,
+    "percentages": {
+      "0": 54.1254,
+      "1": 18.1518,
+      "2": 11.8812,
+      "3": 11.5512,
+      "4": 4.2904
+    },
+    "prospective_binary": {
+      "0": 164,
+      "1-4": 139
+    },
+    "published_records": 303,
+    "dimensions_match": true
+  },
+  "readmission": {
+    "records": 101766,
+    "columns": 50,
+    "header": true,
+    "valid_width": 101766,
+    "malformed": 0,
+    "duplicate_excess": 0,
+    "missing": {
+      "encounter_id": 0,
+      "patient_nbr": 0,
+      "race": 2273,
+      "gender": 0,
+      "age": 0,
+      "weight": 98569,
+      "admission_type_id": 0,
+      "discharge_disposition_id": 0,
+      "admission_source_id": 0,
+      "time_in_hospital": 0,
+      "payer_code": 40256,
+      "medical_specialty": 49949,
+      "num_lab_procedures": 0,
+      "num_procedures": 0,
+      "num_medications": 0,
+      "number_outpatient": 0,
+      "number_emergency": 0,
+      "number_inpatient": 0,
+      "diag_1": 21,
+      "diag_2": 358,
+      "diag_3": 1423,
+      "number_diagnoses": 0,
+      "max_glu_serum": 0,
+      "A1Cresult": 0,
+      "metformin": 0,
+      "repaglinide": 0,
+      "nateglinide": 0,
+      "chlorpropamide": 0,
+      "glimepiride": 0,
+      "acetohexamide": 0,
+      "glipizide": 0,
+      "glyburide": 0,
+      "tolbutamide": 0,
+      "pioglitazone": 0,
+      "rosiglitazone": 0,
+      "acarbose": 0,
+      "miglitol": 0,
+      "troglitazone": 0,
+      "tolazamide": 0,
+      "examide": 0,
+      "citoglipton": 0,
+      "insulin": 0,
+      "glyburide-metformin": 0,
+      "glipizide-metformin": 0,
+      "glimepiride-pioglitazone": 0,
+      "metformin-rosiglitazone": 0,
+      "metformin-pioglitazone": 0,
+      "change": 0,
+      "diabetesMed": 0,
+      "readmitted": 0
+    },
+    "missing_cells": 192849,
+    "incomplete_rows": 100723,
+    "markers": {
+      "?": 192849
+    },
+    "literal_none": {
+      "max_glu_serum": 96420,
+      "A1Cresult": 84748
+    },
+    "unknown_invalid": {
+      "gender": 3
+    },
+    "targets": {
+      "<30": 11357,
+      ">30": 35545,
+      "NO": 54864
+    },
+    "unexpected_targets": 0,
+    "percentages": {
+      "<30": 11.1599,
+      ">30": 34.9282,
+      "NO": 53.9119
+    },
+    "unique_patients": 71518,
+    "repeat_patients": 16773,
+    "duplicate_encounters": 0,
+    "coded_unknown": {
+      "admission_type_id": 10396,
+      "discharge_disposition_id": 4680,
+      "admission_source_id": 7067
+    },
+    "absent_from_lookup": {
+      "admission_type_id": 0,
+      "discharge_disposition_id": 0,
+      "admission_source_id": 0
+    },
+    "published_records": 101766,
+    "dimensions_match": true
+  },
+  "lookup_sizes": {
+    "admission_type_id": 8,
+    "discharge_disposition_id": 30,
+    "admission_source_id": 25
+  },
+  "sha256_before": {
+    "diabetes_012_health_indicators_BRFSS2015.csv": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+    "processed.cleveland.data": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "diabetic_data.csv": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "IDS_mapping.csv": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+  },
+  "sha256_after": {
+    "diabetes_012_health_indicators_BRFSS2015.csv": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+    "processed.cleveland.data": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "diabetic_data.csv": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "IDS_mapping.csv": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+  },
+  "seconds": 7.9605
+}
