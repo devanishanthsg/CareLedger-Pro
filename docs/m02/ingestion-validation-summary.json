@@ -1,0 +1,138 @@
+{
+  "reconciled": true,
+  "datasets": {
+    "diabetes": {
+      "records": 253680,
+      "columns": 22,
+      "schema_version": "1.0",
+      "valid_cells": 5580960,
+      "manifest": "diabetes-acquisition-manifest.json",
+      "candidates": 21,
+      "missing": {},
+      "unknown": {},
+      "unexpected": {},
+      "mismatches": [],
+      "markers": {},
+      "malformed": 0,
+      "targets": {
+        "0.0": 213703,
+        "1.0": 4631,
+        "2.0": 35346
+      },
+      "unexpected_targets": 0,
+      "duplicate_excess": 23899,
+      "literal_none": {},
+      "unknown_invalid": {},
+      "incomplete_rows": 0,
+      "missing_cells": 0
+    },
+    "heart": {
+      "records": 303,
+      "columns": 14,
+      "schema_version": "1.0",
+      "valid_cells": 4236,
+      "manifest": "heart-disease-acquisition-manifest.json",
+      "candidates": 13,
+      "missing": {
+        "thal": 2,
+        "ca": 4
+      },
+      "unknown": {},
+      "unexpected": {},
+      "mismatches": [],
+      "markers": {
+        "?": 6
+      },
+      "malformed": 0,
+      "targets": {
+        "0": 164,
+        "1": 55,
+        "2": 36,
+        "3": 35,
+        "4": 13
+      },
+      "unexpected_targets": 0,
+      "duplicate_excess": 0,
+      "literal_none": {},
+      "unknown_invalid": {},
+      "incomplete_rows": 6,
+      "missing_cells": 6
+    },
+    "readmission": {
+      "records": 101766,
+      "columns": 50,
+      "schema_version": "1.0",
+      "valid_cells": 4873305,
+      "manifest": "readmission-acquisition-manifest.json",
+      "candidates": 47,
+      "missing": {
+        "weight": 98569,
+        "payer_code": 40256,
+        "diag_2": 358,
+        "diag_3": 1423,
+        "medical_specialty": 49949,
+        "race": 2273,
+        "diag_1": 21
+      },
+      "unknown": {
+        "admission_type_id": 10396,
+        "discharge_disposition_id": 4680,
+        "admission_source_id": 7067,
+        "gender": 3
+      },
+      "unexpected": {},
+      "mismatches": [],
+      "markers": {
+        "?": 192849
+      },
+      "malformed": 0,
+      "targets": {
+        "<30": 11357,
+        ">30": 35545,
+        "NO": 54864
+      },
+      "unexpected_targets": 0,
+      "duplicate_excess": 0,
+      "literal_none": {
+        "max_glu_serum": 96420,
+        "A1Cresult": 84748
+      },
+      "unknown_invalid": {
+        "gender": 3
+      },
+      "incomplete_rows": 100723,
+      "missing_cells": 192849,
+      "coded_unknown": {
+        "admission_type_id": 10396,
+        "discharge_disposition_id": 4680,
+        "admission_source_id": 7067
+      },
+      "absent_from_lookup": {
+        "admission_type_id": 0,
+        "discharge_disposition_id": 0,
+        "admission_source_id": 0
+      },
+      "unique_patients": 71518,
+      "repeat_patients": 16773,
+      "duplicate_encounters": 0
+    }
+  },
+  "mapping_sizes": {
+    "admission_type_id": 8,
+    "discharge_disposition_id": 30,
+    "admission_source_id": 25
+  },
+  "before": {
+    "diabetes": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+    "heart": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "readmission": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "mapping": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+  },
+  "after": {
+    "diabetes": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+    "heart": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "readmission": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "mapping": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+  },
+  "seconds": 21.7531
+}
