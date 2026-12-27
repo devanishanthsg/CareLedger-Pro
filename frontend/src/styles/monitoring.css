@@ -1,0 +1,44 @@
+.monitor { overflow-wrap: anywhere }
+.monitor > section, .monitor-pair { margin-top: var(--s6) }
+.monitor h2 { margin: 0 0 var(--s3) }
+.monitor-banner {
+  background: var(--forest);
+  color: white;
+  border-radius: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.monitor-intro, .monitor-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+.monitor-intro > div { flex: 1 1 18rem }
+.monitor-banner h2 { color: white; margin: 0 }
+.monitor-banner p, .monitor-banner dt { color: var(--sage) }
+.monitor-banner .button:disabled { background: var(--sage); color: var(--forest); opacity: .8 }
+.monitor-origin { margin-top: var(--s4); border-top: 1px solid #ffffff40 }
+.monitor-origin summary { padding: .8rem 0; cursor: pointer; font-weight: 600 }
+.monitor-origin summary:focus-visible { outline: 3px solid white; outline-offset: 2px }
+.monitor-origin dl, .monitor-grid, .monitor-pair {
+  display: grid;
+  gap: var(--s4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.monitor-origin dl { font-size: var(--sm); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)) }
+.monitor dl, .monitor dd { margin: 0 }
+.monitor dd { font-weight: 600 }
+.monitor-grid .stat { display: grid; gap: var(--s2) }
+.monitor .monitor-grid .stat dd { font-size: 1.125rem; color: var(--muted) }
+.monitor-grid .card { border-top: 3px solid #0D9488; box-shadow: 0 3px 12px #102e2b08 }
+.monitor-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)) }
+.monitor-pair .monitor-policy { background: var(--sage) }
+.monitor-list > div { justify-content: space-between; border-top: 1px solid #102e2b26; padding: .8rem 0; font-size: var(--sm) }
+.monitor-pair p { margin-bottom: var(--s4) }
+@media (min-width: 1200px) {
+  .monitor-grid:has(> :nth-child(6)) { grid-template-columns: repeat(3, 1fr) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .monitor-origin summary { transition: color .16s ease }
+  .monitor-origin summary:hover { color: var(--sage) }
+}
