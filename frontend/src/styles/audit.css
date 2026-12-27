@@ -1,0 +1,51 @@
+.audit { overflow-wrap: anywhere }
+.audit > section, .audit-source { margin-top: var(--s6) }
+.audit h2 { margin: 0 0 var(--s2) }
+.audit section p { margin-bottom: var(--s4) }
+.audit-source, .audit-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s3) }
+.audit-source {
+  justify-content: space-between;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 1.5rem;
+  background: var(--forest);
+  color: white;
+}
+.audit-source h2 { color: white }
+.audit-source p { color: var(--sage) }
+.audit-source .button:disabled { background: var(--sage); color: var(--forest); opacity: .8 }
+.audit-summary, .audit fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--s4);
+}
+.audit-summary .card { border-top: 3px solid #0D9488; box-shadow: 0 3px 12px #102e2b08 }
+.audit-summary .stat { display: grid; gap: var(--s2) }
+.audit .audit-summary .stat dd { font-size: 1.125rem; color: var(--muted) }
+.audit fieldset { margin: 0; padding: 0; min-width: 0; border: 0 }
+.audit .field { font-size: var(--sm); font-weight: 600 }
+.audit select, .audit input { width: 100%; min-width: 0; border: 1px solid var(--muted); border-radius: .75rem; padding: .7rem; font: inherit }
+.audit fieldset :is(input,select):disabled { background: var(--canvas); color: var(--muted); opacity: 1; border-color: var(--line) }
+.audit fieldset > :is(div,p) { grid-column: 1 / -1 }
+.audit nav { margin-top: var(--s4); justify-content: flex-end }
+.audit-scroll { overflow: auto }
+.audit table { width: 100%; border-collapse: collapse; font-size: var(--sm) }
+.audit :is(th,td,caption) { padding: .75rem; text-align: left; border-bottom: 1px solid var(--line) }
+.audit th { background: var(--sage) }
+.audit td { min-width: 8rem; vertical-align: top }
+.audit dialog { width: min(92vw, 32rem); max-height: 85dvh; border: none; border-radius: 1.25rem; color: var(--forest); padding: 1.5rem }
+.audit dialog::backdrop { background: #102e2b99 }
+.audit dialog dl > div { padding: .6rem 0; border-top: 1px solid var(--line) }
+.audit dialog dd { margin: 0; font-weight: 600 }
+@media (max-width: 768px) {
+  .audit thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .audit :is(table,tbody,tr,td,caption) { display: block }
+  .audit td::before { content: attr(data-label); display: block; font-weight: 600 }
+  .audit td:has(dialog)::before { content: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .audit :is(.card, input, select) { transition: border-color .16s ease }
+  .audit :is(input, select):focus { border-color: var(--forest) }
+  .audit .card:focus-within { border-color: #0D9488 }
+  .audit dialog[open] { transition: opacity .16s ease }
+  @starting-style { .audit dialog[open] { opacity: 0 } }
+}
