@@ -13,7 +13,9 @@ async def test_liveness(client):
     assert result.json() == {"status": "UP"}
 
 
-async def test_readiness_reports_only_current_capabilities(client):
+async def test_readiness_reports_only_current_capabilities(app, client):
+    # Keep N01's healthy-core assertion independent of MySQL availability.
+    app.dependency_overrides[core_ready] = lambda: True
     result = await client.get(HEALTH + "/ready")
     assert result.status_code == 200
     assert result.json() == {

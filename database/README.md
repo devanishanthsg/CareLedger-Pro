@@ -1,12 +1,12 @@
 # CareLedger-Pro database design · N02
 
-**Proposed reference schema — static design, MySQL execution verification pending N03.** This is a research coordinator for three simulated hospitals. Diabetes comes first. Heart disease and 30-day readmission reuse the same relations. No clinical validation, live database, seed account, migration or installation is implied.
+**N02 reference schema.** [N03 execution evidence and instructions](docs/n03-integration.md) cover local synthetic use on MySQL 8.0.44. This is a research coordinator for three simulated hospitals. Diabetes comes first. Heart disease and 30-day readmission reuse the same relations. Clinical validation remains outside this prototype.
 
 Start with the [four ER diagrams](docs/erd.md), then consult the [reference SQL](schema.sql), [column dictionary](docs/data-dictionary.md), [invariants and transaction boundaries](docs/transactions.md), [index inventory](docs/indexes.md), [capacity model](docs/storage-budget.md) and [synthetic acceptance plan](tests/acceptance-cases.md).
 
 ## Compatibility and evidence boundary
 
-Target a patched [MySQL 8.4 LTS](https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html) with InnoDB, strict mode and UTC sessions. Pin the actual release in N03. Require enforced [CHECK constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html), exact primary or unique [foreign key targets](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html), utf8mb4_0900_bin and queue-only [locking reads with SKIP LOCKED](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html). Use restrictive FK defaults without cascades. No JSON, generated columns or deferred enforcement needed. The single ALTER closes a table definition cycle. No row needs a missing parent.
+Target a patched [MySQL 8.4 LTS](https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html) with InnoDB, strict mode and UTC sessions. Retest on the selected 8.4 build before deployment. Require enforced [CHECK constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html), exact primary or unique [foreign key targets](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html), utf8mb4_0900_bin and queue-only [locking reads with SKIP LOCKED](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html). Use restrictive FK defaults without cascades. No JSON, generated columns or deferred enforcement needed. The single ALTER closes a table definition cycle. No row needs a missing parent.
 
 The [baseline](../docs/project-baseline.md), [registry](../contracts/contract-registry.md), [corrections](../contracts/corrections-register.md), earlier G02/G03 task briefs and explicit N02 and N02-R1 requirements inform this proposal. The full resulting architecture and wire reports were unavailable. The registry indexes interfaces only. N02-R1 supplies the G03 working limits below. Shared approval remains pending. Additional state edges, timing, signer rejection rules, receipt fields and comparison mappings are proposals. Do not freeze a wire contract from these column choices.
 
@@ -77,9 +77,11 @@ The N02 structural check read the SQL as text with Python's standard library. It
 
 Keep [shared reviews and feasibility work](../docs/outstanding-verifications.md) open, including G01 confirmation, G02 review, joint G03 approval, G04 shared review, dataset licensing, ML/FedAvg, CLM1, driver compatibility, Go/CometBFT, validator resources, security, signing, recovery, research and storage evidence. Preserve N01-F01 body enforcement, F02 dependency vulnerability review, F03 frontend origin, F04 scientific stack compatibility, F05 offline Swagger assets, F06 shared README status and F07 independent review. N01 and N02 are integrated on develop under [G05-R3](../docs/development-workflow.md#g05-r3-prerequisite-review).
 
-C-FIX-01 distribution, 02 Python/Go CJ1 fixtures, 03 durable replay, 04 post-freeze deactivation, 05 trusted RPC limits and 06 hospital-local inference remain open. Only the physical design portion of C-FIX-03 is addressed here. The separately published N09-A prototype supplies limited evidence for C-FIX-02 and C-FIX-05. N03 still needs MySQL runtime verification.
+C-FIX-01 distribution, 02 Python/Go CJ1 fixtures, 03 durable replay, 04 post-freeze deactivation, 05 trusted RPC limits and 06 hospital-local inference remain open. Only the physical design portion of C-FIX-03 is addressed here. The separately published N09-A prototype supplies limited evidence for C-FIX-02 and C-FIX-05. N03 verifies receipt persistence across connections. Service replay remains open.
 
-**N03 handoff after gates**
+**Original N02 handoff criteria**
+
+See the [N03 results](docs/n03-integration.md) for completed steps and remaining work.
 
 1. Approve a patched MySQL release and driver. Verify strict mode, collation, UTC, unsigned mappings, binary round trips, enforced checks and queue locking in a disposable schema.
 2. Map SQLAlchemy types, relationships and constraint names, including the late base FK. Initialize Alembic and generate a reviewed initial migration as the only authoritative executable history. Compare information_schema, SHOW CREATE TABLE and indexes with this snapshot. Resolve drift by review. Never bootstrap both paths.
