@@ -2,6 +2,8 @@
 
 M13 Task 03 | Monish and Nishanth review required
 
+For current behavior see the [M14 verification matrix](m14/task-14-implementation-report.md). The paths and role labels below are implemented in the demo. Login selects a workspace in memory. References to signed-in roles, restoration, HTTP responses, service data and operations describe future integration only.
+
 These are browser paths. REST paths and authentication are pending G03. Role access is a proposal for G02 and G03 review. Each page has one canonical path. Shared pages inherit the signed-in role's layout and scope.
 
 | Page | Path | Access | Purpose and boundary |
