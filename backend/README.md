@@ -1,0 +1,122 @@
+# CareLedger-Pro backend
+
+N01 provides a loopback FastAPI process for liveness and readiness checks.
+It has no database, accounts, worker, training engine or ledger connections.
+This is an engineering research prototype with no clinical validation.
+
+## Windows PowerShell
+
+Tested with Windows x64, CPython 3.12.3 and the bundled pip 24.0.
+The pins in [requirements.txt](requirements.txt) cover runtime dependencies.
+[requirements-dev.txt](requirements-dev.txt) includes those pins and the test tools.
+Other platforms and Python versions are unverified.
+
+Start at the repository root. Check free space on the project and temporary
+volumes and preserve at least 1 GB on each. Create the environment once, only
+if it does not already exist.
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+Use the environment interpreter directly. No activation or execution policy
+change is needed. These settings apply to the current PowerShell session.
+
+```powershell
+$env:PIP_CONFIG_FILE = 'nul'
+.\.venv\Scripts\python.exe -I -m pip --isolated --require-virtualenv --disable-pip-version-check --no-cache-dir --timeout 18 --retries 1 install --index-url https://pypi.org/simple --only-binary=:all: --no-compile -r backend/requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip check
+Set-Location backend
+..\.venv\Scripts\python.exe -B -m pytest -q --tb=short -p no:cacheprovider
+..\.venv\Scripts\python.exe -B -m app.main
+```
+
+The last command runs Uvicorn on `127.0.0.1:8000` by default. Stop with Ctrl+C.
+Use an available local port if 8000 is occupied. The launcher disables Uvicorn
+access and proxy-header processing. If invoking Uvicorn directly, use
+`..\.venv\Scripts\python.exe -B -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log --no-proxy-headers`.
+The explicit command-line socket options control that launch.
+
+## Configuration
+
+Defaults work without credentials or a real environment file. Process variables
+override the optional repository-root `.env` regardless of the working directory.
+The shared [.env.example](../.env.example) contains provisional values for
+future modules. N01 ignores those unused integration keys. Never put real secrets
+in the template. For example, set `$env:BACKEND_PORT = '8100'` before launching
+`python -m app.main` with the project interpreter.
+
+| Variable | Default and rule |
+|---|---|
+| APP_NAME | CareLedger-Pro |
+| APP_ENV | development. Also accepts test and production. |
+| API_VERSION | v1, from which the router builds `/api/v1` |
+| BACKEND_HOST | Only `127.0.0.1` |
+| BACKEND_PORT | 8000, from 1 through 65535 |
+| LOG_LEVEL | INFO. Also accepts DEBUG, WARNING, ERROR and CRITICAL. |
+| DEBUG | false. Enables extra console diagnostics only. HTTP tracebacks stay off. |
+| DOCS_ENABLED | Enabled by default only in development. Set false to disable all three documentation routes. |
+| FRONTEND_ORIGIN | Development defaults to `http://127.0.0.1:5173`. Other environments default to no allowed origins. |
+
+Production rejects enabled docs, debug behavior, DEBUG logging and non-HTTPS
+browser origins. The frontend setting accepts comma-separated canonical HTTP(S)
+origins without paths, trailing slashes, wildcards or credentials. Explicitly add
+`http://localhost:5173` if that is the actual origin. CORS permits GET, supports
+Authorization, Content-Type and Idempotency-Key, exposes X-Request-ID and leaves
+credentialed browser requests disabled. CORS provides no authentication.
+
+## HTTP contract
+
+| GET path | Expected HTTP status | Body |
+|---|---|---|
+| `/api/v1/health` | 200 | `{"status":"UP"}` |
+| `/api/v1/health/ready` | 200 | `{"status":"DEGRADED","core_api":"READY","training":"TEMPORARILY_UNAVAILABLE"}` |
+
+The readiness decision returns HTTP 503 with `NOT_READY` and `core_api=NOT_READY`
+when the core cannot serve safely. Tests inject that condition via a dependency
+override. The current core needs no external services. Future MySQL, worker and
+ledger integrations must supply measured dependency state before reporting full
+readiness. No admin diagnostics are exposed.
+
+Development URLs are [Swagger UI](http://127.0.0.1:8000/docs),
+[ReDoc](http://127.0.0.1:8000/redoc) and
+[OpenAPI JSON](http://127.0.0.1:8000/openapi.json).
+The interactive HTML pages reference external UI assets. The JSON schema and
+in-process tests require no internet connection.
+
+Each HTTP response carries a new server-generated UUIDv4 in `X-Request-ID`.
+Client-supplied IDs are ignored. An unknown route returns HTTP 404 with the
+same ID in the error body. Illustrative shape:
+
+```json
+{"error":{"code":"RESOURCE_NOT_FOUND","message":"The requested resource was not found.","request_id":"<server UUIDv4>"}}
+```
+
+C02 maps 400, 404, 413, 422, 500 and 503 to reviewed public messages. Other
+framework errors retain their status and use the proposed fallback `HTTP_ERROR`,
+including 405 with Allow. Raw rejected values and optional validation details
+are omitted. Readiness 503 uses the separate C29 capability response.
+
+## Code and verification
+
+- `app/main.py` exposes `create_app(settings)` and `app`. It composes the
+  versioned router, handlers, error boundary, CORS and request context.
+- `app/api/v1/` contains only the router and health routes. `app/schemas/`
+  defines health and error responses.
+- `app/core/` owns settings, diagnostic logging and errors.
+  `app/middleware/` owns HTTP request IDs, timing and CORS preflight handling.
+- `tests/` uses pytest, AnyIO and HTTPX's in-process ASGI transport, including
+  explicit startup and shutdown. Synthetic failure routes exist only in tests.
+
+Console diagnostics use UTC, severity, request ID, method, registered route
+template, status and duration. Unknown paths use a fixed label. Bodies, raw URLs,
+headers and exception text stay out of request logs. The HTTP error boundary
+handles unexpected route failures before they reach Uvicorn's traceback logger.
+These diagnostics provide no durable N13 audit trail.
+
+N02 owns MySQL schema design. N03 owns connections, repositories and transaction
+integration. Before N04 accepts request bodies, enforce the proposed 32 KiB JSON
+limit during actual byte consumption and test missing or misleading Content-Length.
+N01 implements a 413 error mapping only. It has no body-size enforcement or
+public body-processing endpoints. Keep the [six shared corrections](../contracts/corrections-register.md)
+open until independently resolved.
