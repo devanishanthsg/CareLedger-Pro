@@ -1,21 +1,21 @@
 # Module tracker
 
 40 original modules, comprising 15 for Nishanth, 15 for Monish and 10 shared.
-All 30 individual implementation modules are unstarted.
+N01 and N02 are integrated. N09-A is separate prototype evidence within N09.
 
 ## Nishanth
 
 | ID | Module | Status |
 |---|---|---|
 | N01 | Backend architecture | IMPLEMENTED and integrated. Nishanth's owner review passed with Codex assistance. Monish's independent review is deferred. [FastAPI foundation](../backend/README.md) includes typed configuration, v1 health, C02 errors, request IDs, safe logging, CORS and OpenAPI. Windows Python 3.12.3, pip check clean, 46 passed, 0 failed, 0 skipped. Live loopback verified both health routes, docs, schema, 404 and shutdown. Training unavailable, dependency checks and N04 body limits pending. |
-| N02 | Database design | DESIGN COMPLETE — Owner review passed with Codex assistance. Monish's independent review is deferred. Nishanth owns the [reference DDL, ERDs, dictionary, transactions, indexes, estimates and test plan](../database/README.md). N02-R1 aligns CLM1, profile, manifest and ledger limits with the G03 working baseline. Static checks passed for 23 tables and 69 future cases including G05-F01. C-FIX-03 physical design only. Shared ML, ledger and recovery decisions open. MySQL execution, migrations and runtime verification pending N03. |
-| N03 | Database integration | NOT_STARTED |
+| N02 | Database design | DESIGN COMPLETE and integrated — Owner review passed with Codex assistance. Monish's independent review is deferred. Nishanth owns the [reference DDL, ERDs, dictionary, transactions, indexes, estimates and test plan](../database/README.md). N02-R1 aligns CLM1, profile, manifest and ledger limits with the G03 working baseline. Static checks passed for 23 tables and 69 future cases including G05-F01. C-FIX-03 physical design only. Shared ML, ledger and recovery decisions open. MySQL execution, migrations and runtime verification pending N03. |
+| N03 | Database integration | NOT_STARTED. Prerequisites verified. Separate authorization required. |
 | N04 | REST API development | NOT_STARTED |
 | N05 | Authentication | NOT_STARTED |
 | N06 | Role-based access control | NOT_STARTED |
 | N07 | Hospital management | NOT_STARTED |
 | N08 | Federated training orchestration | NOT_STARTED |
-| N09 | CometBFT blockchain network | NOT_STARTED |
+| N09 | CometBFT blockchain network | N09-A single-validator feasibility verified in [PR #3](https://github.com/devanishanthsg/CareLedger-Pro/pull/3), published separately. Independent review deferred. Full N09 and N09-B remain open. |
 | N10 | Blockchain transaction management | NOT_STARTED |
 | N11 | Merkle tree system | NOT_STARTED |
 | N12 | Model integrity verification | NOT_STARTED |
@@ -54,7 +54,7 @@ the full network and four-validator research. Both are subdivisions of N09.
 | G02 | Architecture | Conditionally approved by Nishanth, peer review and feasibility pending |
 | G03 | Communication contracts | Conditionally approved by Nishanth, shared approval and six corrections pending |
 | G04 | Repository setup | Local foundation prepared, remote synchronization and shared review pending |
-| G05 | Integration | NOT_STARTED |
+| G05 | Integration | [G05-R3](development-workflow.md#g05-r3-prerequisite-review) completed the N03 prerequisites. End-to-end integration remains open. |
 | G06 | End-to-end testing | NOT_STARTED |
 | G07 | Research validation | NOT_STARTED |
 | G08 | Resource optimization | NOT_STARTED |

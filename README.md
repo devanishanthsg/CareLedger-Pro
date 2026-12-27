@@ -11,9 +11,11 @@ A blockchain-enabled federated learning research platform for multi-disease pred
 
 Under development.
 
-The repository currently contains configuration examples and planning documents.
-All 30 individual implementation modules are unstarted. No application, trained
-model or validator network is available yet.
+The [FastAPI foundation](backend/README.md) and [MySQL design](database/README.md)
+are integrated on `develop`. The [G05 prerequisite review](docs/development-workflow.md#g05-r3-prerequisite-review)
+cleared N03 to begin under separate authorization. MySQL runtime verification
+and end-to-end integration remain pending. The [single-validator prototype](https://github.com/devanishanthsg/CareLedger-Pro/pull/3)
+is published separately.
 
 ## Research objective
 
@@ -37,8 +39,9 @@ after the diabetes workflow has been validated.
 - MySQL, SQLAlchemy and Alembic, with a database-backed worker and transactional outbox.
 - Scikit-learn, NumPy and Pandas for local training and weighted FedAvg.
 - JWT, Argon2id, SHA-256 and Merkle inclusion proofs.
-- CometBFT with a minimal Go ABCI application, subject to feasibility. CLM1
-  artifacts, CJ1 encoding and Ed25519 signatures remain proposals.
+- CometBFT with a Go ABCI application. The prototype exercised CJ1 and
+  Ed25519 with one validator. Four-validator feasibility, CLM1 and shared
+  protocol approval remain open.
 
 ## Working together
 

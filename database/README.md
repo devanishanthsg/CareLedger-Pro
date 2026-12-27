@@ -75,9 +75,9 @@ The N02 structural check read the SQL as text with Python's standard library. It
 - [ ] Reconcile session, round and model lifecycles, including version zero, blocking and post-freeze behavior.
 - [ ] Approve evaluation comparisons, split and dataset provenance, metric identifiers, units, undefined values and privacy thresholds.
 
-Keep [shared reviews and feasibility work](../docs/outstanding-verifications.md) open, including G01 confirmation, G02 review, joint G03 approval, G04 shared review, dataset licensing, ML/FedAvg, CLM1, driver compatibility, Go/CometBFT, validator resources, security, signing, recovery, research and storage evidence. Preserve N01-F01 body enforcement, F02 dependency vulnerability review, F03 frontend origin, F04 scientific stack compatibility, F05 offline Swagger assets, F06 shared README status and F07 independent review. N01 remains separate from this branch.
+Keep [shared reviews and feasibility work](../docs/outstanding-verifications.md) open, including G01 confirmation, G02 review, joint G03 approval, G04 shared review, dataset licensing, ML/FedAvg, CLM1, driver compatibility, Go/CometBFT, validator resources, security, signing, recovery, research and storage evidence. Preserve N01-F01 body enforcement, F02 dependency vulnerability review, F03 frontend origin, F04 scientific stack compatibility, F05 offline Swagger assets, F06 shared README status and F07 independent review. N01 and N02 are integrated on develop under [G05-R3](../docs/development-workflow.md#g05-r3-prerequisite-review).
 
-C-FIX-01 distribution, 02 Python/Go CJ1 fixtures, 03 durable replay, 04 post-freeze deactivation, 05 trusted RPC limits and 06 hospital-local inference remain open. Only the physical design portion of C-FIX-03 is addressed here. Next proposed milestone is N09-A feasibility after review and separate authorization.
+C-FIX-01 distribution, 02 Python/Go CJ1 fixtures, 03 durable replay, 04 post-freeze deactivation, 05 trusted RPC limits and 06 hospital-local inference remain open. Only the physical design portion of C-FIX-03 is addressed here. The separately published N09-A prototype supplies limited evidence for C-FIX-02 and C-FIX-05. N03 still needs MySQL runtime verification.
 
 **N03 handoff after gates**
 
