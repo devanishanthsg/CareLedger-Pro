@@ -1,0 +1,23 @@
+*, *::before, *::after { box-sizing: border-box }
+body {
+  margin: 0;
+  font: var(--body)/var(--reading) var(--font);
+  color: var(--text);
+  background: var(--background);
+  overflow-wrap: anywhere;
+}
+button, input, select, textarea { font: inherit; color: inherit }
+a { color: var(--info); text-underline-offset: .2em }
+a:hover { text-decoration-thickness: .14em }
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: var(--focus-gap);
+  box-shadow: 0 0 0 var(--focus-gap) var(--surface);
+}
+:where(h1, h2, h3, p) { margin: 0 }
+:where(h1, h2, h3) { font-weight: var(--bold); line-height: var(--tight); letter-spacing: -.03em }
+h2 { font-size: var(--section) }
+h3 { font-size: var(--title) }
+p { color: var(--muted) }
+p + p { margin-top: var(--s3) }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }

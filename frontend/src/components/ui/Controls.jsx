@@ -1,45 +1,56 @@
 import { useId } from 'react'
 
-export function Button({ href, disabled = false, type = 'button', children, onClick, ...props }) {
+export function Button({
+  href, disabled = false, type = 'button', variant = 'primary', size = 'medium',
+  children, onClick, className = '', ...props
+}) {
+  const classes = `button button--${variant} button--${size} ${className}`
   if (href && !disabled) {
-    return <a {...props} className="button" href={href} onClick={onClick}>{children}</a>
+    return <a {...props} className={classes} href={href} onClick={onClick}>{children}</a>
   }
+  // Use a native disabled control even for links, without an actionable URL.
   return (
-    <button {...props} className="button" type={type} disabled={disabled} onClick={onClick}>
+    <button {...props} className={classes} type={type} disabled={disabled}
+      onClick={disabled ? undefined : onClick}>
       {children}
     </button>
   )
 }
 
-export function Card({ as: Element = 'div', children, ...props }) {
-  return <Element {...props} className="card">{children}</Element>
+export function Card({ as: Element = 'div', variant = 'default', className = '', ...props }) {
+  return <Element {...props} className={`card card--${variant} ${className}`} />
 }
 
-export function StatCard({ label, value, unit }) {
+export function StatCard({ label, value, unit, caption, variant }) {
   return (
-    <Card>
+    <Card variant={variant}>
       <dl className="stat">
         <dt>{label}</dt>
-        <dd>{value == null ? 'Unavailable' : [value, unit].join(' ').trim()}</dd>
+        <dd>{value == null ? 'Unavailable' : <>{value}{unit && <small> {unit}</small>}</>}</dd>
       </dl>
+      {caption && <p className="caption">{caption}</p>}
     </Card>
   )
 }
 
-export function Badge({ children }) {
-  return <small className="badge">{children}</small>
+export function Badge({ variant = 'success', children }) {
+  return <small className={`badge tone-${variant}`}>{children ?? variant}</small>
 }
 
-export function Input({ label, id, error, ...props }) {
+export function Input({ label, id, error, hint, ...props }) {
   const generatedId = useId()
   const fieldId = id || generatedId
-  const description = [props['aria-describedby'], error && fieldId + '-error'].filter(Boolean).join(' ')
+  const description = [
+    props['aria-describedby'], hint && fieldId + '-hint', error && fieldId + '-error',
+  ].filter(Boolean).join(' ')
+
   return (
     <div className="field">
       <label htmlFor={fieldId}>{label}</label>
-      <input {...props} id={fieldId} aria-invalid={error ? true : undefined}
+      {hint && <span className="caption" id={fieldId + '-hint'}>{hint}</span>}
+      <input {...props} id={fieldId} aria-invalid={error ? true : props['aria-invalid']}
         aria-describedby={description || undefined} />
-      {error && <span id={fieldId + '-error'} role="alert">{error}</span>}
+      {error && <span id={fieldId + '-error'} className="validation">{error}</span>}
     </div>
   )
 }

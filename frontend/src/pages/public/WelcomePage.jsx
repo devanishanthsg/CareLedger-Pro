@@ -14,23 +14,26 @@ export default function WelcomePage() {
       <section className="hero">
         <Container className="intro">
           <div>
-            <b>Healthcare research platform</b>
+            <b className="eyebrow">Healthcare research platform</b>
             <h1>CareLedger<span>-Pro</span></h1>
             <p>Explore how three simulated hospitals could build prediction models together while keeping patient records at each site.</p>
-            <Button href="#research">Explore research <span aria-hidden="true">↓</span></Button>
+            <Button size="large" href="#research">Explore research <span aria-hidden="true">↓</span></Button>
           </div>
           <HospitalNetwork />
         </Container>
       </section>
-      <Container as="section" id="research">
+      <Container as="section" className="research" id="research">
         <h2>Research areas</h2>
         <div className="cards">
           {topics.map(([title, description, detail, icon]) => (
             <Card as="article" key={title}>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon}/></svg>
+              <svg className="topic-icon" aria-hidden="true" viewBox="0 0 24 24"><path d={icon}/></svg>
               <h3>{title}</h3>
               <p>{description}</p>
-              <details><summary>Learn more<span className="sr"> about {title}</span></summary><p>{detail}</p></details>
+              <details>
+                <summary>Learn more<span className="sr"> about {title}</span></summary>
+                <p>{detail}</p>
+              </details>
             </Card>
           ))}
         </div>

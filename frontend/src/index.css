@@ -1,49 +1,55 @@
 @import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/components.css';
 
-* { box-sizing: border-box }
-body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: var(--navy); background: var(--background) }
-.wrap { width: min(1120px, 90%); margin: auto }
-header, .card { background: var(--surface) }
-.bar, .intro { display: flex; align-items: center; justify-content: space-between }
-.bar { min-height: 72px; gap: 8px; flex-wrap: wrap; padding: 10px 0 }
-.bar strong { display: flex; align-items: center; gap: 10px; font-size: 20px; letter-spacing: -.6px }
-.bar span { background: var(--blue); color: white; width: 36px; text-align: center; border-radius: 10px; line-height: 36px }
-.badge { background: #ccfbf1; color: #115e59; border-radius: 24px; padding: 5px 13px; font-weight: 600 }
-.hero { background: linear-gradient(110deg,#f1f6ff 25%,#dbeafe 75%,#ccfbf1); border-block: 1px solid #dbeafe }
-.intro { padding: 42px 0; gap: 4% }
-.network { width: 44%; flex: none; filter: drop-shadow(0 12px 10px #1e40af15) }
-b { color: #115e59; font-size: 12px; text-transform: uppercase; letter-spacing: 1.7px }
-h1 { margin: 12px 0; font-size: clamp(2rem, 6.2vw, 4.85rem); line-height: 1.1; letter-spacing: -.065em }
-h1 span, summary { color: var(--blue) }
-p, footer { color: var(--muted) }
-.intro p { max-width: 49ch; font-size: 1.125rem; margin: 18px 0 26px }
-.button { font: inherit; border: 0; cursor: pointer; display: inline-flex; gap: 18px; background: var(--blue); color: white; text-decoration: none; padding: 12px 21px; border-radius: var(--radius); font-weight: 600 }
-.button:hover:not(:disabled) { background: #1d4ed8 }
-:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px }
-h2 { margin: 32px 0 18px; letter-spacing: -.04em; font-size: 1.7rem }
-.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; align-items: start }
-.card { padding: var(--space) var(--space) 12px; border-radius: 16px; border: 1px solid #dce4ef; box-shadow: 0 4px 12px #0f172a06 }
-.cards svg { display: block; width: 44px; padding: 10px; border-radius: 12px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; background: #eff6ff }
-.cards .card:nth-child(2) svg { background: #ccfbf1; stroke: var(--teal) }
-.cards .card:last-child svg { background: #eef2ff; stroke: #4338ca }
-h3 { margin: 14px 0 6px; letter-spacing: -.025em }
-.card p { margin: 0 0 8px }
-summary { cursor: pointer; font-weight: 600; font-size: .9rem; line-height: 44px }
-summary:hover { text-decoration: underline }
-.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-footer { padding: 26px 0; font-size: .875rem }
-@media (max-width: 860px) {
-  .cards { grid-template-columns: 1fr }
-  .intro { flex-direction: column; padding: 32px 0 14px }
-  .network { width: min(90%, 360px); margin-top: 20px }
-  h1 { font-size: clamp(2rem, 11vw, 4rem) }
-  .intro p { font-size: 1rem }
+.hero {
+  background: linear-gradient(110deg, var(--hero-start) 25%, var(--info-bg) 75%, var(--success-bg));
+  border-block: var(--border);
 }
-.button:disabled { cursor: not-allowed; background: var(--muted) }
-.field, .state { display: grid; gap: 8px }
-.field input { min-width: 0; font: inherit; padding: 10px; border: 1px solid var(--muted); border-radius: var(--radius) }
-[role="alert"] { color: #991b1b }
-.state { padding: var(--space); justify-items: start; background: var(--surface) }
-.stat { margin: 0 }
-.stat dd { margin: 0; font-size: 1.5rem; font-weight: 600 }
-.simulation { position: sticky; top: 0; z-index: 1; text-align: center; padding: 8px; background: var(--navy); color: var(--surface) }
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  padding-block: var(--s12);
+}
+.network { width: 44%; flex: none; filter: drop-shadow(0 12px 10px #1e40af15) }
+.eyebrow { color: var(--success); font-size: var(--xs); text-transform: uppercase; letter-spacing: .13em }
+.intro h1 { margin-block: var(--s3) var(--s4); font-size: var(--display); letter-spacing: -.06em }
+.intro h1 span { color: var(--blue) }
+.intro p { max-width: 49ch; font-size: var(--lead); margin-bottom: var(--s6) }
+.research { padding-block: var(--s8); scroll-margin-top: var(--s12) }
+.cards {
+  margin-top: var(--space);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+}
+.cards .card { display: flex; flex-direction: column; padding-bottom: var(--s3) }
+.topic-icon {
+  width: var(--touch);
+  padding: var(--s3);
+  border-radius: var(--radius);
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  background: var(--info-bg);
+}
+.cards .card:nth-child(2) .topic-icon { background: var(--success-bg); stroke: var(--success) }
+.cards .card:last-child .topic-icon { background: var(--neutral-bg); stroke: var(--navy) }
+.cards h3 { margin-block: var(--s4) var(--s2) }
+.cards p { margin-bottom: var(--s3) }
+.cards details { margin-top: auto }
+.cards summary { cursor: pointer; color: var(--info); font-weight: var(--medium); font-size: var(--sm); line-height: var(--touch) }
+.cards summary:hover { text-decoration: underline }
+
+@media (max-width: 63.99rem) {
+  .cards { grid-template-columns: 1fr }
+  .intro { padding-block: var(--s8) }
+}
+@media (max-width: 47.99rem) {
+  .intro { flex-direction: column; align-items: start; padding-bottom: var(--s4) }
+  .network { width: min(90%, 22rem); align-self: center }
+  .intro h1 { font-size: clamp(2rem, 11vw, 4rem) }
+}
