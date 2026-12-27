@@ -15,7 +15,18 @@ a:hover { text-decoration-thickness: .14em }
   box-shadow: 0 0 0 var(--focus-gap) var(--surface);
 }
 :where(h1, h2, h3, p) { margin: 0 }
-:where(h1, h2, h3) { font-weight: var(--bold); line-height: var(--tight); letter-spacing: -.03em }
+:where(h1, h2, h3), .brand, .bar strong { font-family: var(--heading-font) }
+:where(h1, h2, h3) { font-weight: var(--bold); line-height: var(--tight); letter-spacing: -.03em; text-wrap: balance }
+:where(button, a, summary, input, select) { scroll-margin-block: 7rem 1rem }
+:where(summary) { cursor: pointer }
+:where(table) { font-variant-numeric: tabular-nums }
+:where(th, td) { vertical-align: top; line-height: 1.5 }
+:where(caption) { font-weight: var(--medium); color: var(--secondary) }
+dialog::backdrop { background: var(--scrim) }
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight !important }
+  [aria-current="page"] { text-decoration: underline }
+}
 h2 { font-size: var(--section) }
 h3 { font-size: var(--title) }
 p { color: var(--muted) }

@@ -12,7 +12,6 @@
 }
 .audit-source h2 { color: white }
 .audit-source p { color: var(--sage) }
-.audit-source .button:disabled { background: var(--sage); color: var(--forest); opacity: .8 }
 .audit-summary, .audit fieldset {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
@@ -22,9 +21,6 @@
 .audit-summary .stat { display: grid; gap: var(--s2) }
 .audit .audit-summary .stat dd { font-size: 1.125rem; color: var(--muted) }
 .audit fieldset { margin: 0; padding: 0; min-width: 0; border: 0 }
-.audit .field { font-size: var(--sm); font-weight: 600 }
-.audit select, .audit input { width: 100%; min-width: 0; border: 1px solid var(--muted); border-radius: .75rem; padding: .7rem; font: inherit }
-.audit fieldset :is(input,select):disabled { background: var(--canvas); color: var(--muted); opacity: 1; border-color: var(--line) }
 .audit fieldset > :is(div,p) { grid-column: 1 / -1 }
 .audit nav { margin-top: var(--s4); justify-content: flex-end }
 .audit-scroll { overflow: auto }
@@ -33,7 +29,6 @@
 .audit th { background: var(--sage) }
 .audit td { min-width: 8rem; vertical-align: top }
 .audit dialog { width: min(92vw, 32rem); max-height: 85dvh; border: none; border-radius: 1.25rem; color: var(--forest); padding: 1.5rem }
-.audit dialog::backdrop { background: #102e2b99 }
 .audit dialog dl > div { padding: .6rem 0; border-top: 1px solid var(--line) }
 .audit dialog dd { margin: 0; font-weight: 600 }
 @media (max-width: 768px) {

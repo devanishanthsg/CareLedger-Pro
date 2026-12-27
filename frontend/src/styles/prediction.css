@@ -63,8 +63,6 @@
 .study-panels h2, .study-panels .field { margin-bottom: var(--s4) }
 .study-panels .state { font-size: var(--sm); border-color: var(--teal); background: var(--canvas) }
 .study-panels .button { margin-top: var(--s4) }
-.study-panels .button:disabled { background: var(--neutral-bg); color: var(--secondary) }
-.study-panels select { width: 100%; min-height: var(--touch); border-radius: var(--radius); font: inherit }
 .prediction .disclaimer { padding: var(--s4); background: var(--sage); border-radius: var(--radius); color: var(--forest) }
 @media (width < 48rem) {
   .study-options, .study-panels { grid-template-columns: minmax(0, 1fr) }

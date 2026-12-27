@@ -46,23 +46,6 @@
 .ledger-tabs button:hover { background: var(--canvas) }
 .ledger-tabs button[aria-selected=true] { background: var(--forest); color: white }
 .ledger-filters { grid-template-columns: 2fr 1fr auto; align-items: end; margin-block: var(--s4) }
-.ledger-filters .field { font-size: var(--sm); font-weight: 600; min-width: 0 }
-.ledger-filters :is(input,select) {
-  min-width: 0;
-  width: 100%;
-  min-height: var(--touch);
-  border: 1px solid var(--control-line);
-  border-radius: var(--radius);
-  font: 400 1rem var(--ui-font);
-  color: var(--forest);
-  padding: var(--s2);
-  background: white;
-}
-.ledger-filters :is(input,select):disabled, .explorer .button:disabled {
-  opacity: 1;
-  background: var(--canvas);
-  color: var(--muted);
-}
 .explorer [role=tabpanel] { scroll-margin-top: 7rem }
 .explorer .state, .explorer [role=tabpanel] p { font-size: var(--sm) }
 .ledger-table { overflow-x: auto; padding: var(--s2) }

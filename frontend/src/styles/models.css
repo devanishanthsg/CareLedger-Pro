@@ -10,18 +10,6 @@
   grid-template-columns: 1fr 1fr auto;
   align-items: end;
 }
-.registry .field { min-width: 0; font-size: var(--sm); font-weight: 600 }
-.registry :is(select, input[type=search]) {
-  font: 400 1rem var(--ui-font);
-  width: 100%;
-  min-width: 0;
-  padding: var(--s2) var(--s3);
-  border: 1px solid var(--control-line);
-  border-radius: var(--radius);
-  background: white;
-  color: var(--forest);
-  min-height: var(--touch);
-}
 .registry-grid { grid-template-columns: 1fr 1fr; align-items: start }
 .inventory {
   display: flex;
@@ -58,7 +46,6 @@
 .model-fields dt { color: var(--muted) }
 .model-fields dd { margin: 0; font-weight: 600; text-align: right }
 .registry code { overflow-wrap: anywhere; min-width: 0 }
-.registry-grid .button:disabled { background: var(--neutral-bg); color: var(--secondary) }
 .integrity .actions, .integrity p, .version-history .button { margin-top: var(--s3) }
 .integrity strong { color: var(--secondary) }
 .version-list { list-style: none; padding: 0 }

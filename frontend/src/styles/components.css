@@ -21,8 +21,9 @@ header { background: var(--surface) }
   z-index: 1;
   padding: var(--s2) var(--s4);
   text-align: center;
-  background: var(--navy);
-  color: var(--surface);
+  background: var(--sage);
+  color: var(--forest);
+  font-size: var(--sm);
 }
 
 .button {
@@ -31,14 +32,14 @@ header { background: var(--surface) }
   max-width: 100%;
   min-height: var(--touch);
   padding: var(--s2) var(--s4);
-  background: var(--blue);
+  background: var(--forest);
   color: var(--surface);
   font-weight: var(--medium);
   border: 1px solid transparent;
   border-radius: var(--radius);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--fast);
+  transition: background-color var(--fast), color var(--fast), transform var(--fast);
 }
 .button--small { padding-inline: var(--s3); font-size: var(--sm) }
 .button--large { padding: var(--s3) var(--s6); font-size: var(--lead) }
@@ -46,12 +47,16 @@ header { background: var(--surface) }
 .button--danger { background: var(--danger) }
 .button--outline { color: var(--info); background: var(--surface); border-color: currentColor }
 .button--ghost { background: transparent; color: var(--info) }
-.button:hover:not(:disabled) { background: var(--info) }
+.button:hover:not(:disabled) { background: var(--success) }
 .button--secondary:hover:not(:disabled) { background: var(--secondary) }
 .button--danger:hover:not(:disabled) { background: var(--error) }
 .button:is(.button--outline,.button--ghost):hover:not(:disabled) { background: var(--info-bg) }
 .button:active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor }
-.button:disabled, .field input:disabled {
+@media (prefers-reduced-motion: no-preference) {
+  .button:active:not(:disabled) { transform: translateY(1px) }
+}
+.button:disabled, .field :is(input,select):disabled {
+  opacity: 1;
   background: var(--neutral-bg);
   border-color: var(--control-line);
   color: var(--muted);
@@ -91,9 +96,19 @@ header { background: var(--surface) }
 }
 @keyframes spin { to { transform: rotate(1turn) } }
 
-.field { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--s2) }
-.field label { font-weight: var(--medium) }
-.field input {
+.field {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--s2);
+  font-size: var(--sm);
+  font-weight: var(--medium);
+}
+.field :is(input, select) {
+  width: 100%;
+  font: 400 var(--body)/1.4 var(--ui-font);
+  color: var(--forest);
+  transition: border-color var(--fast);
   min-width: 0;
   min-height: var(--touch);
   padding: var(--s2) var(--s3);
@@ -102,7 +117,7 @@ header { background: var(--surface) }
   background: var(--surface);
 }
 .field input::placeholder { color: var(--muted); opacity: 1 }
-.field input:focus { border-color: var(--blue) }
-.field input[aria-invalid="true"] { border: 2px solid var(--error) }
+.field :is(input,select):focus { border-color: var(--success) }
+.field :is(input,select)[aria-invalid="true"] { border: 2px solid var(--error) }
 .validation { color: var(--error); font-size: var(--sm) }
 .validation::before { content: "Error: "; font-weight: var(--bold) }

@@ -7,12 +7,12 @@
   --navy: #0F172A;
   --blue: #2563EB;
   --teal: #0D9488;
-  --background: #F8FAFC;
+  --background: var(--canvas);
   --surface: #FFFFFF;
-  --text: var(--navy);
+  --text: var(--forest);
   --secondary: #334155;
   --muted: #475569;
-  --line: #d8e2ee;
+  --line: #d3e0d9;
   --control-line: #64748b;
   --success: #115e59;
   --success-bg: #ccfbf1;
@@ -20,15 +20,15 @@
   --warning-bg: #fef3c7;
   --error: #991b1b;
   --error-bg: #fee2e2;
-  --info: #1e40af;
-  --info-bg: #dbeafe;
+  --info: var(--forest);
+  --info-bg: var(--sage);
   --neutral: var(--secondary);
   --neutral-bg: #e2e8f0;
   --danger: #b91c1c;
   --hero-start: #f1f6ff;
 
-  --font: system-ui, sans-serif;
-  --xs: .75rem;
+  --font: var(--ui-font);
+  --xs: .8125rem;
   --sm: .875rem;
   --body: 1rem;
   --lead: clamp(1rem, 1.6vw, 1.125rem);
@@ -37,7 +37,7 @@
   --display: clamp(2rem, 6.2vw, 4.75rem);
   --medium: 600;
   --bold: 700;
-  --tight: 1.15;
+  --tight: 1.22;
   --reading: 1.55;
 
   --s1: 4px;
@@ -48,14 +48,16 @@
   --s8: 32px;
   --s12: 48px;
   --radius: 10px;
-  --panel-radius: 16px;
+  --panel-radius: 1.25rem;
   --pill: 999px;
   --border: 1px solid var(--line);
-  --shadow: 0 4px 14px #0f172a08;
-  --raised: 0 8px 24px #0f172a14;
-  --focus: 3px solid var(--navy);
+  --shadow: 0 2px 4px #102e2b04, 0 8px 24px #102e2b08;
+  --raised: 0 10px 26px #102e2b14;
+  --focus: 3px solid var(--success);
   --focus-gap: 3px;
-  --fast: 150ms;
+  --fast: 160ms;
+  --enter: 200ms;
+  --scrim: #102e2b99;
   --spin: 900ms;
   --touch: 44px;
   --content: 70rem;

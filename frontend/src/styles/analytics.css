@@ -12,17 +12,6 @@
   grid-template-columns: minmax(0, 1fr);
 }
 .experiment-controls { grid-template-columns: 1.5fr 1fr 1fr }
-.experiment .field { min-width: 0; font-size: var(--sm); font-weight: 600 }
-.experiment select {
-  width: 100%;
-  padding-inline: var(--s2);
-  border: 1px solid var(--control-line);
-  border-radius: var(--radius);
-  background: white;
-  color: var(--forest);
-  font: 400 1rem var(--ui-font);
-  min-height: var(--touch);
-}
 .experiment select:focus-visible { outline-color: white; box-shadow: none }
 .experiment p { color: var(--sage); font-size: var(--sm); margin-top: var(--s4) }
 .analytics-actions, .analytics-actions [role=group] {
@@ -33,7 +22,6 @@
 .analytics-actions { margin-bottom: var(--s4); justify-content: space-between }
 .analytics-actions .button { font-size: var(--sm); border-radius: var(--pill) }
 .analytics-actions .button[aria-pressed=true] { background: var(--sage); border-color: var(--forest) }
-.analytics-actions .button:disabled { background: var(--neutral-bg); color: var(--secondary) }
 .analytics-results { font-size: var(--sm) }
 .analytics-results .state { background: var(--canvas); color: var(--secondary) }
 .analytics-results .tone-error { background: var(--error-bg); color: var(--error) }

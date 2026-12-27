@@ -47,7 +47,7 @@ export default function DashboardLayout({ children, route, scope }) {
         open={() => drawer.current.showModal()} />
       <SimulationBanner>{workspace.label} · Research only · No authenticated session</SimulationBanner>
       <aside className="rail" id="desktop-menu"><Sidebar scope={scope} /></aside>
-      <dialog ref={drawer} onKeyDown={wrapTab} className="drawer" aria-label="Workspace navigation">
+      <dialog id="workspace-menu" ref={drawer} onKeyDown={wrapTab} className="drawer" aria-label="Workspace navigation">
         <Sidebar scope={scope} close={() => drawer.current.close()} />
       </dialog>
       <div className="canvas">

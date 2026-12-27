@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Badge, Button, Card, Input, StatCard } from '../../components/ui/Controls'
 import { EmptyState, ErrorState, LoadingState } from '../../components/feedback/States'
 import WorkspaceIcon from '../../components/common/WorkspaceIcon'
@@ -45,10 +45,14 @@ export default function HospitalManagementPage() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [selected, select] = useState(null)
-  const [pending, setPending] = useState(null)
+  const [pending, setPending] = useState(undefined)
   const [notice, setNotice] = useState('')
   const dialog = useRef(null)
   const search = useRef(null)
+  // Open only after React commits the correct accessible title and description.
+  useLayoutEffect(() => {
+    if (pending !== undefined) dialog.current?.showModal()
+  }, [pending])
   if (sites == null) return <LoadingState message="Loading demonstration directory…" />
   if (!Array.isArray(sites)) return <ErrorState message="The local directory could not be read." />
 
@@ -64,7 +68,6 @@ export default function HospitalManagementPage() {
 
   function request(site) {
     setPending(site)
-    dialog.current.showModal()
   }
 
   function confirm() {
@@ -114,7 +117,7 @@ export default function HospitalManagementPage() {
       <Button variant="outline" disabled aria-describedby="registration-note">Register hospital</Button>
       <p id="registration-note">Registration requires a backend connection and approved G03 contracts.</p>
     </div>
-    <dialog ref={dialog} aria-labelledby="confirm-title" aria-describedby="confirm-note">
+    <dialog ref={dialog} onClose={() => setPending(undefined)} aria-labelledby="confirm-title" aria-describedby="confirm-note">
       <h2 id="confirm-title">{pending ? (pending.enabled ? 'Disable' : 'Enable') + ' participation for ' + pending.name + '?' : 'Reset demo participation?'}</h2>
       <p id="confirm-note">{pending ? 'This only changes the local demonstration.' : 'Restore Hospital A and B to enabled and Hospital C to disabled. Search and filters will clear.'}</p>
       <div className="actions">

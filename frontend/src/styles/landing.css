@@ -15,7 +15,7 @@
   --space-y: clamp(3rem, 6vw, 6rem);
   background: var(--canvas);
   color: var(--forest);
-  font: 1rem/1.6 Inter, system-ui, sans-serif;
+  font: 1rem/1.6 var(--ui-font);
 }
 .cl-wrap { width: min(90%, 80rem); margin-inline: auto }
 .landing header { background: transparent; border-bottom: 1px solid #dae4de }
@@ -37,7 +37,7 @@
   gap: .5rem;
 }
 .landing a:hover { text-decoration: underline }
-.landing a.cl-brand { font: 800 1.45rem Manrope, system-ui, sans-serif; letter-spacing: -.055em }
+.landing a.cl-brand { font: 800 1.45rem var(--heading-font); letter-spacing: -.045em }
 .cl-brand span { margin-left: -.42rem; font-weight: 600 }
 .cl-bar button { display: none; border: 0; background: transparent; cursor: pointer }
 .landing nav { gap: clamp(1rem, 2.4vw, 2.5rem) }
@@ -63,14 +63,13 @@
   display: inline-flex;
   align-items: center;
   gap: .65rem;
-  font-size: .75rem;
+  font-size: var(--xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .11em;
 }
 .cl-label::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #0d9488 }
-.landing :is(h1,h2,h3) { font-family: Manrope, system-ui, sans-serif }
-.cl-hero h1 { font-size: clamp(4rem, 5.55vw, 5rem); letter-spacing: -.065em; line-height: 1.05; margin: 1.35rem 0 }
+.cl-hero h1 { font-size: clamp(3.5rem, 5.3vw, 4.75rem); letter-spacing: -.052em; line-height: 1.1; margin: 1.35rem 0 }
 .cl-hero em { display: block; font-style: normal; color: #146052 }
 .cl-hero p, .cl-section > p { max-width: 52ch }
 .cl-actions { flex-wrap: wrap; justify-content: start; margin-top: 2rem; gap: .75rem }
@@ -84,7 +83,7 @@
   position: absolute;
   bottom: 5%;
   left: 5%;
-  font: 500 .78rem Inter, sans-serif;
+  font: 500 var(--xs)/1.4 var(--ui-font);
   padding: .55rem 1rem;
   border-radius: 2rem;
   background: var(--forest);
@@ -99,7 +98,8 @@
   flex-direction: column;
   padding: clamp(1.25rem, 2.5vw, 2.25rem);
   background: white;
-  border-radius: 1.5rem;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow);
 }
 .cl-cards article:nth-child(2) { background: var(--sage) }
 .cl-cards article:last-child { background: #dceeed }
@@ -118,7 +118,7 @@
 .cl-end { padding: 5%; border-radius: 2rem; background: var(--forest); color: white }
 .cl-end a.cl-launch { background: white; color: var(--forest) }
 .cl-end a:focus-visible { outline-color: white; box-shadow: none }
-.cl-end a:hover { text-decoration: underline }
+.cl-end a.cl-launch:hover { background: var(--sage); color: var(--forest); text-decoration: underline }
 .landing footer { flex-wrap: wrap; padding-block: 3rem }
 .landing footer nav { flex-wrap: wrap }
 .landing footer p { width: 100% }
@@ -150,7 +150,7 @@
   .cl-hero > div { animation: cl-rise 240ms ease-out }
   .cl-bar nav.is-open { animation: cl-rise 180ms ease-out }
   .landing details[open] p { animation: cl-rise 160ms ease-out }
-  .cl-network.in-view svg { animation: cl-rise 600ms ease-out }
+  .cl-network.in-view svg { animation: cl-rise 260ms ease-out }
   .cl-cards article, .cl-launch span { transition: transform 150ms ease-out }
   .cl-launch:hover span { transform: translate(3px,-3px) }
   @media (hover: hover) {
