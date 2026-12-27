@@ -1,12 +1,13 @@
 import { Badge } from '../ui/Controls'
 import { Container } from './Container'
 
-export function Header({ label = 'Research prototype' }) {
+export function Header({ label = 'Research prototype', children }) {
   return (
     <header>
       <Container className="bar">
         <strong><span className="brand-mark" aria-hidden="true">✚</span> CareLedger-Pro</strong>
         <Badge variant="success">{label}</Badge>
+        {children}
       </Container>
     </header>
   )

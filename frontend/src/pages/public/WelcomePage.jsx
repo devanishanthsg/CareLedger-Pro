@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import HospitalNetwork from '../../assets/HospitalNetwork'
 import { Container } from '../../components/common/Container'
 import { Button, Card } from '../../components/ui/Controls'
@@ -17,7 +18,10 @@ export default function WelcomePage() {
             <b className="eyebrow">Healthcare research platform</b>
             <h1>CareLedger<span>-Pro</span></h1>
             <p>Explore how three simulated hospitals could build prediction models together while keeping patient records at each site.</p>
-            <Button size="large" href="#research">Explore research <span aria-hidden="true">↓</span></Button>
+            <div className="actions">
+              <Button size="large" href="#research">Explore research <span aria-hidden="true">↓</span></Button>
+              <Link to="/login">Choose a demo workspace</Link>
+            </div>
           </div>
           <HospitalNetwork />
         </Container>
