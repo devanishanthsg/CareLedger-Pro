@@ -1,0 +1,19 @@
+# Standard CPython 3.14, Windows AMD64. Verified PyPI wheels only.
+# pandas-3.0.3-cp314-cp314-win_amd64.whl
+pandas==3.0.3 --hash=sha256:3c20a521bbb85902f79f7270c80a59e1b5452d96d170c034f207181870f97ac5
+# numpy-2.4.6-cp314-cp314-win_amd64.whl
+numpy==2.4.6 --hash=sha256:b507f5c4c1d508876d1819b6bf9a49d365b96320b5d4993426b33a23ca4b8261
+# scikit_learn-1.8.0-cp314-cp314-win_amd64.whl
+scikit-learn==1.8.0 --hash=sha256:56079a99c20d230e873ea40753102102734c5953366972a71d5cb39a32bc40c6
+# scipy-1.17.1-cp314-cp314-win_amd64.whl
+scipy==1.17.1 --hash=sha256:3877ac408e14da24a6196de0ddcace62092bfc12a83823e92e49e40747e52c19
+# joblib-1.5.3-py3-none-any.whl
+joblib==1.5.3 --hash=sha256:5fc3c5039fc5ca8c0276333a188bbd59d6b7ab37fe6632daa76bc7f9ec18e713
+# threadpoolctl-3.6.0-py3-none-any.whl
+threadpoolctl==3.6.0 --hash=sha256:43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb
+# python_dateutil-2.9.0.post0-py2.py3-none-any.whl
+python-dateutil==2.9.0.post0 --hash=sha256:a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427
+# six-1.17.0-py2.py3-none-any.whl
+six==1.17.0 --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274
+# tzdata-2026.2-py2.py3-none-any.whl
+tzdata==2026.2 --hash=sha256:bbe9af844f658da81a5f95019480da3a89415801f6cc966806612cc7169bffe7
