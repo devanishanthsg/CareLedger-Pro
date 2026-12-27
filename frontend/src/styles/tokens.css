@@ -1,0 +1,10 @@
+:root {
+  --navy: #0F172A;
+  --blue: #2563EB;
+  --teal: #0D9488;
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --muted: #475569;
+  --space: clamp(16px, 2.5vw, 24px);
+  --radius: 9px;
+}
