@@ -2,20 +2,22 @@ import Visualization from '../../components/visualization/Visualization'
 import { workspaces } from '../../routes/routeConfig'
 import { scopesFor } from '../analytics/measures'
 import { ScoreTrack } from '../analytics/Evaluation'
-import { overheadRows } from './overhead'
+import { overheadRows, proofComparison } from './overhead'
 import '../../styles/ledger-overhead.css'
 
 const titles = {
+  proof: 'Merkle proof verification duration',
   latency: 'Transaction confirmation latency', audit: 'Audit verification duration',
   hash: 'Model hash verification duration', storage: 'Blockchain storage growth',
 }
 
-function TimingPoints({ rows }) {
-  const max = rows.reduce((peak, r) => Math.max(peak, r.values[0] ?? 0), 0)
+function TimingPoints({ rows, maximum }) {
+  const max = maximum ?? rows.reduce((peak, r) => Math.max(peak, r.values[0] ?? 0), 0)
   return <div className="ledger-points">
     {rows.map(({ label, values: [value] }) => <div className="score-track" key={label}>
-      <div><span>{label}</span><strong>{value === null ? 'Unavailable' : value + ' ms'}</strong></div>
-      {value !== null && <ScoreTrack value={max ? value / max : 0} symbol="circle" />}
+      <div><span>{label}</span><strong>{Number.isFinite(value) ? value + ' ms' :
+        value === 'undefined' ? 'Undefined' : 'Unavailable'}</strong></div>
+      {Number.isFinite(value) && <ScoreTrack value={max ? value / max : 0} symbol="circle" />}
     </div>)}
     {max > 0 && <div className="ledger-axis"><span>0 ms</span><span>{max} ms</span></div>}
   </div>
@@ -46,7 +48,7 @@ function StorageSteps({ rows }) {
   </div>
 }
 
-function MeasurementPanel({ panel }) {
+function MeasurementPanel({ panel, maximum }) {
   const { message, rows, description } = overheadRows(panel)
   const title = titles[panel.kind]
   if (message) return <Visualization title={title} message={message} />
@@ -57,7 +59,7 @@ function MeasurementPanel({ panel }) {
     provenance={{ experiment: panel.experiment, study: panel.study }} rows={rows}
     unit={storage ? 'bytes' : 'ms'} rowHeading={storage ? 'Block height' : 'Observation'}
     series={storage ? [{ label: 'Absolute storage' }, { label: 'Signed change · table only' }] : [{ label: 'Elapsed time' }]}
-    renderPlot={storage ? StorageSteps : TimingPoints} />
+    renderPlot={storage ? StorageSteps : props => <TimingPoints {...props} maximum={maximum} />} />
 }
 
 // Explorer is administrator-only. Hospital research views accept summary percentiles only.
@@ -65,13 +67,20 @@ export default function LedgerOverhead({ workspace, view, panels }) {
   const admin = workspace === workspaces[0]
   const permitted = workspaces.includes(workspace) && (view
     ? view.category === 'Audit overhead' && scopesFor(workspace).includes(view.scope) : admin)
-  const visible = permitted && Array.isArray(panels) && panels.filter(panel =>
+  if (permitted && Array.isArray(panels) && panels.length > 8) {
+    return <Visualization title="Blockchain overhead" message="Select at most eight panels." />
+  }
+  const visible = permitted && Array.isArray(panels) ? panels.filter(panel =>
     panel?.authorized === true && Object.hasOwn(titles, panel.kind) &&
     (view ? panel.study === view.study && panel.distribution === view.distribution && panel.scope === view.scope
       : scopesFor(workspace).includes(panel.scope)) &&
-    (admin || (panel.kind === 'latency' && panel.summaryApproved === true && panel.points?.length === 0)))
+    (admin || (panel.kind === 'latency' && panel.summaryApproved === true && panel.points?.length === 0))) : []
+  const proofs = visible.filter(p => p.kind === 'proof')
+  const comparison = proofComparison(proofs)
   return <div className="ledger-overhead">
-    {visible.length ? visible.map((panel, index) => <MeasurementPanel key={index} panel={panel} />) :
+    {comparison.message && <Visualization title={titles.proof} message={comparison.message} />}
+    {visible.length ? visible.map((panel, index) => panel.kind === 'proof' && comparison.message ? null :
+      <MeasurementPanel key={index} panel={panel} maximum={panel.kind === 'proof' ? comparison.maximum : undefined} />) :
       <Visualization title="Blockchain overhead" message="No authorized measurements available. Submission or application acceptance alone does not prove finality." />}
   </div>
 }

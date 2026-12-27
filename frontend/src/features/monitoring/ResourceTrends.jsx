@@ -1,5 +1,7 @@
 import Visualization from '../../components/visualization/Visualization'
 import SampleLine from '../../components/visualization/SampleLine'
+import Bars from '../../components/visualization/Bars'
+import { diskComparison, footprintPolicy } from './diskGrowth'
 import { workspaces } from '../../routes/routeConfig'
 import { scopesFor } from '../analytics/measures'
 import { comparison } from './resourceSeries'
@@ -34,24 +36,47 @@ function Trend({ data, ceiling }) {
       domain={[0, panel.durationMs]} ceiling={ceiling} label={value => value + ' ms'} />} />
 }
 
+function DiskGrowth({ group }) {
+  const { runs, maximum, message } = diskComparison(group)
+  if (message) return <Visualization title="Disk storage growth" message={message} />
+  return runs.map(run => {
+    const { panel, rows } = run
+    const policy = footprintPolicy(run)
+    return <Visualization key={panel.experiment} title={'Disk storage growth · ' + panel.category}
+      state="available" unit="bytes" source={panel.source} rowHeading="Elapsed interval"
+      description={[panel.basis + ' size', panel.definition, panel.scope, 'Baseline ' + panel.baseline,
+        'Left shows decreases and right shows increases. Only recorded intervals are shown.'].join(' · ')}
+      provenance={{ experiment: panel.experiment, study: panel.study }} rows={rows}
+      summary={policy && <p>Last recorded end size · {rows.at(-1).values[1]} bytes · {policy}.</p>}
+      series={[{ label: 'Signed change' }, { label: 'End size · table only' }]}
+      renderPlot={props => <Bars {...props} signed maximum={maximum} />} />
+  })
+}
+
+const metrics = ['CPU utilization', 'Memory consumption', 'Disk storage growth']
+
 export default function ResourceTrends({ workspace, view, panels }) {
   const historical = Boolean(view)
   const title = historical ? 'Historical research measurements' : 'Operational resource trends'
   const allowed = workspaces.includes(workspace) && (historical
     ? view.category === 'Resource efficiency' && scopesFor(workspace).includes(view.scope)
     : workspace === workspaces[0])
-  const visible = allowed && Array.isArray(panels) && panels.length > 0 && panels.length <= 8 &&
+  if (allowed && Array.isArray(panels) && panels.length > 8) {
+    return <Visualization title={title} message="Select at most eight panels." />
+  }
+  const visible = allowed && Array.isArray(panels) && panels.length > 0 &&
     Array.from(panels).every(p => p?.authorized === true &&
-      ['CPU utilization', 'Memory consumption'].includes(p.metric) &&
+      metrics.includes(p.metric) &&
       (historical ? p.mode === 'research' && p.scope === view.scope && p.study === view.study &&
         p.distribution === view.distribution && (workspace.role === 'admin' || p.releaseApproved === true)
         : p.mode === 'operational' && p.scope === 'Overall'))
   if (!visible) return <Visualization title={title} message="Trends require a history of verified measurements." />
   return <section className="resource-trends">
     <h2>{title}</h2>
-    {['CPU utilization', 'Memory consumption'].map(metric => {
+    {metrics.map(metric => {
       const group = panels.filter(p => p.metric === metric)
       if (!group.length) return null
+      if (metric === 'Disk storage growth') return <DiskGrowth key={metric} group={group} />
       const { series, ceiling, message } = comparison(group)
       return message ? <Visualization key={metric} title={metric} message={message} /> :
         series.map(item => <Trend key={metric + item.panel.experiment} data={item} ceiling={ceiling} />)

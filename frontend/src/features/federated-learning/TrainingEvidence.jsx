@@ -5,21 +5,8 @@ import { named } from '../../utils/measurements'
 import { DotPlot } from '../analytics/Evaluation'
 import { historyRows, partitionRows, participation, resourceRows, sites, weightRows } from './evidence'
 import RoundLine from '../../components/visualization/SampleLine'
+import Bars from '../../components/visualization/Bars'
 import '../../styles/training-evidence.css'
-
-function Bars({ rows, unit }) {
-  const max = unit === 'fraction' ? 1 : rows.reduce((n, r) => Math.max(n, Number.isFinite(r.values[0]) ? r.values[0] : 0), 0)
-  return <div className="training-bars">
-    {rows.map(({ label, values: [value] }) => <div key={label}>
-      <span>{label} · {Number.isFinite(value) ? value + ' ' + unit : value === 'undefined' ? 'Undefined' : 'Unavailable'}</span>
-      {Number.isFinite(value) && <svg height="12" focusable="false">
-        <rect width="100%" height="12" rx="4" fill="var(--sage)" />
-        <rect width={(max ? value / max * 100 : 0) + '%'} height="12" rx="4" fill="var(--forest)" />
-      </svg>}
-    </div>)}
-    <div className="round-axis"><span>0</span><span>{max} {unit}</span></div>
-  </div>
-}
 
 function details(run) {
   return { study: run.task, experiment: run.experiment, dataset: run.dataset, seed: run.seed, partition: run.partition }

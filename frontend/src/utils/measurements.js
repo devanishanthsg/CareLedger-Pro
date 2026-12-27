@@ -3,7 +3,8 @@ export const isRecord = value => value !== null && typeof value === 'object' && 
 export const named = value => typeof value === 'string' && value.trim() !== ''
 const count = value => Number.isSafeInteger(value) && value >= 0
 const scores = ['Accuracy', 'Precision', 'Recall', 'F1-score', 'ROC-AUC', 'PR-AUC']
-const sizes = ['Data size', 'Communication overhead', 'Memory consumption', 'Blockchain storage growth']
+const signedSizes = ['Blockchain storage growth', 'Disk storage growth']
+const sizes = ['Data size', 'Communication overhead', 'Memory consumption', ...signedSizes]
 
 const reasons = {
   valid: 'The supplied value satisfies the declared convention.',
@@ -41,7 +42,7 @@ export function normalizeUnit(metric, value, unit, cpuBasis) {
   }
   if (sizes.includes(metric)) {
     if (unit !== 'bytes') return decision('unit')
-    if (!Number.isSafeInteger(value) || (metric !== 'Blockchain storage growth' && value < 0)) {
+    if (!Number.isSafeInteger(value) || (!signedSizes.includes(metric) && value < 0)) {
       return decision('range')
     }
   } else if (metric === 'CPU utilization') {

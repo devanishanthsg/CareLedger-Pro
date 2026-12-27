@@ -1,4 +1,2 @@
 .training-evidence { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr) }
 .learning > .viz, .training-evidence { margin-top: var(--s4) }
-.training-bars { font-variant-numeric: tabular-nums; font-size: var(--sm) }
-.training-bars svg { height: 12px; margin-block: var(--s2) var(--s4) }

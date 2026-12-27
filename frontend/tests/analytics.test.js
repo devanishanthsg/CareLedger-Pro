@@ -97,6 +97,13 @@ test('audit and resource fixtures show units with supplied zero values', () => {
 const single = (values, changes) => render({ records: [{ ...records[0], values, ...changes }] })
 const recall = records[0].values.Recall
 
+test('PR-AUC still renders supplied average precision and trapezoidal summaries', () => {
+  for (const calculation of ['average-precision', 'trapezoidal']) {
+    assert.match(single({ 'PR-AUC': { ...recall, calculation } }), /PR-AUC<\/th><td>0.375<\/td>/)
+  }
+  assert.doesNotMatch(single({ 'PR-AUC': { ...recall, calculation: 'roc-integral' } }), /0\.375/)
+})
+
 test('full fractional axis, exact accessible scores and equivalent percentages', () => {
   const html = render({ records: records.map((row, i) => i ? row : {
     ...row, values: { ...row.values, Recall: { ...recall, unit: '%', value: 37.5 } },

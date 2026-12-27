@@ -8,7 +8,7 @@ import VerificationPanel from '../../features/blockchain/VerificationPanel'
 import LedgerOverhead from '../../features/blockchain/LedgerOverhead'
 import '../../styles/blockchain.css'
 
-export default function BlockchainExplorerPage() {
+export default function BlockchainExplorerPage({ panels } = {}) {
   const { workspace } = useDemoWorkspace()
   const [active, setActive] = useState(0)
   const buttons = useRef([])
@@ -47,6 +47,6 @@ export default function BlockchainExplorerPage() {
         {active === index && (histories[tab] ? <RecordHistory history={histories[tab]} /> : <VerificationPanel />)}
       </section>)}
     </Card>
-    <LedgerOverhead workspace={workspace} />
+    <LedgerOverhead workspace={workspace} panels={panels} />
   </div>
 }
