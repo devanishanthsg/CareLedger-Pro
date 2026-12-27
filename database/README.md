@@ -44,6 +44,7 @@ Fifteen baseline tables plus eight supporting relations. The coordinator owns SQ
 
 | Boundary | Proposed enforcement |
 |---|---|
+| Session (G03 C06) | Require exactly three distinct active hospitals and an integer target from 1 through 100. T04 rejects invalid input before any durable session, job or ledger intent. Both count and target are NOT NULL. ck_session_bounds checks the count and inclusive range. |
 | CLM1 | Binary logistic model, big-endian float64 coefficients (1, d) and intercept, labels 0 and 1, raw 32-byte feature hash. Match approved d up to 1,024 and exactly 50 + 8d bytes, at most 8,242. Monish's approval is pending. |
 | Multipart | At most 8,192 metadata bytes, 16,384 artifact bytes and 32,768 total bytes including overhead. Check every bound. SQL caps both file size fields. N04 must count actual bytes. |
 | Training weight | Positive integer bounded by the approved profile. Count unique eligible local examples once regardless of epochs. The 10,000,000 SQL ceiling grants no scientific approval. The actual dataset and dimension remain open. |
@@ -63,7 +64,7 @@ Hospital isolation requires explicit backend authorization on every read, mutati
 
 ## Static review boundary
 
-The N02 structural check read the SQL as text with Python's standard library. It compared 23 primary keys, 28 alternate unique keys, 26 other indexes, 234 column definitions, 32 references and 53 checks with the supporting documents. It checked FK types and parent tuples, creation order, the supplied lifecycle sets, diagram edges, local links, file scope and common secret patterns. The acceptance plan contains 60 future cases. This check does not parse the full MySQL grammar, render Mermaid, execute a migration or verify engine behavior.
+The N02 structural check read the SQL as text with Python's standard library. It compared 23 primary keys, 28 alternate unique keys, 26 other indexes, 234 column definitions, 32 references and 53 checks with the supporting documents. It checked FK types and parent tuples, creation order, the supplied lifecycle sets, diagram edges, local links, file scope and common secret patterns. The acceptance plan contains 69 future cases, including nine G05-F01 session boundary cases. This check does not parse the full MySQL grammar, render Mermaid, execute a migration or verify engine behavior.
 
 ## Review and implementation gates
 

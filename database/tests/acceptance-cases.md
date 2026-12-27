@@ -4,6 +4,8 @@
 
 Fixtures are local to each case. A is a live administrator. H1–H3 are active synthetic sites, H4 is outside S. U1–U3 are corresponding hospital principals. P is a synthetic approved profile. S is their active session. R is its first collecting round on verified available model V0. X1–X3 are compatible synthetic update descriptors for the three sites. F is their frozen set. V1 is its candidate. E is its intent. K is an unallocated command UUID. Supply valid unrelated fields and isolate the stated violation. Use [transaction rules](../docs/transactions.md) to distinguish expected SQL rejection from service rollback. N03 owns database checks with the listed integration owner.
 
+For T09–T17, start each case with a fresh identity and valid references. Check a direct strict-mode SQL insert and the T04 service command separately. Use three distinct active hospitals unless testing the count. The service must reject invalid values before creating any session, enrollment, receipt, job or ledger intent. Valid T04 commands create one session with three slots and one receipt. SQL expectations concern only the session row. These are future runtime tests. G05-F01 compares the declared predicates statically.
+
 | ID | Requirement | Setup | Synthetic input | Operation | Expected result | Invariant | Module |
 |---|---|---|---|---|---|---|---|
 | I01 | Login uniqueness | Existing alpha | Spaced mixed-case Alpha | Normalize and create | Reject duplicate | uq_login | N05 |
@@ -20,6 +22,15 @@ Fixtures are local to each case. A is a live administrator. H1–H3 are active s
 | T06 | Full participation | X1 and X2 accepted | Expired R | Close twice | INCOMPLETE, no freeze, job or new attempt | All required | N08 |
 | T07 | Start replay | CREATED session | Same start UUID twice | Start across restart | One initialization job and original receipt | Command and job keys | N08 |
 | T08 | Blocked state | ACTIVE session | Missing reason or resume state | Persist BLOCKED | Reject, valid pair restores once | ck_session_resume and version | N08 |
+| T09 | Below minimum | A, P | Target 0 | Insert and T04 | SQL reject, service reject | ck_session_bounds | N03/N08 |
+| T10 | Lower endpoint | A, P | Target 1 | Insert and T04 | SQL accept, service accept | ck_session_bounds | N03/N08 |
+| T11 | Previous prototype limit | A, P | Target 50 | Insert and T04 | SQL accept, service accept | ck_session_bounds | N03/N08 |
+| T12 | Above previous limit | A, P | Target 51 | Insert and T04 | SQL accept, service accept | ck_session_bounds | N03/N08 |
+| T13 | Upper endpoint | A, P | Target 100 | Insert and T04 | SQL accept, service accept | ck_session_bounds | N03/N08 |
+| T14 | Above maximum | A, P | Target 101 | Insert and T04 | SQL reject, service reject | ck_session_bounds | N03/N08 |
+| T15 | Missing target value | A, P | Target NULL | Insert and T04 | SQL reject, service reject | round_target NOT NULL | N03/N08 |
+| T16 | Too few sites | A, P, target 1 | Count 2 | Insert and T04 | SQL reject, service reject | ck_session_bounds | N03/N08 |
+| T17 | Too many sites | A, P, target 1 | Count 4 | Insert and T04 | SQL reject, service reject | ck_session_bounds | N03/N08 |
 | U01 | Valid acceptance | R empty | X1 | Submit | 201 and one receipt, counter one | Slot and receipt atomic | N04/N08 |
 | U02 | Lost response | Accepted X1, R closed | Same authorized X1 | Retry after restart | 200 original ID, time and hash | Replay before lifecycle | N04 |
 | U03 | Conflicting retry | X1 accepted | Same submission, altered count | Submit | IDEMPOTENCY_CONFLICT | Immutable fingerprint | N04 |

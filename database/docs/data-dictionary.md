@@ -94,7 +94,7 @@ One experiment with a fixed approved profile. Training coordinator · Restricted
 | profile_id | BIGINT UNSIGNED | no | — | fk_session_profile[1] | Immutable task and compatibility context |
 | creator_id | BIGINT UNSIGNED | no | — | fk_session_creator[1] | Authorized administrator |
 | required_count | TINYINT UNSIGNED | no | 3 | — | All hospitals required |
-| round_target | SMALLINT UNSIGNED | no | — | — | Successful rounds requested |
+| round_target | SMALLINT UNSIGNED | no | — | — | Successful rounds requested, integer from 1 through 100 inclusive (G03 C06) |
 | session_state | VARCHAR(24) | no | — | — | Current lifecycle |
 | resume_state | VARCHAR(24) | yes | NULL | — | Prior resumable state only while blocked |
 | reason_code | VARCHAR(48) | yes | NULL | — | Controlled failure or intervention code only |
@@ -107,7 +107,7 @@ One experiment with a fixed approved profile. Training coordinator · Restricted
 - `CONSTRAINT fk_session_profile FOREIGN KEY (profile_id) REFERENCES training_profiles (id)`
 - `CONSTRAINT fk_session_creator FOREIGN KEY (creator_id) REFERENCES users (id)`
 - ck_session_state requires `session_state IN ('CREATED', 'INITIALIZING', 'ACTIVE', 'BLOCKED', 'CANCEL_REQUESTED', 'COMPLETED', 'FAILED', 'CANCELLED')`
-- ck_session_bounds requires `required_count = 3 AND round_target > 0`
+- ck_session_bounds requires `required_count = 3 AND round_target BETWEEN 1 AND 100`
 - ck_session_resume requires `(session_state = 'BLOCKED' AND resume_state IS NOT NULL AND resume_state IN ('INITIALIZING', 'ACTIVE', 'CANCEL_REQUESTED') AND reason_code IS NOT NULL) OR (session_state <> 'BLOCKED' AND resume_state IS NULL)`
 - ck_session_fail requires `session_state <> 'FAILED' OR reason_code IS NOT NULL`
 

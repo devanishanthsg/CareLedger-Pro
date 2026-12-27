@@ -103,7 +103,7 @@ CREATE TABLE training_sessions (
     CONSTRAINT fk_session_profile FOREIGN KEY (profile_id) REFERENCES training_profiles (id),
     CONSTRAINT fk_session_creator FOREIGN KEY (creator_id) REFERENCES users (id),
     CONSTRAINT ck_session_state CHECK (session_state IN ('CREATED', 'INITIALIZING', 'ACTIVE', 'BLOCKED', 'CANCEL_REQUESTED', 'COMPLETED', 'FAILED', 'CANCELLED')),
-    CONSTRAINT ck_session_bounds CHECK (required_count = 3 AND round_target > 0),
+    CONSTRAINT ck_session_bounds CHECK (required_count = 3 AND round_target BETWEEN 1 AND 100),
     CONSTRAINT ck_session_resume CHECK ((session_state = 'BLOCKED' AND resume_state IS NOT NULL AND resume_state IN ('INITIALIZING', 'ACTIVE', 'CANCEL_REQUESTED') AND reason_code IS NOT NULL) OR (session_state <> 'BLOCKED' AND resume_state IS NULL)),
     CONSTRAINT ck_session_fail CHECK (session_state <> 'FAILED' OR reason_code IS NOT NULL)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
