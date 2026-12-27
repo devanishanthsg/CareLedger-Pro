@@ -4,6 +4,7 @@ import PublicLayout from '../layouts/PublicLayout'
 import AdminLayout from '../layouts/AdminLayout'
 import HospitalLayout from '../layouts/HospitalLayout'
 import AdminOverviewPage from '../pages/admin/AdminOverviewPage'
+import HospitalManagementPage from '../pages/admin/HospitalManagementPage'
 import HospitalOverviewPage from '../pages/hospital/HospitalOverviewPage'
 import { useDemoWorkspace } from '../context/DemoWorkspaceContext'
 import WelcomePage from '../pages/public/WelcomePage'
@@ -18,9 +19,10 @@ function WorkspacePage({ route }) {
   const admin = workspace.role === 'admin'
   const Layout = admin ? AdminLayout : HospitalLayout
   const Overview = admin ? AdminOverviewPage : HospitalOverviewPage
+  const Feature = route.path === '/admin/hospitals' ? HospitalManagementPage : PlaceholderPage
   return (
     <Layout route={route}>
-      {route.overview ? <Overview /> : <PlaceholderPage route={route} />}
+      {route.overview ? <Overview /> : <Feature route={route} />}
     </Layout>
   )
 }

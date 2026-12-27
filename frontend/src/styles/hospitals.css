@@ -1,0 +1,84 @@
+.hospitals { margin-bottom: var(--s6) }
+.hospitals h2 { font-size: clamp(1.25rem, 2vw, 1.5rem) }
+.hospitals .button--primary { background: var(--forest) }
+.hospitals .button--primary:hover { background: var(--navy) }
+.site-counts, .site-filters {
+  display: grid;
+  gap: var(--s4);
+  margin-block: var(--s6);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.site-counts .card:first-child { background: var(--forest) }
+.site-counts .card:first-child .stat { color: white }
+.site-counts .card:nth-child(2) { background: var(--sage) }
+.site-counts .stat { flex-wrap: wrap; gap: var(--s2) }
+.directory-heading, .registration, .site-details dl div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  justify-content: space-between;
+}
+.site-filters { grid-template-columns: 2fr 1fr; margin-bottom: var(--s3); align-items: end }
+.site-filters .field { min-width: 0; font-size: var(--sm); font-weight: 600 }
+.site-filters :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  padding: var(--s2) var(--s3);
+  font-size: 1rem;
+  font-weight: 400;
+  min-height: var(--touch);
+}
+.directory .caption { margin-bottom: var(--s3) }
+.site-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2) }
+.site-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: var(--s4);
+  width: 100%;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+  padding: var(--s4);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.site-row small:not(.badge) { display: block; color: var(--muted); font-weight: 400 }
+.site-row:hover, .site-row[aria-expanded="true"] { background: var(--sage); border-color: var(--forest) }
+.site-row[aria-expanded="true"] .badge { background: white; color: var(--forest) }
+.site-row > span:last-child { font-size: 1.4rem }
+.site-details { padding: var(--s4); border-bottom: var(--border) }
+.site-details dl { margin-block: var(--s3) }
+.site-details dl div { padding-block: var(--s1) }
+.site-details dt { color: var(--muted) }
+.site-details dd { margin: 0; font-weight: 600 }
+.registration { margin-top: var(--s4); justify-content: start; gap: var(--s4); font-size: var(--sm) }
+.hospitals dialog {
+  width: min(90%, 28rem);
+  padding: var(--space);
+  border: none;
+  border-radius: var(--panel-radius);
+  color: var(--forest);
+}
+.hospitals dialog::backdrop { background: rgb(15 23 42 / 55%) }
+.hospitals dialog p { margin-block: var(--s4) }
+@media (width < 48rem) {
+  .site-counts, .site-filters { grid-template-columns: minmax(0, 1fr); gap: var(--s2) }
+  .site-counts .card { padding: var(--s2) var(--s4) }
+  .site-counts .stat dd { font-size: 1.4rem }
+  .site-row { padding: var(--s3); gap: var(--s2); grid-template-columns: 1fr auto }
+  .site-row .workspace-icon { display: none }
+  .site-row .badge { justify-self: start; grid-row: 2 }
+  .site-row > span:last-child { grid-column: 2; grid-row: 1 / 3 }
+  .site-details { padding-inline: 0; font-size: var(--sm) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-details, .hospitals dialog[open] { animation: workspace-entry 180ms ease-out }
+  .site-row { transition: transform 150ms ease-out }
+  .site-row:active { transform: translateY(1px) }
+}
