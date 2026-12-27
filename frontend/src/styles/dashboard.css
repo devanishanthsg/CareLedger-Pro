@@ -164,6 +164,8 @@ body:has(.drawer[open]) { overflow: hidden }
 .availability div { display: flex; flex-wrap: wrap; align-items: center; min-height: 2.875rem }
 .availability div, .task-list li { justify-content: space-between; padding-block: var(--s2); gap: var(--s1); color: var(--secondary) }
 .availability div + div, .task-list li + li { border-top: var(--border) }
+.related-page { display: flex; justify-content: flex-end; margin-top: var(--s6) }
+.related-page .button { white-space: normal; text-align: center }
 .shortcuts { grid-column: 1 / -1 }
 .shortcuts div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--s2) }
 .shortcuts a {

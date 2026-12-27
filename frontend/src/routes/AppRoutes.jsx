@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { relatedPage } from './workflow'
 import PublicLayout from '../layouts/PublicLayout'
 import AdminLayout from '../layouts/AdminLayout'
 import HospitalLayout from '../layouts/HospitalLayout'
@@ -38,9 +39,15 @@ function WorkspacePage({ route }) {
   const Layout = admin ? AdminLayout : HospitalLayout
   const Overview = admin ? AdminOverviewPage : HospitalOverviewPage
   const Feature = features[route.path] ?? PlaceholderPage
+  const next = relatedPage(route.path, workspace)
   return (
-    <Layout route={route}>
+    <Layout route={route} key={workspace.label}>
       {route.overview ? <Overview /> : <Feature route={route} />}
+      {next && <nav className="related-page" aria-label="Related feature">
+        <Link className="button button--outline" to={next.path}>
+          {next.title} <span aria-hidden="true">→</span>
+        </Link>
+      </nav>}
     </Layout>
   )
 }

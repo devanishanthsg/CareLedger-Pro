@@ -41,13 +41,19 @@ function Inventory({ workspace, study }) {
 }
 
 export default function ModelRegistryPage() {
-  const { workspace } = useDemoWorkspace()
+  const { workspace, study, chooseStudy } = useDemoWorkspace()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
-  const [selection, setSelection] = useState(predictionTasks[0].id)
   const search = useRef(null)
   const studies = matchingStudies(query, category)
-  const current = studies.find(task => task.id === selection) ?? studies[0]
+  const current = studies.find(task => task.id === study.id)
+
+  function filter(term, group) {
+    setQuery(term)
+    setCategory(group)
+    const matches = matchingStudies(term, group)
+    if (matches.length && !matches.includes(study)) chooseStudy(matches[0].id)
+  }
 
   function clear() {
     setCategory('all')
@@ -61,9 +67,9 @@ export default function ModelRegistryPage() {
     <p>Explore planned studies. Trained artifacts and version records are unavailable until the registry is connected.</p>
     <div className="registry-filters">
       <Input ref={search} label="Search studies" type="search" placeholder="Search by study name"
-        value={query} onChange={event => setQuery(event.target.value)} />
+        value={query} onChange={event => filter(event.target.value, category)} />
       <label className="field">Study category
-        <select value={category} onChange={event => setCategory(event.target.value)}>
+        <select value={category} onChange={event => filter(query, event.target.value)}>
           <option value="all">All studies</option>
           {predictionTasks.map(task => <option key={task.id} value={task.id}>{task.title}</option>)}
         </select>
@@ -76,7 +82,7 @@ export default function ModelRegistryPage() {
         <div className="study-options">
           {studies.map(task => <label key={task.id}>
             <input type="radio" name="registry-study" value={task.id} checked={task === current}
-              onChange={() => setSelection(task.id)} />
+              onChange={() => chooseStudy(task.id)} />
             <svg viewBox="0 0 80 80" aria-hidden="true"><path d={task.path} /></svg>
             <strong>{task.title}</strong>
           </label>)}

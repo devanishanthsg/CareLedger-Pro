@@ -1,11 +1,14 @@
 import { useRef, useState } from 'react'
+import { useDemoWorkspace } from '../../context/DemoWorkspaceContext'
 import { Button, Card, Input } from '../../components/ui/Controls'
 import { demoHospitals } from '../../mocks/hospitals'
 import { predictionTasks } from '../prediction/tasks'
 import { initialDraft, limits, method, previewRows, validateDraft } from './configuration'
 
 export default function TrainingDraft() {
-  const [draft, setDraft] = useState(initialDraft)
+  const { study, chooseStudy } = useDemoWorkspace()
+  const [settings, setDraft] = useState(initialDraft)
+  const draft = { ...settings, study: study.id }
   const [checked, setChecked] = useState(false)
   const [preview, setPreview] = useState(null)
   const summary = useRef(null)
@@ -13,6 +16,7 @@ export default function TrainingDraft() {
 
   function edit(key, value) {
     setPreview(null)
+    if (key === 'study') return chooseStudy(value)
     setDraft(current => ({ ...current, [key]: value }))
   }
 
@@ -28,7 +32,9 @@ export default function TrainingDraft() {
     event.preventDefault()
     setChecked(false)
     setPreview(null)
-    setDraft(initialDraft())
+    const defaults = initialDraft()
+    chooseStudy(defaults.study)
+    setDraft(defaults)
   }
 
   return <Card as="section" className="training-draft">

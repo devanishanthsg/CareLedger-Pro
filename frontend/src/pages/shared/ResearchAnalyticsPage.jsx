@@ -15,10 +15,10 @@ function Choice({ label, options, value, change }) {
 }
 
 export default function ResearchAnalyticsPage() {
-  const { workspace } = useDemoWorkspace()
+  const { workspace, study: task, chooseStudy } = useDemoWorkspace()
   const scopes = scopesFor(workspace)
   const studies = predictionTasks.map(task => task.title)
-  const [study, setStudy] = useState(studies[0])
+  const study = task.title
   const [distribution, setDistribution] = useState(distributions[0])
   const [category, setCategory] = useState(Object.keys(measures)[0])
   const [selected, setSelected] = useState(scopes[0])
@@ -32,7 +32,8 @@ export default function ResearchAnalyticsPage() {
     <section className="experiment">
       <h2>Experiment settings</h2>
       <div className="experiment-controls">
-        <Choice label="Prediction study" options={studies} value={study} change={setStudy} />
+        <Choice label="Prediction study" options={studies} value={study}
+          change={title => chooseStudy(predictionTasks.find(item => item.title === title)?.id)} />
         <Choice label="Data distribution" options={distributions} value={distribution} change={setDistribution} />
         <Choice label="Evaluation scope" options={scopes} value={scope} change={setSelected} />
       </div>

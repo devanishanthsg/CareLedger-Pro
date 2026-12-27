@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useDemoWorkspace } from '../../context/DemoWorkspaceContext'
 import { Card } from '../../components/ui/Controls'
 import { ResearchDisclaimer } from '../../components/common/Site'
@@ -8,8 +7,7 @@ import { ModelAvailability, PredictionResult } from '../../features/prediction/P
 import '../../styles/prediction.css'
 
 export default function PredictionPage() {
-  const { workspace } = useDemoWorkspace()
-  const [task, select] = useState(predictionTasks[0])
+  const { workspace, study: task, chooseStudy } = useDemoWorkspace()
   return <div className="prediction">
     <span className="eyebrow">{workspace.label} · Study preview</span>
     <h1>Healthcare prediction</h1>
@@ -18,7 +16,7 @@ export default function PredictionPage() {
       <legend>Prediction task</legend>
       <div className="study-options">
         {predictionTasks.map(item => <label key={item.id}>
-          <input type="radio" name="study" value={item.id} checked={item === task} onChange={() => select(item)} />
+          <input type="radio" name="study" value={item.id} checked={item === task} onChange={() => chooseStudy(item.id)} />
           <svg viewBox="0 0 80 80" aria-hidden="true"><path d={item.path} /></svg>
           <strong>{item.title}</strong>
           <span>{item.question}</span>
