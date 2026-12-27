@@ -1,0 +1,39 @@
+.viz { min-width: 0; overflow-wrap: anywhere }
+.viz > p { margin-block: var(--s3) }
+.viz-plot svg { display: block; width: 100%; height: auto }
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s6);
+  margin-block: var(--s4);
+  padding: 0;
+  list-style: none;
+}
+.viz-legend li { display: flex; align-items: center; gap: var(--s2); min-width: 0 }
+.viz-legend svg { flex: none; color: var(--forest) }
+.viz-legend li:nth-child(4n+2) svg { color: var(--teal) }
+.viz-legend li:nth-child(4n+3) svg { color: var(--warning) }
+.viz-legend li:nth-child(4n) svg { color: var(--muted) }
+.viz-scroll { overflow-x: auto; max-width: 100% }
+.viz-scroll table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+.viz-scroll caption { padding-block: var(--s2); text-align: left }
+.viz-scroll :is(th,td) { padding: var(--s3); text-align: right; border-bottom: var(--border); min-width: 8rem }
+.viz-scroll thead { background: var(--sage) }
+.viz-scroll th:first-child { text-align: left }
+.viz-details { margin-top: var(--s4) }
+.viz-details summary {
+  min-height: var(--touch);
+  padding: var(--s3);
+  border-radius: var(--radius);
+  background: var(--canvas);
+  color: var(--forest);
+  font-weight: var(--medium);
+  transition: background-color var(--fast);
+}
+.viz-details summary:is(:hover,:focus-visible), .viz-details[open] summary { background: var(--sage) }
+.viz-details dl { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)) }
+.viz-details dt { color: var(--muted); font-size: var(--sm) }
+.viz-details dd { margin: 0; font-variant-numeric: tabular-nums }
+@media (forced-colors: active) {
+  .viz-legend svg { forced-color-adjust: auto }
+}

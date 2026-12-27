@@ -1,4 +1,5 @@
 import { Card } from '../../components/ui/Controls'
+import Visualization from '../../components/visualization/Visualization'
 import { EmptyState, ErrorState, LoadingState } from '../../components/feedback/States'
 import { displayEvidence, formatMeasure, measures, methodsFor, provenance } from './measures'
 
@@ -65,10 +66,8 @@ export default function Results({ view, state = 'disconnected', records, onRetry
         </div>)}
       </>}
     </Card>
-    {view.category === 'Model performance' && <Card as="section">
-      <h2>Training convergence</h2>
-      <EmptyState message="Round-by-round loss and metric plots are pending verified evidence and M15 visualization." />
-    </Card>}
+    {view.category === 'Model performance' && <Visualization title="Training convergence"
+      message="Round-by-round loss and metric plots are pending verified evidence and M15 visualization." />}
     <Provenance view={view} rows={rows} />
   </div>
 }
