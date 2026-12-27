@@ -1,0 +1,62 @@
+{
+  "study": "R",
+  "title": "Diabetes 130-US Hospitals for Years 1999-2008",
+  "credit": "Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). UCI Machine Learning Repository.",
+  "source": "https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008",
+  "doi": "10.24432/C5230J",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "None",
+  "authority": "Monish authorized acquisition and integrity checks in M01 Task 03C. Nishanth peer review pending.",
+  "snapshot": "Unversioned UCI 296 archive identified by SHA-256",
+  "retrieved_utc": "2026-12-27T16:59:57.9317410Z",
+  "method": "curl.exe HTTPS GET, HTTP 200. UTC from archive last write. .NET ZipFile extraction.",
+  "published": {
+    "encounters": 101766,
+    "features": 47,
+    "us_hospitals_and_networks": 130,
+    "years": "1999-2008"
+  },
+  "archive": {
+    "id": "R-296-zip",
+    "url": "https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip",
+    "estimate": "3 MB",
+    "bytes": 3170254,
+    "sha256": "F82AC129DA2DDD2299391FF6FBAE3A6A58B3EDCF59AC9D7BD480C00FE453112A",
+    "retained": false
+  },
+  "external_directory": "raw/readmission/uci-diabetes-130-us",
+  "files": [
+    {
+      "id": "R1",
+      "parent": "R-296-zip",
+      "member": "diabetic_data.csv",
+      "role": "Encounters",
+      "estimate": "18.3 MB",
+      "bytes": 19159383,
+      "sha256": "0689E7EC031237DC63031B938805C48377748761A3B26ACAB621567AFA24DF97",
+      "ordered_header": "encounter_id,patient_nbr,race,gender,age,weight,admission_type_id,discharge_disposition_id,admission_source_id,time_in_hospital,payer_code,medical_specialty,num_lab_procedures,num_procedures,num_medications,number_outpatient,number_emergency,number_inpatient,diag_1,diag_2,diag_3,number_diagnoses,max_glu_serum,A1Cresult,metformin,repaglinide,nateglinide,chlorpropamide,glimepiride,acetohexamide,glipizide,glyburide,tolbutamide,pioglitazone,rosiglitazone,acarbose,miglitol,troglitazone,tolazamide,examide,citoglipton,insulin,glyburide-metformin,glipizide-metformin,glimepiride-pioglitazone,metformin-rosiglitazone,metformin-pioglitazone,change,diabetesMed,readmitted",
+      "columns": 50,
+      "target": "readmitted"
+    },
+    {
+      "id": "R2",
+      "parent": "R-296-zip",
+      "member": "IDS_mapping.csv",
+      "role": "Code-to-description lookup tables",
+      "estimate": "2.5 KB",
+      "bytes": 2547,
+      "sha256": "F1BB82B471CB34649352597572C9B1FB00BD27F77B9F5A22A03DC3EB1039749E",
+      "sections": [
+        "admission_type_id",
+        "discharge_disposition_id",
+        "admission_source_id"
+      ]
+    }
+  ],
+  "tool": "PowerShell Get-FileHash -Algorithm SHA256",
+  "publisher_digest_comparison": "Not available",
+  "audit": "Both retained filenames, sizes and SHA-256 values matched the unpacked members. Header and lookup sections verified. Encounter audit deferred.",
+  "restrictions": "Local research only. Preserve all outcomes. Day 30 unresolved. Identifiers restricted to local grouping and integrity. No raw transfers or training.",
+  "retention": "One original per member outside Git. Review access and disposal with both owners before further use or closure."
+}
