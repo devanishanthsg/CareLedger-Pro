@@ -1,0 +1,166 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter.woff2') format('woff2');
+}
+@font-face {
+  font-family: Manrope;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope.woff2') format('woff2');
+}
+
+.landing {
+  --forest: #102e2b;
+  --sage: #e1ebe4;
+  --canvas: #f5f7f5;
+  --space-y: clamp(3rem, 6vw, 6rem);
+  background: var(--canvas);
+  color: var(--forest);
+  font: 1rem/1.6 Inter, system-ui, sans-serif;
+}
+.cl-wrap { width: min(90%, 80rem); margin-inline: auto }
+.landing header { background: transparent; border-bottom: 1px solid #dae4de }
+.cl-bar, .landing nav, .cl-actions, .cl-end, .landing footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cl-bar { min-height: 5.75rem }
+.landing a, .cl-bar button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 600;
+  gap: .5rem;
+}
+.landing a:hover { text-decoration: underline }
+.landing a.cl-brand { font: 800 1.45rem Manrope, system-ui, sans-serif; letter-spacing: -.055em }
+.cl-brand span { margin-left: -.42rem; font-weight: 600 }
+.cl-bar button { display: none; border: 0; background: transparent; cursor: pointer }
+.landing nav { gap: clamp(1rem, 2.4vw, 2.5rem) }
+.cl-bar nav { flex: 1; margin-left: auto; justify-content: center }
+.cl-bar nav a:first-child, .cl-bar .cl-launch { margin-left: auto }
+.landing a.cl-launch, .cl-actions a {
+  padding: .7rem 1.35rem;
+  border-radius: 999px;
+  justify-content: center;
+  border: 1px solid #758881;
+}
+.landing a.cl-launch { background: var(--forest); border-color: transparent; color: white }
+.landing .cl-launch:hover { text-decoration: none; background: var(--navy) }
+.cl-launch span, .cl-actions span { font-size: 1.2rem; line-height: 1 }
+.cl-hero, .cl-pair {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 4%;
+  align-items: center;
+}
+.cl-hero { padding-block: clamp(2rem, 4vw, 4rem) var(--space-y) }
+.cl-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+}
+.cl-label::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #0d9488 }
+.landing :is(h1,h2,h3) { font-family: Manrope, system-ui, sans-serif }
+.cl-hero h1 { font-size: clamp(4rem, 5.55vw, 5rem); letter-spacing: -.065em; line-height: 1.05; margin: 1.35rem 0 }
+.cl-hero em { display: block; font-style: normal; color: #146052 }
+.cl-hero p, .cl-section > p { max-width: 52ch }
+.cl-actions { flex-wrap: wrap; justify-content: start; margin-top: 2rem; gap: .75rem }
+.cl-art {
+  position: relative;
+  border-radius: 2rem;
+  background: var(--forest) url('../assets/helix.svg') center / cover;
+  aspect-ratio: 1.06;
+}
+.cl-art span {
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  font: 500 .78rem Inter, sans-serif;
+  padding: .55rem 1rem;
+  border-radius: 2rem;
+  background: var(--forest);
+  color: white;
+}
+.cl-section { padding-block: var(--space-y); border-top: 1px solid #cedbd4 }
+.landing h2 { font-size: clamp(2rem, 1rem + 2.35vw, 3rem); letter-spacing: -.05em; margin-block: .75rem 1.25rem }
+.landing h3 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); margin-block: 1.5rem .65rem }
+.cl-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 2rem 0 0; padding: 0 }
+.cl-cards article, .cl-cards li {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  background: white;
+  border-radius: 1.5rem;
+}
+.cl-cards article:nth-child(2) { background: var(--sage) }
+.cl-cards article:last-child { background: #dceeed }
+.cl-cards svg { width: 72px; stroke: #146052; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round }
+.cl-cards p { color: var(--secondary) }
+.cl-cards a { margin-top: auto; padding-top: 1.5rem; align-self: start }
+.cl-cards li { counter-increment: step }
+.cl-cards li::before { content: counter(step, decimal-leading-zero); font-weight: 600; color: #146052 }
+.cl-network { padding: 8%; background: var(--sage); border-radius: 2rem }
+.cl-network svg { display: block; width: 100%; height: auto }
+.cl-network svg { filter: hue-rotate(-48deg) saturate(.72) }
+#faq { align-items: start }
+.landing details { border-bottom: 1px solid #cedbd4; padding-block: .5rem }
+.landing summary { cursor: pointer; font-weight: 600; padding-block: .8rem }
+.landing details p { padding-bottom: 1rem }
+.cl-end { padding: 5%; border-radius: 2rem; background: var(--forest); color: white }
+.cl-end a.cl-launch { background: white; color: var(--forest) }
+.cl-end a:focus-visible { outline-color: white; box-shadow: none }
+.cl-end a:hover { text-decoration: underline }
+.landing footer { flex-wrap: wrap; padding-block: 3rem }
+.landing footer nav { flex-wrap: wrap }
+.landing footer p { width: 100% }
+
+@media (width < 64rem) {
+  .cl-bar { flex-wrap: wrap; padding-block: .75rem; min-height: 4.5rem; gap: .5rem }
+  .cl-bar button { display: flex }
+  .cl-bar nav { display: none }
+  .cl-bar nav.is-open { display: flex; flex: 0 0 100%; flex-direction: column; gap: .25rem; padding-bottom: 1rem }
+  .cl-bar nav a:first-child, .cl-bar .cl-launch { margin-left: 0 }
+  .cl-hero h1 { font-size: clamp(2.4rem, 5.7vw, 3.9rem) }
+  .cl-cards { gap: .75rem }
+  .cl-art { aspect-ratio: .85 }
+}
+@media (width < 48rem) {
+  .cl-hero, .cl-pair, .cl-cards { grid-template-columns: 100%; gap: 1.75rem }
+  .cl-hero h1 { font-size: clamp(2.35rem, 10vw, 4rem) }
+  .cl-art { aspect-ratio: 1.2; border-radius: 1.25rem }
+  .cl-actions a { padding-inline: .9rem }
+  .cl-end, .landing footer { flex-direction: column; align-items: start }
+  .cl-end { padding: 1.5rem }
+  .landing a.cl-brand { font-size: 1.2rem }
+  .cl-brand svg { width: 28px }
+}
+@media (width < 26rem) {
+  .cl-actions a { width: 100% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cl-hero > div { animation: cl-rise 240ms ease-out }
+  .cl-bar nav.is-open { animation: cl-rise 180ms ease-out }
+  .landing details[open] p { animation: cl-rise 160ms ease-out }
+  .cl-network.in-view svg { animation: cl-rise 600ms ease-out }
+  .cl-cards article, .cl-launch span { transition: transform 150ms ease-out }
+  .cl-launch:hover span { transform: translate(3px,-3px) }
+  @media (hover: hover) {
+    .cl-cards article:hover { transform: translateY(-4px) }
+  }
+}
+@keyframes cl-rise {
+  from { opacity: .82; transform: translateY(8px) }
+  to { opacity: 1; transform: none }
+}
