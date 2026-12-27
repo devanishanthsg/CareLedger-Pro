@@ -1,5 +1,6 @@
 [tool.pytest.ini_options]
 minversion = "9.0"
 testpaths = ["tests"]
+markers = ["mysql: requires disposable local MySQL schema and dedicated credentials"]
 pythonpath = ["."]
 addopts = "--strict-config --strict-markers"

@@ -1,13 +1,14 @@
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Request, Response
 
 from app.schemas.health import Liveness, Readiness
 
 router = APIRouter(prefix="/health", tags=["Health"])
 
 
-async def core_ready() -> bool:
-    # N01 serves requests without external dependencies.
-    return True
+def core_ready(request: Request) -> bool:
+    # FastAPI offloads synchronous dependencies to the worker pool.
+    database = getattr(request.app.state, "database", None)
+    return database is not None and database.ready()
 
 
 def decide_readiness(core: bool, training: bool) -> Readiness:

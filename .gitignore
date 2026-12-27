@@ -19,6 +19,7 @@
 .env.*
 !.env.example
 .envrc
+/.local/
 .secrets/
 secrets/
 credentials.json

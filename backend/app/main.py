@@ -1,8 +1,12 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.routing import iter_route_contexts
+from starlette.concurrency import run_in_threadpool
 
 from app.api.v1.router import router
 from app.core.config import Settings
+from app.db.engine import Database
 from app.core.errors import UnexpectedErrorBoundary, register_handlers
 from app.core.logging import request_logger
 from app.middleware.request_context import REQUEST_HEADER, ApiCORS, RequestContext
@@ -11,7 +15,20 @@ from app.middleware.request_context import REQUEST_HEADER, ApiCORS, RequestConte
 def create_app(settings: Settings | None = None) -> FastAPI:
     config = settings or Settings()
     logger = request_logger("DEBUG" if config.debug else config.log_level)
+
+    @asynccontextmanager
+    async def lifespan(instance: FastAPI):
+        database = Database(config) if config.db_password else None
+        instance.state.database = database
+        try:
+            yield
+        finally:
+            instance.state.database = None
+            if database is not None:
+                await run_in_threadpool(database.dispose)
+
     application = FastAPI(
+        lifespan=lifespan,
         title=config.app_name,
         version="1.0.0",
         debug=False,  # No HTTP tracebacks, even during local diagnostics.

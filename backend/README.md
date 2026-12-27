@@ -1,7 +1,8 @@
 # CareLedger-Pro backend
 
 N01 provides a loopback FastAPI process for liveness and readiness checks.
-It has no database, accounts, worker, training engine or ledger connections.
+N03 adds [local MySQL persistence and migration checks](../database/docs/n03-integration.md).
+Business accounts, workers, training and ledger connections remain future work.
 This is an engineering research prototype with no clinical validation.
 
 ## Windows PowerShell
@@ -49,6 +50,9 @@ in the template. For example, set `$env:BACKEND_PORT = '8100'` before launching
 | Variable | Default and rule |
 |---|---|
 | APP_NAME | CareLedger-Pro |
+| DB_HOST and DB_PORT | Only `127.0.0.1` and `3306` |
+| DB_NAME and DB_USERNAME | `careledger_pro` with `clp_runtime`. Only test mode allows `careledger_pro_test` with `clp_test`. |
+| DB_PASSWORD | Unset means liveness only. Supply through protected configuration. |
 | APP_ENV | development. Also accepts test and production. |
 | API_VERSION | v1, from which the router builds `/api/v1` |
 | BACKEND_HOST | Only `127.0.0.1` |
@@ -70,13 +74,14 @@ credentialed browser requests disabled. CORS provides no authentication.
 | GET path | Expected HTTP status | Body |
 |---|---|---|
 | `/api/v1/health` | 200 | `{"status":"UP"}` |
-| `/api/v1/health/ready` | 200 | `{"status":"DEGRADED","core_api":"READY","training":"TEMPORARILY_UNAVAILABLE"}` |
+| `/api/v1/health/ready` with compatible MySQL | 200 | `{"status":"DEGRADED","core_api":"READY","training":"TEMPORARILY_UNAVAILABLE"}` |
 
 The readiness decision returns HTTP 503 with `NOT_READY` and `core_api=NOT_READY`
-when the core cannot serve safely. Tests inject that condition via a dependency
-override. The current core needs no external services. Future MySQL, worker and
-ledger integrations must supply measured dependency state before reporting full
-readiness. No admin diagnostics are exposed.
+when credentials are absent, the pool is busy beyond its checkout limit, the
+database is unavailable, the Alembic revision differs or a required table is
+missing. Liveness stays independent. Training remains unavailable. No admin
+diagnostics are exposed. Run the explicit MySQL suite separately from the
+ordinary pytest command above. See the N03 guide for credential file settings.
 
 Development URLs are [Swagger UI](http://127.0.0.1:8000/docs),
 [ReDoc](http://127.0.0.1:8000/redoc) and
@@ -114,8 +119,7 @@ headers and exception text stay out of request logs. The HTTP error boundary
 handles unexpected route failures before they reach Uvicorn's traceback logger.
 These diagnostics provide no durable N13 audit trail.
 
-N02 owns MySQL schema design. N03 owns connections, repositories and transaction
-integration. Before N04 accepts request bodies, enforce the proposed 32 KiB JSON
+N02 owns MySQL schema design. N03 supplies the engine and transaction boundary. Before N04 accepts request bodies, enforce the proposed 32 KiB JSON
 limit during actual byte consumption and test missing or misleading Content-Length.
 N01 implements a 413 error mapping only. It has no body-size enforcement or
 public body-processing endpoints. Keep the [six shared corrections](../contracts/corrections-register.md)
