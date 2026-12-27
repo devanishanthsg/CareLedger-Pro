@@ -1,4 +1,6 @@
 import { Button, Card } from '../../components/ui/Controls'
+import { useDemoWorkspace } from '../../context/DemoWorkspaceContext'
+import ResourceTrends from '../../features/monitoring/ResourceTrends'
 import { EmptyState } from '../../components/feedback/States'
 import { Measurement, Provenance, Service } from '../../features/monitoring/Telemetry'
 import '../../styles/monitoring.css'
@@ -29,7 +31,8 @@ function Metrics({ title, items }) {
   </section>
 }
 
-export default function SystemMonitoringPage() {
+export default function SystemMonitoringPage({ panels } = {}) {
+  const workspace = useDemoWorkspace()?.workspace
   return <div className="monitor">
     <span className="eyebrow">Administrator · Operations</span>
     <h1>System monitoring</h1>
@@ -62,10 +65,8 @@ export default function SystemMonitoringPage() {
       </Card>
     </div>
     <Metrics title="Operational performance" items={timings} />
+    <ResourceTrends workspace={workspace} panels={panels} />
     <div className="monitor-pair">
-      <Card as="section"><h2>Historical resource trends</h2>
-        <EmptyState message="Trends require a history of verified measurements." />
-      </Card>
       <Card as="section"><h2>Recent system events</h2>
         <EmptyState message="Event history is unavailable while disconnected." />
       </Card>

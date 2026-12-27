@@ -1,6 +1,10 @@
 .viz { min-width: 0; overflow-wrap: anywhere }
 .viz > p { margin-block: var(--s3) }
 .viz-plot svg { display: block; width: 100%; height: auto }
+.round-chart { padding-inline: var(--s3); font-variant-numeric: tabular-nums; font-size: var(--sm) }
+.round-chart svg { margin-block: var(--s4); overflow: visible }
+.round-axis { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap }
+.round-axis span:only-child { margin: auto }
 .viz-legend {
   display: flex;
   flex-wrap: wrap;

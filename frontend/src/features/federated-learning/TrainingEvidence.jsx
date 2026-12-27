@@ -4,36 +4,8 @@ import { workspaces } from '../../routes/routeConfig'
 import { named } from '../../utils/measurements'
 import { DotPlot } from '../analytics/Evaluation'
 import { historyRows, partitionRows, participation, resourceRows, sites, weightRows } from './evidence'
+import RoundLine from '../../components/visualization/SampleLine'
 import '../../styles/training-evidence.css'
-
-function RoundLine({ rows, unit }) {
-  const start = rows[0].round
-  const end = rows.at(-1).round
-  const values = rows.map(r => r.values[0]).filter(Number.isFinite)
-  const low = values.reduce((a, b) => Math.min(a, b), 0)
-  const high = unit === 'fraction' ? 1 : values.reduce((a, b) => Math.max(a, b), 0) || 1
-  const x = r => start === end ? 200 : 400 * ((r.round - start) / (end - start))
-  const scale = Math.max(high, -low)
-  const y = r => 150 * ((high / scale - r.values[0] / scale) / (high / scale - low / scale))
-  const valid = r => Number.isFinite(r?.values[0])
-  return <div className="round-chart">
-    <div>{high} {unit}</div>
-    <svg viewBox="0 0 400 150" focusable="false">
-      {[0, 75, 150].map(y => <line key={y} x2="400" y1={y} y2={y} stroke="var(--sage)" />)}
-      {rows.map((row, i) => {
-        const prev = rows[i - 1]
-        return valid(row) && <g key={row.round}>
-          {valid(prev) && prev.round + 1 === row.round &&
-            <line x1={x(prev)} x2={x(row)} y1={y(prev)} y2={y(row)} stroke="var(--teal)" strokeWidth="3" />}
-          <circle cx={x(row)} cy={y(row)} r="5" fill="var(--forest)" />
-        </g>
-      })}
-    </svg>
-    <div>{low} {unit}</div>
-    <div className="round-axis">{start === end ? <span>Round {start}</span> :
-      <><span>Round {start}</span><span>Round {end}</span></>}</div>
-  </div>
-}
 
 function Bars({ rows, unit }) {
   const max = unit === 'fraction' ? 1 : rows.reduce((n, r) => Math.max(n, Number.isFinite(r.values[0]) ? r.values[0] : 0), 0)

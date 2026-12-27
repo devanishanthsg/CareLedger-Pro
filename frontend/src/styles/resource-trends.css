@@ -1,0 +1,12 @@
+.resource-trends { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) }
+.sample-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--s3);
+  background: var(--canvas);
+  padding: var(--s4);
+  border-radius: var(--radius);
+}
+.sample-summary dt { color: var(--muted); font-size: var(--sm) }
+.sample-summary dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums }
+.resource-trends .round-chart { margin-block: var(--s4) }

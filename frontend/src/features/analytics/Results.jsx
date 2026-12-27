@@ -5,6 +5,20 @@ import { displayEvidence, formatMeasure, measures, methodsFor, provenance, scope
 import { workspaces } from '../../routes/routeConfig'
 import Evaluation from './Evaluation'
 import LedgerOverhead from '../blockchain/LedgerOverhead'
+import ResourceTrends from '../monitoring/ResourceTrends'
+import { validateMeasurement } from '../../utils/measurements'
+
+// Legacy rows cannot establish a CPU basis or support cross-run resource comparisons.
+function legacyReading(view, rows, row, name) {
+  const reading = row.values?.[name]
+  if (view.category === 'Audit overhead') return name === 'Transaction throughput' ? reading : null
+  if (name === 'CPU utilization') return null
+  if (name === 'Peak memory usage') {
+    if (rows.length !== 1 || !reading || reading.metric && reading.metric !== 'Memory consumption') return null
+    return validateMeasurement({ ...reading, metric: 'Memory consumption' }).status === 'valid' ? reading : null
+  }
+  return reading
+}
 
 export function Metric({ reading, unit }) {
   return <span className="measurement">{formatMeasure(reading, unit)}</span>
@@ -48,6 +62,9 @@ export default function Results({ view, workspace, state = 'disconnected', recor
   const permitted = workspaces.includes(workspace) && scopesFor(workspace).includes(view.scope)
   const valid = state === 'available' && permitted && displayEvidence(view, records)
   const rows = valid || []
+  if (view.category === 'Resource efficiency' && state === 'available' && Array.isArray(evidence?.resources)) {
+    return <ResourceTrends workspace={workspace} view={view} panels={evidence.resources} />
+  }
   if (view.category === 'Audit overhead' && state === 'available' && Array.isArray(evidence?.overhead)) {
     return <LedgerOverhead workspace={workspace} view={view} panels={evidence.overhead} />
   }
@@ -73,8 +90,7 @@ export default function Results({ view, workspace, state = 'disconnected', recor
           {row.method && <h3>{row.method}</h3>}
           <dl className="measure-list">{measures[view.category].map(([name, unit]) =>
             <div key={name}><dt>{name} ({unit})</dt><dd><Metric unit={unit}
-              reading={view.category !== 'Audit overhead' || name === 'Transaction throughput'
-                ? row.values?.[name] : undefined} /></dd></div>)}</dl>
+              reading={legacyReading(view, rows, row, name)} /></dd></div>)}</dl>
         </div>)}
       </>}
     </Card>}
@@ -82,6 +98,8 @@ export default function Results({ view, workspace, state = 'disconnected', recor
       evidence={state === 'available' ? evidence : null} />}
     {view.category === 'Audit overhead' && state === 'disconnected' &&
       <LedgerOverhead workspace={workspace} view={view} />}
+    {view.category === 'Resource efficiency' && state === 'disconnected' &&
+      <ResourceTrends workspace={workspace} view={view} />}
     <Provenance view={view} rows={rows} />
   </div>
 }

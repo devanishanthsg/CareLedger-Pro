@@ -1,8 +1,4 @@
 .training-evidence { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr) }
 .learning > .viz, .training-evidence { margin-top: var(--s4) }
-.round-chart, .training-bars { font-variant-numeric: tabular-nums; font-size: var(--sm) }
-.round-chart { padding-inline: var(--s3) }
-.round-chart svg { margin-block: var(--s4); overflow: visible }
-.round-axis { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap }
-.round-axis span:only-child { margin: auto }
+.training-bars { font-variant-numeric: tabular-nums; font-size: var(--sm) }
 .training-bars svg { height: 12px; margin-block: var(--s2) var(--s4) }

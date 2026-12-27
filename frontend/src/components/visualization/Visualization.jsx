@@ -77,7 +77,7 @@ export function VisualizationFeedback({ state, message, onRetry }) {
 
 export default function Visualization({
   title, description, unit, source, provenance, state = 'unavailable', message, onRetry,
-  series, rows, caption, rowHeading, renderPlot,
+  series, rows, caption, rowHeading, renderPlot, summary: details,
 }) {
   const id = useId()
   const heading = text(title) || 'Measurements'
@@ -97,6 +97,7 @@ export default function Visualization({
     {summary && <p id={id + '-description'}>{summary}</p>}
     {status === 'available' ? <>
       <p>Unit · {unit} · Source · {text(source) || 'Unavailable'}</p>
+      {details}
       {renderPlot && <div className="viz-plot" aria-hidden="true">{renderPlot({ rows, series, unit })}</div>}
       <Legend series={series} />
       <DataTable caption={text(caption) || heading} {...{ unit, series, rows, rowHeading }} />
