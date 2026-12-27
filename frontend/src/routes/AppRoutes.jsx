@@ -13,10 +13,12 @@ import LoginPage from '../pages/public/LoginPage'
 import ErrorPage from '../pages/errors/ErrorPage'
 import PlaceholderPage from '../pages/shared/PlaceholderPage'
 import FederatedLearningPage from '../pages/shared/FederatedLearningPage'
+import ModelRegistryPage from '../pages/shared/ModelRegistryPage'
 import DemoRouteGuard from './DemoRouteGuard'
 import { routes } from './routeConfig'
 
 const features = {
+  '/models': ModelRegistryPage,
   '/learning': FederatedLearningPage,
   '/admin/hospitals': HospitalManagementPage,
   '/hospital/prediction': PredictionPage,

@@ -1,0 +1,78 @@
+.registry fieldset { margin: 0; padding: 0; border: 0; min-width: 0 }
+.registry h2, .registry legend { font: 700 var(--title)/1.25 var(--heading-font); margin-bottom: var(--s3); padding: 0 }
+.registry-filters, .registry-grid, .registry-grid > div {
+  display: grid;
+  gap: var(--s4);
+  min-width: 0;
+}
+.registry-filters {
+  margin-block: var(--s6);
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+}
+.registry .field { min-width: 0; font-size: var(--sm); font-weight: 600 }
+.registry :is(select, input[type=search]) {
+  font: 400 1rem var(--ui-font);
+  width: 100%;
+  min-width: 0;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: white;
+  color: var(--forest);
+  min-height: var(--touch);
+}
+.registry-grid { grid-template-columns: 1fr 1fr; align-items: start }
+.inventory {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  margin-block: var(--s4);
+  background: var(--forest);
+  color: white;
+  border-radius: var(--panel-radius);
+  padding: var(--space);
+}
+.inventory p { color: var(--sage); max-width: 55ch }
+.inventory .badge { background: var(--sage); color: var(--forest) }
+.registry-grid p, .inventory p, .registry-grid .state, .model-fields, .scope-options label { font-size: var(--sm) }
+.scope-options legend { font: 600 var(--sm) var(--ui-font); margin-bottom: 0 }
+.scope-options label, .version-list label {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  min-height: var(--touch);
+  cursor: pointer;
+}
+.registry input:is([type=checkbox],[type=radio]) { accent-color: var(--forest) }
+.model-fields { margin: var(--s3) 0 0 }
+.model-fields div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: var(--s2);
+  padding-block: .65rem;
+  border-top: var(--border);
+}
+.model-fields dt { color: var(--muted) }
+.model-fields dd { margin: 0; font-weight: 600; text-align: right }
+.registry code { overflow-wrap: anywhere; min-width: 0 }
+.registry-grid .button:disabled { background: var(--neutral-bg); color: var(--secondary) }
+.integrity .actions, .integrity p, .version-history .button { margin-top: var(--s3) }
+.integrity strong { color: var(--secondary) }
+.version-list { list-style: none; padding: 0 }
+.comparison { overflow-x: auto; margin-top: var(--s3) }
+.comparison table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--sm) }
+.comparison :is(th,td) { padding: var(--s2); text-align: left; border-bottom: var(--border) }
+.comparison td { text-align: right }
+@media (width < 64rem) {
+  .registry-grid { grid-template-columns: minmax(0, 1fr) }
+}
+@media (width < 48rem) {
+  .registry-filters, .model-fields div { grid-template-columns: minmax(0, 1fr) }
+  .model-fields dd { text-align: left }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .registry-grid { animation: workspace-entry 180ms ease-out }
+}
