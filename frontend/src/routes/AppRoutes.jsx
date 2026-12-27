@@ -6,6 +6,7 @@ import HospitalLayout from '../layouts/HospitalLayout'
 import AdminOverviewPage from '../pages/admin/AdminOverviewPage'
 import HospitalManagementPage from '../pages/admin/HospitalManagementPage'
 import HospitalOverviewPage from '../pages/hospital/HospitalOverviewPage'
+import PredictionPage from '../pages/hospital/PredictionPage'
 import { useDemoWorkspace } from '../context/DemoWorkspaceContext'
 import WelcomePage from '../pages/public/WelcomePage'
 import LoginPage from '../pages/public/LoginPage'
@@ -14,12 +15,17 @@ import PlaceholderPage from '../pages/shared/PlaceholderPage'
 import DemoRouteGuard from './DemoRouteGuard'
 import { routes } from './routeConfig'
 
+const features = {
+  '/admin/hospitals': HospitalManagementPage,
+  '/hospital/prediction': PredictionPage,
+}
+
 function WorkspacePage({ route }) {
   const { workspace } = useDemoWorkspace()
   const admin = workspace.role === 'admin'
   const Layout = admin ? AdminLayout : HospitalLayout
   const Overview = admin ? AdminOverviewPage : HospitalOverviewPage
-  const Feature = route.path === '/admin/hospitals' ? HospitalManagementPage : PlaceholderPage
+  const Feature = features[route.path] ?? PlaceholderPage
   return (
     <Layout route={route}>
       {route.overview ? <Overview /> : <Feature route={route} />}

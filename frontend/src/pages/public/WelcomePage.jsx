@@ -2,11 +2,7 @@ import { useEffect, useRef } from 'react'
 import HospitalNetwork from '../../assets/HospitalNetwork'
 import { Launch } from './LandingNavigation'
 
-const topics = [
-  ['Diabetes prediction', 'How well could models trained across sites identify patterns associated with diabetes?', 'M40 8C34 20 18 33 18 47a22 22 0 0 0 44 0C62 33 46 20 40 8ZM27 47q0 10 10 12'],
-  ['Heart disease prediction', 'Would a model trained together generalize better across hospitals than one trained at a single site?', 'M40 68 13 41C-5 20 24 2 40 22 56 2 85 20 67 41ZM9 39h20l6-10 9 21 6-11h21'],
-  ['30-day readmission', 'Could a shared model help researchers study the chance of a return to hospital within 30 days?', 'M12 17h56v48H12ZM12 30h56M26 10v13M54 10v13M48 52a10 10 0 1 0-16 2m0-8v9h-9'],
-]
+import { predictionTasks } from '../../features/prediction/tasks'
 
 const questions = [
   ['Can I use this for patient care?', 'No. CareLedger-Pro is an educational research prototype. It does not generate clinical predictions or provide medical advice.'],
@@ -48,7 +44,7 @@ export default function WelcomePage() {
       <span className="cl-label">Planned studies</span>
       <h2>Research questions</h2>
       <div className="cl-cards">
-        {topics.map(([title, text, path]) => <article key={title}>
+        {predictionTasks.map(({ title, question: text, path }) => <article key={title}>
           <svg viewBox="0 0 80 80" aria-hidden="true"><path d={path}/></svg>
           <h3>{title}</h3><p>{text}</p>
           <a href="#methodology">View methodology<span className="sr"> for {title}</span> ↘</a>
