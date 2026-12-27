@@ -46,6 +46,6 @@ export default function ResearchAnalyticsPage() {
       </div>
       <Button disabled title="Requires verified exportable results">Export results</Button>
     </div>
-    <Results key={JSON.stringify([workspace.label, view])} view={view} />
+    <Results key={JSON.stringify([workspace.label, view])} view={view} workspace={workspace} />
   </div>
 }

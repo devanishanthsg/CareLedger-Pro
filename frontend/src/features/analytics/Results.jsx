@@ -1,13 +1,15 @@
 import { Card } from '../../components/ui/Controls'
 import Visualization from '../../components/visualization/Visualization'
 import { EmptyState, ErrorState, LoadingState } from '../../components/feedback/States'
-import { displayEvidence, formatMeasure, measures, methodsFor, provenance } from './measures'
+import { displayEvidence, formatMeasure, measures, methodsFor, provenance, scopesFor } from './measures'
+import { workspaces } from '../../routes/routeConfig'
+import Evaluation from './Evaluation'
 
 export function Metric({ reading, unit }) {
   return <span className="measurement">{formatMeasure(reading, unit)}</span>
 }
 
-function Comparison({ scope, rows }) {
+function PlannedScores({ scope }) {
   const methods = methodsFor(scope)
   return <div className="analytics-scroll" role="region" aria-label="Performance comparison" tabIndex={0}>
     <table>
@@ -17,7 +19,7 @@ function Comparison({ scope, rows }) {
       <tbody>{measures['Model performance'].map(([name, unit]) =>
         <tr key={name}><th scope="row">{name}</th>
           {methods.map(method => <td key={method}>
-            <Metric unit={unit} reading={rows.find(row => row.method === method)?.values?.[name]} />
+            <Metric unit={unit} />
           </td>)}
         </tr>)}</tbody>
     </table>
@@ -41,21 +43,25 @@ function Provenance({ view, rows }) {
   </Card>
 }
 
-export default function Results({ view, state = 'disconnected', records, onRetry }) {
-  const valid = state === 'available' && displayEvidence(view, records)
+export default function Results({ view, workspace, state = 'disconnected', records, onRetry }) {
+  const permitted = workspaces.includes(workspace) && scopesFor(workspace).includes(view.scope)
+  const valid = state === 'available' && permitted && displayEvidence(view, records)
   const rows = valid || []
   let feedback = <EmptyState message="Results unavailable. The experiment service is disconnected." />
   if (state === 'loading') feedback = <LoadingState message="Loading research evidence…" />
   if (state === 'empty') feedback = <EmptyState message="No approved aggregates." />
   if (state === 'error') feedback = <ErrorState message="Results could not be loaded." onRetry={onRetry} />
   if (state === 'available') feedback = valid ? null :
-    <EmptyState message="No compatible evidence for these settings. Comparison withheld." />
+    <EmptyState message="Comparison withheld. Evidence must match the selected study, scope, population, partition, seed and metric definitions." />
 
   return <div className="analytics-results">
-    <Card as="section">
+    {view.category === 'Model performance' && valid ? <Evaluation records={rows} /> : <Card as="section">
       <h2>{view.category}</h2>
       {feedback}
-      {view.category === 'Model performance' ? <Comparison scope={view.scope} rows={rows} /> : <>
+      {view.category === 'Model performance' ? <>
+        <p>Plots require validated scores from comparable runs. Confusion matrices require labeled class counts.</p>
+        <PlannedScores scope={view.scope} />
+      </> : <>
         <p>{view.category === 'Audit overhead'
           ? 'Confirmation latency measures time from submission to finality. Submission alone does not establish finality.'
           : 'These measures describe training experiments. Frontend build and installation costs are excluded.'}</p>
@@ -65,7 +71,7 @@ export default function Results({ view, state = 'disconnected', records, onRetry
             <div key={name}><dt>{name} ({unit})</dt><dd><Metric unit={unit} reading={row.values?.[name]} /></dd></div>)}</dl>
         </div>)}
       </>}
-    </Card>
+    </Card>}
     {view.category === 'Model performance' && <Visualization title="Training convergence"
       message="Round-by-round loss and metric plots are pending verified evidence and M15 visualization." />}
     <Provenance view={view} rows={rows} />

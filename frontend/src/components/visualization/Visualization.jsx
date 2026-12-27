@@ -21,7 +21,7 @@ export function MeasurementDetails({ provenance }) {
   </details>
 }
 
-const markers = {
+export const markers = {
   circle: 'M8 1a7 7 0 1 0 0 14A7 7 0 1 0 8 1',
   square: 'M1 1h14v14H1z',
   triangle: 'M8 0L16 15H0z',
@@ -60,6 +60,7 @@ export function DataTable({ caption, unit, series, rows, rowHeading = 'Observati
         <th scope="row">{text(row?.label) || 'Observation ' + (index + 1)}</th>
         {series.map((item, column) => <td key={item.label}>
           {reading(row?.values?.[column])}
+          {row?.intervals?.[column] && <small className="score-range">{row.intervals[column]}</small>}
         </td>)}
       </tr>)}</tbody>
     </table>

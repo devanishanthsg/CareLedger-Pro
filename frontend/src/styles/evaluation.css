@@ -1,0 +1,25 @@
+.score-group {
+  padding: var(--s4) 12px;
+  border-top: var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.score-axis, .score-track > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  font-size: var(--sm);
+  margin-top: var(--s2);
+}
+.score-axis { position: relative; height: 1.6em; color: var(--muted) }
+.score-axis span { position: absolute; transform: translateX(-50%) }
+.score-axis span:nth-child(2) { left: 25% }
+.score-axis span:nth-child(3) { left: 50% }
+.score-axis span:nth-child(4) { left: 75% }
+.score-axis span:last-child { left: 100% }
+.score-track { color: var(--forest) }
+.score-track.square > svg { color: var(--teal) }
+.score-track.triangle > svg { color: var(--warning) }
+.score-track > svg { overflow: visible; height: 22px }
+.score-track svg svg { width: 16px; height: 16px }
+.score-range { display: block; color: var(--muted) }

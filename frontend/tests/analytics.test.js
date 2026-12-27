@@ -20,11 +20,20 @@ const metadata = {
   'Training configuration': 'Test', 'Model version': 'Notebook', 'Evaluation scope': view.scope,
   'Metric definitions': 'Test fractions',
 }
+const { workspaces } = await vite.ssrLoadModule('/src/routes/routeConfig.js')
+const classification = { calculation: 'class-counts', average: 'binary', positiveClass: 'Pencil' }
+const matrix = { labels: ['Pencil', 'Pen'], axes: ['actual', 'predicted'], counts: [[0, 2], [3, 0]], sampleCount: 5 }
 const records = methodsFor(view.scope).map(method => ({
-  method, category: view.category, metadata,
-  values: { Accuracy: { value: 0, unit: '0–1' }, Recall: { value: 0.375, unit: '0–1' } },
+  method, category: view.category, metadata, matrix,
+  experiment: method, lineage: 'Paper', protocol: 'Shelf', trainingData: 'Desk', partitionRecipe: 'Shuffle',
+  values: {
+    Accuracy: { value: 0, unit: '0–1', calculation: 'correct/total' },
+    Recall: { ...classification, value: 0.375, unit: '0–1' },
+  },
 }))
-const render = props => renderToStaticMarkup(createElement(Results, { view, records, state: 'available', ...props }))
+const render = props => renderToStaticMarkup(createElement(Results, {
+  view, records, workspace: workspaces[0], state: 'available', ...props,
+}))
 
 test('missing, undefined and zero readings stay distinct', () => {
   assert.equal(formatMeasure(null, 'ms'), 'Unavailable')
@@ -83,4 +92,71 @@ test('audit and resource fixtures show units with supplied zero values', () => {
     const html = render({ view: { ...view, category }, records: [{ ...records[0], category, values: { [name]: { unit, value: 0 } } }] })
     assert.ok(html.includes(name + ' (' + unit + ')') && html.includes('>0</span>'))
   }
+})
+
+const single = (values, changes) => render({ records: [{ ...records[0], values, ...changes }] })
+const recall = records[0].values.Recall
+
+test('full fractional axis, exact accessible scores and equivalent percentages', () => {
+  const html = render({ records: records.map((row, i) => i ? row : {
+    ...row, values: { ...row.values, Recall: { ...recall, unit: '%', value: 37.5 } },
+  }) })
+  assert.match(html, /score-axis.*>0<.*>0.25<.*>0.5<.*>0.75<.*>1</)
+  assert.equal(html.match(/<td>0.375<\/td>/g).length, 3)
+  assert.equal(html.split('</table>')[0].match(/<td>0<\/td>/g).length, 3)
+  assert.match(html, /aria-hidden="true".*x="37.5%"/)
+})
+
+test('summary metrics use supplied definitions and preserve undefined versus absent AUC', () => {
+  const values = { Precision: recall, 'F1-score': recall, 'ROC-AUC': { undefined: true } }
+  assert.match(single(values), /ROC-AUC<\/th><td>Undefined.*PR-AUC<\/th><td>Unavailable/)
+  const html = single({ ...values, 'ROC-AUC': { ...recall, calculation: 'roc-integral' } })
+  assert.equal(html.match(/<td>0.375<\/td>/g).length, 3)
+  assert.doesNotMatch(html, /<polyline|winner/i)
+})
+
+test('invalid scores, mislabeling and class mismatch never reach the plot', () => {
+  for (const patch of [{ value: 2 }, { metric: 'Precision' }, { positiveClass: 'Pen' }, { unit: 's' }]) {
+    assert.doesNotMatch(single({ Recall: { ...recall, ...patch } }), /score-track|0\.375/)
+  }
+})
+
+test('all three methods must agree on conditions with sufficient evidence', () => {
+  for (const patch of [{ protocol: 'Drawer' }, { lineage: null }, { metadata: {
+    ...metadata, 'Training configuration': 'Other',
+  } }]) {
+    const html = render({ records: [...records.slice(0, 2), { ...records[2], ...patch }] })
+    assert.match(html, /Incompatible experiments|Insufficient evidence/)
+    assert.doesNotMatch(html, /score-track|0\.375|Evaluation samples/)
+  }
+})
+
+test('bounds are normalized with visible method and invalid intervals withheld', () => {
+  const bounds = { lower: 20, upper: 50, unit: '%', method: 'Fixture interval', level: 0.9 }
+  const html = single({ Recall: { ...recall, bounds } })
+  assert.match(html, /0.2–0.5 · Fixture interval · level 0.9/)
+  assert.match(html, /x1="20%" x2="50%"/)
+  assert.doesNotMatch(single({ Recall: { ...recall, bounds: { ...bounds, lower: 90 } } }), /0\.375|score-track/)
+})
+
+test('matrix uses declared axis order, real zeros, row headers and checked totals', () => {
+  assert.match(single({}), /Evaluation samples · 5.*Actual class.*Predicted · Pencil.*scope="row">Pencil<\/th><td>0<\/td><td>2/)
+  assert.match(single({}, { matrix: { ...matrix, axes: ['predicted', 'actual'] } }),
+    /Predicted class.*Actual · Pen.*scope="row">Pen<\/th><td>3<\/td><td>0/)
+  for (const patch of [{ labels: [] }, { sampleCount: 4 }, { counts: [[-1]] }]) {
+    assert.doesNotMatch(single({}, { matrix: { ...matrix, ...patch } }), /Evaluation samples/)
+  }
+})
+
+test('hospital evidence requires the selected site or a permitted global method', () => {
+  const site = (workspace, scope, method) => render({ workspace, view: { ...view, scope },
+    records: [{ ...records[0], method, metadata: { ...metadata, 'Evaluation scope': scope } }] })
+  for (const workspace of workspaces.slice(1)) {
+    assert.match(site(workspace, workspace.label, 'Local-only'), /0\.375/)
+    assert.match(site(workspace, 'Authorized global', 'Federated'), /0\.375/)
+    for (const scope of ['Overall', 'Authorized global', ...workspaces.slice(1).map(w => w.label)]) {
+      if (scope !== workspace.label) assert.doesNotMatch(site(workspace, scope, 'Local-only'), /Notebook|0\.375|Pencil/)
+    }
+  }
+  assert.doesNotMatch(render({ workspace: undefined }), /Notebook|0\.375/)
 })
