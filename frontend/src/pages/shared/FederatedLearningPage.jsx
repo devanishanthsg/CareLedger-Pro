@@ -3,6 +3,7 @@ import { EmptyState } from '../../components/feedback/States'
 import { Badge, Button, Card } from '../../components/ui/Controls'
 import { useDemoWorkspace } from '../../context/DemoWorkspaceContext'
 import TrainingDraft from '../../features/federated-learning/TrainingDraft'
+import TrainingEvidence from '../../features/federated-learning/TrainingEvidence'
 import { method } from '../../features/federated-learning/configuration'
 import '../../styles/federated-learning.css'
 
@@ -55,5 +56,6 @@ export default function FederatedLearningPage() {
         <ol>{stages.map(stage => <li key={stage}><span>{stage}</span><Badge variant="neutral">Not started</Badge></li>)}</ol>
       </Card>
     </div>
+    <TrainingEvidence workspace={workspace} />
   </div>
 }

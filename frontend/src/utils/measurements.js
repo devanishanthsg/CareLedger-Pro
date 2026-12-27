@@ -91,6 +91,10 @@ export function validateMeasurement(m) {
     }
   }
   if (m.value == null) return decision('missing')
+  if (m.metric === 'Training loss') {
+    if (!named(m.calculation) || m.unit !== 'objective units' || m.bounds != null) return decision('definition')
+    return Number.isFinite(m.value) ? decision('valid', { value: m.value, unit: m.unit }) : decision('number')
+  }
   const result = normalizeUnit(m.metric, m.value, m.unit, m.cpuBasis)
   if (result.status !== 'valid') return result
   if (scores.includes(m.metric) && !defined(m)) return decision('definition')

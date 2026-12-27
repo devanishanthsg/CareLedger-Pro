@@ -1,5 +1,5 @@
 import { Card } from '../../components/ui/Controls'
-import Visualization from '../../components/visualization/Visualization'
+import { AnalyticsEvidence } from '../federated-learning/TrainingEvidence'
 import { EmptyState, ErrorState, LoadingState } from '../../components/feedback/States'
 import { displayEvidence, formatMeasure, measures, methodsFor, provenance, scopesFor } from './measures'
 import { workspaces } from '../../routes/routeConfig'
@@ -43,7 +43,7 @@ function Provenance({ view, rows }) {
   </Card>
 }
 
-export default function Results({ view, workspace, state = 'disconnected', records, onRetry }) {
+export default function Results({ view, workspace, state = 'disconnected', records, evidence, onRetry }) {
   const permitted = workspaces.includes(workspace) && scopesFor(workspace).includes(view.scope)
   const valid = state === 'available' && permitted && displayEvidence(view, records)
   const rows = valid || []
@@ -72,8 +72,8 @@ export default function Results({ view, workspace, state = 'disconnected', recor
         </div>)}
       </>}
     </Card>}
-    {view.category === 'Model performance' && <Visualization title="Training convergence"
-      message="Round-by-round loss and metric plots are pending verified evidence and M15 visualization." />}
+    {view.category === 'Model performance' && <AnalyticsEvidence workspace={workspace} view={view}
+      evidence={state === 'available' ? evidence : null} />}
     <Provenance view={view} rows={rows} />
   </div>
 }

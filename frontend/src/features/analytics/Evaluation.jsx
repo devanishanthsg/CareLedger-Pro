@@ -66,7 +66,7 @@ function ScoreTrack({ value, bounds, symbol }) {
   </svg>
 }
 
-function DotPlot({ rows, series }) {
+export function DotPlot({ rows, series }) {
   return rows.filter(row => row.bounds).map(row => <div className="score-group" key={row.label}>
     <strong>{row.label}</strong>
     <div className="score-axis">{ticks.map(tick => <span key={tick}>{tick}</span>)}</div>
