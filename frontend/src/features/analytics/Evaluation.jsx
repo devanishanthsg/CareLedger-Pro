@@ -51,7 +51,7 @@ function scoreRow(label, records) {
 const ticks = [0, 0.25, 0.5, 0.75, 1]
 const position = number => number * 100 + '%'
 
-function ScoreTrack({ value, bounds, symbol }) {
+export function ScoreTrack({ value, bounds, symbol }) {
   return <svg width="100%" height="22" focusable="false">
     <line x2="100%" y1="11" y2="11" stroke="var(--sage)" />
     {ticks.map(tick => <line key={tick} x1={position(tick)} x2={position(tick)}

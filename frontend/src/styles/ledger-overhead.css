@@ -1,0 +1,6 @@
+.ledger-overhead { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) }
+.explorer > .ledger-overhead { margin-top: var(--s6) }
+.ledger-steps, .ledger-points { padding-inline: var(--s3); font-variant-numeric: tabular-nums }
+.ledger-steps svg { overflow: visible; margin-block: var(--s4) }
+.ledger-axis { display: flex; flex-wrap: wrap; gap: var(--s2); justify-content: space-between }
+.ledger-axis span:only-child { margin-inline: auto }

@@ -4,6 +4,7 @@ import { EmptyState, ErrorState, LoadingState } from '../../components/feedback/
 import { displayEvidence, formatMeasure, measures, methodsFor, provenance, scopesFor } from './measures'
 import { workspaces } from '../../routes/routeConfig'
 import Evaluation from './Evaluation'
+import LedgerOverhead from '../blockchain/LedgerOverhead'
 
 export function Metric({ reading, unit }) {
   return <span className="measurement">{formatMeasure(reading, unit)}</span>
@@ -47,6 +48,9 @@ export default function Results({ view, workspace, state = 'disconnected', recor
   const permitted = workspaces.includes(workspace) && scopesFor(workspace).includes(view.scope)
   const valid = state === 'available' && permitted && displayEvidence(view, records)
   const rows = valid || []
+  if (view.category === 'Audit overhead' && state === 'available' && Array.isArray(evidence?.overhead)) {
+    return <LedgerOverhead workspace={workspace} view={view} panels={evidence.overhead} />
+  }
   let feedback = <EmptyState message="Results unavailable. The experiment service is disconnected." />
   if (state === 'loading') feedback = <LoadingState message="Loading research evidence…" />
   if (state === 'empty') feedback = <EmptyState message="No approved aggregates." />
@@ -68,12 +72,16 @@ export default function Results({ view, workspace, state = 'disconnected', recor
         {(rows.length ? rows : [{}]).map(row => <div key={row.method ?? 'planned'}>
           {row.method && <h3>{row.method}</h3>}
           <dl className="measure-list">{measures[view.category].map(([name, unit]) =>
-            <div key={name}><dt>{name} ({unit})</dt><dd><Metric unit={unit} reading={row.values?.[name]} /></dd></div>)}</dl>
+            <div key={name}><dt>{name} ({unit})</dt><dd><Metric unit={unit}
+              reading={view.category !== 'Audit overhead' || name === 'Transaction throughput'
+                ? row.values?.[name] : undefined} /></dd></div>)}</dl>
         </div>)}
       </>}
     </Card>}
     {view.category === 'Model performance' && <AnalyticsEvidence workspace={workspace} view={view}
       evidence={state === 'available' ? evidence : null} />}
+    {view.category === 'Audit overhead' && state === 'disconnected' &&
+      <LedgerOverhead workspace={workspace} view={view} />}
     <Provenance view={view} rows={rows} />
   </div>
 }
