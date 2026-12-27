@@ -133,6 +133,9 @@ addrbook.json
 /blockchain/**/*.db/
 /blockchain/**/*.wal/
 
+# N09-A portable toolchain, caches, disposable chain and all key material
+/.local/
+
 # Local binaries, logs and temporary files
 /bin/
 /blockchain/bin/
