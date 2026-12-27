@@ -5,6 +5,7 @@ import AdminLayout from '../layouts/AdminLayout'
 import HospitalLayout from '../layouts/HospitalLayout'
 import AdminOverviewPage from '../pages/admin/AdminOverviewPage'
 import HospitalManagementPage from '../pages/admin/HospitalManagementPage'
+import BlockchainExplorerPage from '../pages/admin/BlockchainExplorerPage'
 import HospitalOverviewPage from '../pages/hospital/HospitalOverviewPage'
 import PredictionPage from '../pages/hospital/PredictionPage'
 import { useDemoWorkspace } from '../context/DemoWorkspaceContext'
@@ -18,6 +19,7 @@ import DemoRouteGuard from './DemoRouteGuard'
 import { routes } from './routeConfig'
 
 const features = {
+  '/admin/blockchain': BlockchainExplorerPage,
   '/models': ModelRegistryPage,
   '/learning': FederatedLearningPage,
   '/admin/hospitals': HospitalManagementPage,
