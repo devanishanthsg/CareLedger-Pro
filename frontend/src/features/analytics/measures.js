@@ -1,5 +1,9 @@
 import { workspaces } from '../../routes/routeConfig.js'
 
+// Public entry for future experiment adapters. Legacy display rows lack full provenance.
+export { validateMeasurement, validateMatrix, normalizeUnit, validateBounds } from '../../utils/measurements.js'
+export { validateProvenance, compareExperiments } from '../../utils/comparison.js'
+
 export const distributions = ['IID', 'Non-IID']
 export const measures = {
   'Model performance': [
