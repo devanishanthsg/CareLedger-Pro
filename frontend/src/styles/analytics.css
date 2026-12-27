@@ -1,0 +1,71 @@
+.analytics h2 { font-size: var(--title); margin-bottom: var(--s4) }
+.experiment {
+  margin-block: var(--s6);
+  padding: var(--space);
+  border-radius: var(--panel-radius);
+  background: var(--forest);
+  color: white;
+}
+.experiment-controls, .analytics-results {
+  display: grid;
+  gap: var(--s4);
+  grid-template-columns: minmax(0, 1fr);
+}
+.experiment-controls { grid-template-columns: 1.5fr 1fr 1fr }
+.experiment .field { min-width: 0; font-size: var(--sm); font-weight: 600 }
+.experiment select {
+  width: 100%;
+  padding-inline: var(--s2);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: white;
+  color: var(--forest);
+  font: 400 1rem var(--ui-font);
+  min-height: var(--touch);
+}
+.experiment select:focus-visible { outline-color: white; box-shadow: none }
+.experiment p { color: var(--sage); font-size: var(--sm); margin-top: var(--s4) }
+.analytics-actions, .analytics-actions [role=group] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.analytics-actions { margin-bottom: var(--s4); justify-content: space-between }
+.analytics-actions .button { font-size: var(--sm); border-radius: var(--pill) }
+.analytics-actions .button[aria-pressed=true] { background: var(--sage); border-color: var(--forest) }
+.analytics-actions .button:disabled { background: var(--neutral-bg); color: var(--secondary) }
+.analytics-results { font-size: var(--sm) }
+.analytics-results .state { background: var(--canvas); color: var(--secondary) }
+.analytics-results .tone-error { background: var(--error-bg); color: var(--error) }
+.analytics-results .state + p, .analytics-results h3 { margin-top: var(--s4) }
+.analytics-scroll { overflow-x: auto; margin-top: var(--s4) }
+.analytics-scroll table { width: 100%; border-collapse: collapse; text-align: right }
+.analytics-scroll caption { text-align: left; padding-bottom: var(--s3); font-weight: 600 }
+.analytics-scroll :is(td, th) { padding: var(--s3); border-bottom: var(--border); white-space: nowrap }
+.analytics-scroll th:first-child { text-align: left; position: sticky; left: 0; background: white }
+.analytics-scroll thead th, .analytics-scroll thead th:first-child { background: var(--sage) }
+.analytics-results dl { margin-bottom: 0 }
+.analytics-results dd { margin: 0; font-weight: 600 }
+.measure-list div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  justify-content: space-between;
+  padding-block: var(--s3);
+  border-top: var(--border);
+}
+.provenance dl { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--s3) }
+.provenance dl div { padding: var(--s3); border-radius: var(--radius); background: var(--canvas) }
+.provenance dt { color: var(--muted) }
+@media (width < 72rem) {
+  .experiment-controls { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .experiment-controls label:first-child { grid-column: 1 / -1 }
+}
+@media (width < 48rem) {
+  .experiment-controls, .provenance dl { grid-template-columns: minmax(0,1fr) }
+  .analytics-actions [role=group] { width: 100% }
+  .analytics-actions .button { flex-grow: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .analytics-results { animation: workspace-entry 180ms ease-out }
+}

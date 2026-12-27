@@ -15,10 +15,12 @@ import ErrorPage from '../pages/errors/ErrorPage'
 import PlaceholderPage from '../pages/shared/PlaceholderPage'
 import FederatedLearningPage from '../pages/shared/FederatedLearningPage'
 import ModelRegistryPage from '../pages/shared/ModelRegistryPage'
+import ResearchAnalyticsPage from '../pages/shared/ResearchAnalyticsPage'
 import DemoRouteGuard from './DemoRouteGuard'
 import { routes } from './routeConfig'
 
 const features = {
+  '/analytics': ResearchAnalyticsPage,
   '/admin/blockchain': BlockchainExplorerPage,
   '/models': ModelRegistryPage,
   '/learning': FederatedLearningPage,

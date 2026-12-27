@@ -1,0 +1,74 @@
+import { Card } from '../../components/ui/Controls'
+import { EmptyState, ErrorState, LoadingState } from '../../components/feedback/States'
+import { displayEvidence, formatMeasure, measures, methodsFor, provenance } from './measures'
+
+export function Metric({ reading, unit }) {
+  return <span className="measurement">{formatMeasure(reading, unit)}</span>
+}
+
+function Comparison({ scope, rows }) {
+  const methods = methodsFor(scope)
+  return <div className="analytics-scroll" role="region" aria-label="Performance comparison" tabIndex={0}>
+    <table>
+      <caption>Model performance · All scores use a 0–1 scale</caption>
+      <thead><tr><th scope="col">Metric</th>{methods.map(method =>
+        <th key={method} scope="col">{method}</th>)}</tr></thead>
+      <tbody>{measures['Model performance'].map(([name, unit]) =>
+        <tr key={name}><th scope="row">{name}</th>
+          {methods.map(method => <td key={method}>
+            <Metric unit={unit} reading={rows.find(row => row.method === method)?.values?.[name]} />
+          </td>)}
+        </tr>)}</tbody>
+    </table>
+  </div>
+}
+
+function Provenance({ view, rows }) {
+  const selection = {
+    'Prediction task': view.study, 'Partition strategy': view.distribution, 'Evaluation scope': view.scope,
+  }
+  return <Card as="section" className="provenance">
+    <h2>Experiment provenance</h2>
+    {!rows.length && <p>Only planned settings are shown. No run has been verified.</p>}
+    {(rows.length ? rows : [{ metadata: selection }]).map(row =>
+      <div key={row.method ?? 'planned'}>
+        {row.method && <h3>{row.method}</h3>}
+        <dl>{provenance.map(key => <div key={key}>
+          <dt>{key}</dt><dd>{row.metadata[key] ?? 'Unavailable'}</dd>
+        </div>)}</dl>
+      </div>)}
+  </Card>
+}
+
+export default function Results({ view, state = 'disconnected', records, onRetry }) {
+  const valid = state === 'available' && displayEvidence(view, records)
+  const rows = valid || []
+  let feedback = <EmptyState message="Results unavailable. The experiment service is disconnected." />
+  if (state === 'loading') feedback = <LoadingState message="Loading research evidence…" />
+  if (state === 'empty') feedback = <EmptyState message="No approved aggregates." />
+  if (state === 'error') feedback = <ErrorState message="Results could not be loaded." onRetry={onRetry} />
+  if (state === 'available') feedback = valid ? null :
+    <EmptyState message="No compatible evidence for these settings. Comparison withheld." />
+
+  return <div className="analytics-results">
+    <Card as="section">
+      <h2>{view.category}</h2>
+      {feedback}
+      {view.category === 'Model performance' ? <Comparison scope={view.scope} rows={rows} /> : <>
+        <p>{view.category === 'Audit overhead'
+          ? 'Confirmation latency measures time from submission to finality. Submission alone does not establish finality.'
+          : 'These measures describe training experiments. Frontend build and installation costs are excluded.'}</p>
+        {(rows.length ? rows : [{}]).map(row => <div key={row.method ?? 'planned'}>
+          {row.method && <h3>{row.method}</h3>}
+          <dl className="measure-list">{measures[view.category].map(([name, unit]) =>
+            <div key={name}><dt>{name} ({unit})</dt><dd><Metric unit={unit} reading={row.values?.[name]} /></dd></div>)}</dl>
+        </div>)}
+      </>}
+    </Card>
+    {view.category === 'Model performance' && <Card as="section">
+      <h2>Training convergence</h2>
+      <EmptyState message="Round-by-round loss and metric plots are pending verified evidence and M15 visualization." />
+    </Card>}
+    <Provenance view={view} rows={rows} />
+  </div>
+}
