@@ -1,6 +1,8 @@
 @import './styles/tokens.css';
 @import './styles/base.css';
 @import './styles/components.css';
+@import './styles/navigation.css';
+@import './styles/dashboard.css';
 
 .hero {
   background: linear-gradient(110deg, var(--hero-start) 25%, var(--info-bg) 75%, var(--success-bg));
