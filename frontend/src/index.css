@@ -1,0 +1,39 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #0F172A; background: #F8FAFC }
+.wrap { width: min(1120px, 90%); margin: auto }
+header, article { background: #FFFFFF }
+.bar, .intro { display: flex; align-items: center; justify-content: space-between }
+.bar { min-height: 72px; gap: 8px; flex-wrap: wrap; padding: 10px 0 }
+.bar strong { display: flex; align-items: center; gap: 10px; font-size: 20px; letter-spacing: -.6px }
+.bar span { background: #2563EB; color: white; width: 36px; text-align: center; border-radius: 10px; line-height: 36px }
+small { background: #ccfbf1; color: #115e59; border-radius: 24px; padding: 5px 13px; font-weight: 600 }
+.hero { background: linear-gradient(110deg,#f1f6ff 25%,#dbeafe 75%,#ccfbf1); border-block: 1px solid #dbeafe }
+.intro { padding: 42px 0; gap: 4% }
+.network { width: 44%; flex: none; filter: drop-shadow(0 12px 10px #1e40af15) }
+b { color: #115e59; font-size: 12px; text-transform: uppercase; letter-spacing: 1.7px }
+h1 { margin: 12px 0; font-size: clamp(2rem, 6.2vw, 4.85rem); line-height: 1.1; letter-spacing: -.065em }
+h1 span, summary { color: #2563EB }
+p, footer { color: #475569 }
+.intro p { max-width: 49ch; font-size: 1.125rem; margin: 18px 0 26px }
+a { display: inline-flex; gap: 18px; background: #2563EB; color: white; text-decoration: none; padding: 12px 21px; border-radius: 9px; font-weight: 600 }
+a:hover { background: #1d4ed8 }
+:focus-visible { outline: 3px solid #0F172A; outline-offset: 4px }
+h2 { margin: 32px 0 18px; letter-spacing: -.04em; font-size: 1.7rem }
+.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; align-items: start }
+article { padding: 24px 24px 12px; border-radius: 16px; border: 1px solid #dce4ef; box-shadow: 0 4px 12px #0f172a06 }
+article svg { display: block; width: 44px; padding: 10px; border-radius: 12px; fill: none; stroke: #2563EB; stroke-width: 1.8; stroke-linejoin: round; background: #eff6ff }
+article:nth-child(2) svg { background: #ccfbf1; stroke: #0D9488 }
+article:last-child svg { background: #eef2ff; stroke: #4338ca }
+h3 { margin: 14px 0 6px; letter-spacing: -.025em }
+article p { margin: 0 0 8px }
+summary { cursor: pointer; font-weight: 600; font-size: .9rem; line-height: 44px }
+summary:hover { text-decoration: underline }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+footer { padding: 26px 0; font-size: .875rem }
+@media (max-width: 860px) {
+  .cards { grid-template-columns: 1fr }
+  .intro { flex-direction: column; padding: 32px 0 14px }
+  .network { width: min(90%, 360px); margin-top: 20px }
+  h1 { font-size: clamp(2rem, 11vw, 4rem) }
+  .intro p { font-size: 1rem }
+}
