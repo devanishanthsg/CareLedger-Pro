@@ -45,6 +45,10 @@ const storage = {
 }
 const panels = [latency, audit, hash, storage]
 
+test('the run limit covers ordinary ledger panels as well as proof timing', () => {
+  assert.match(render(Ledger, { panels: Array(5).fill(audit) }), /four runs/)
+})
+
 const values = panel => overheadRows(panel).rows.map(row => row.values[0])
 const rejected = panel => assert.ok(overheadRows(panel).message)
 

@@ -36,6 +36,9 @@ export function AnalyticsEvidence({ workspace, view, evidence }) {
     view.scope === (workspace.role === 'admin' ? 'Overall' : 'Authorized global')
   const matches = runs => global && Array.isArray(runs) && runs.every(r => r?.scope === view.scope && r.task === view.study)
   const runs = evidence?.history
+  if (global && (runs?.length > 500 || evidence?.pair?.length > 2)) {
+    return <VisualizationFeedback message="Select at most 500 checkpoints and one pair of partition runs." />
+  }
   return <>
     <TrainingConvergence runs={matches(runs) && runs.every(r => r.partition === view.distribution) ? runs : null} />
     {workspace === workspaces[0] && view.scope === 'Overall' && matches(evidence?.pair) &&
@@ -81,12 +84,25 @@ export default function TrainingEvidence({ workspace, evidence }) {
       message="Participation, communication and timing require verified round records." />
   }
   const { rounds, weights, resources } = evidence
+  if (resources?.length > (admin && weights ? 6 : 7)) {
+    return <VisualizationFeedback message="Select at most eight panels including participation and any weights." />
+  }
+  const panels = Array.isArray(resources) ? resources.filter(panel =>
+    panel?.scope === evidence.scope && panel.experiment === evidence.experiment &&
+    (admin || ['Local training', 'Model download', 'Update upload'].includes(panel.kind))) : []
+  if (rounds?.length > 500 || panels.some(panel => panel.points?.length > 500)) {
+    return <VisualizationFeedback message="Select at most 500 observations per series." />
+  }
+  if (panels.some(panel => panels.filter(other => other.kind === panel.kind).length > 4)) {
+    return <VisualizationFeedback message="Select at most four runs per metric." />
+  }
+  if (Array.isArray(rounds) && rounds.some(row => row?.scope != null && row.scope !== evidence.scope ||
+      row?.experiment != null && row.experiment !== evidence.experiment)) {
+    return <VisualizationFeedback message="Round scope or experiment differs from this selection." />
+  }
   return <div className="training-evidence">
     <ParticipationGrid rounds={rounds} columns={admin ? sites : [workspace.label]} />
     {admin && weights && <AggregationWeights set={weights} rounds={rounds} />}
-    {Array.isArray(resources) && resources.map((panel, i) =>
-      panel?.scope === evidence.scope && panel.experiment === evidence.experiment &&
-      (admin || ['Local training', 'Model download', 'Update upload'].includes(panel.kind)) &&
-      <ResourceChart key={i} panel={panel} />)}
+    {panels.map((panel, i) => <ResourceChart key={i} panel={panel} />)}
   </div>
 }

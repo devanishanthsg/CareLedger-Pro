@@ -78,6 +78,9 @@ export function DotPlot({ rows, series }) {
 }
 
 export function ConfusionMatrix({ matrix, method }) {
+  if (matrix?.labels?.length > 500 || matrix?.counts?.length > 500) {
+    return <VisualizationFeedback message="Select at most 500 observations per matrix series." />
+  }
   const check = validateMatrix(matrix)
   const heading = axis => axis === 'actual' ? 'Actual' : 'Predicted'
   return <Card as="section" className="viz">
@@ -91,7 +94,7 @@ export function ConfusionMatrix({ matrix, method }) {
 }
 
 // Caller must first restrict the evidence to one authorized view.
-export default function Evaluation({ records }) {
+export default function Evaluation({ records, hospital }) {
   const rows = measures['Model performance'].map(([label]) => scoreRow(label, records))
   const series = records.map(({ method }, i) => ({ label: method, symbol: Object.keys(markers)[i] }))
   const comparable = rows.some(row => row.bounds)
@@ -104,7 +107,8 @@ export default function Evaluation({ records }) {
       {rows.filter(row => row.reason).map(row => <p key={row.label}>{row.label} · {row.reason}</p>)}
     </Card>}
     {records.length === 1 || comparable
-      ? records.map(record => <ConfusionMatrix key={record.method} method={record.method} matrix={record.matrix} />)
+      ? records.map(record => <ConfusionMatrix key={record.method} method={record.method}
+          matrix={!hospital || record.countsApproved === true ? record.matrix : null} />)
       : <VisualizationFeedback message="Matrix comparison requires compatible evaluation evidence." />}
   </>
 }

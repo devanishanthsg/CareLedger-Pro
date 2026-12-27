@@ -10,6 +10,13 @@ const vite = await createServer({
 })
 after(() => vite.close())
 const { default: Visualization } = await vite.ssrLoadModule('/src/components/visualization/Visualization.jsx')
+test('shared shell rejects oversized inputs before plot or table rendering', () => {
+  for (const patch of [{ rows: Array(501).fill(props.rows[0]) }, { series: Array(5).fill(props.series[0]) }]) {
+    const html = renderToStaticMarkup(createElement(Visualization, { ...props, ...patch }))
+    assert.match(html, /500 observations/)
+    assert.doesNotMatch(html, /<table|<svg/)
+  }
+})
 const props = {
   title: 'Paper inventory', description: 'Checked stock', state: 'available',
   source: 'Fixture workbook', unit: 'sheets', caption: 'Stock by shelf', rowHeading: 'Shelf',

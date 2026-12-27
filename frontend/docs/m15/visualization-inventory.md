@@ -1,5 +1,7 @@
 # Visualization inventory
 
+This is the original planning inventory. See the [verified implementation matrix](module-completion-report.md) for actual display choices and the [integration handover](integration-handover.md) for current provisional scope restrictions.
+
 See [architecture](visualization-architecture.md) and [data requirements](data-requirements.md). Each row is a planned view. No recorded experiment is implied.
 
 Mandatory means core research scope once evidence and approvals exist. Optional means useful supporting analysis. Future means deferred pending instrumentation or research decisions. Every row inherits G03 for integration and G07 for research claims. Module references below are proposed evidence dependencies, pending confirmation.

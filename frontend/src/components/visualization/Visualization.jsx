@@ -86,6 +86,10 @@ export default function Visualization({
   if (state === 'available') {
     if (!Array.isArray(rows)) status = 'unavailable'
     else if (!rows.length) status = 'empty'
+    else if (rows.length > 500 || series?.length > 4) {
+      status = 'unavailable'
+      message = 'Select at most 500 observations per series and four comparable runs.'
+    }
     else if (!text(unit) || !Array.isArray(series) || !series.length ||
       !series.every(item => text(item?.label)) ||
       new Set(series.map(item => item.label)).size !== series.length) status = 'error'

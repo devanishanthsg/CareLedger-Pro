@@ -12,6 +12,7 @@ const ordered = list => [...list].sort((a, b) => a.round - b.round)
 const reasons = message => ({ message })
 
 export function historyRows(runs) {
+  if (runs?.length > 500) return reasons('Select at most 500 checkpoints.')
   if (!populated(runs)) return reasons('Round measurements unavailable.')
   const first = runs[0]
   const metric = first.measurement?.metric
@@ -39,7 +40,7 @@ export function historyRows(runs) {
 }
 
 export function partitionRows(runs) {
-  if (!populated(runs) || runs.length !== 2 || !['IID', 'Non-IID'].every(p => runs.some(r => r.partition === p)) ||
+  if (runs?.length !== 2 || !populated(runs) || !['IID', 'Non-IID'].every(p => runs.some(r => r.partition === p)) ||
       runs.some(r => r.method !== 'Federated' || !score(r.measurement?.metric) || !positiveRound(r.round)) ||
       runs[0].experiment === runs[1].experiment) return reasons('Two distinct federated partition runs are required.')
   const check = compareExperiments(runs, { variable: 'partition', seedMode: 'matched' })
@@ -52,6 +53,7 @@ export function partitionRows(runs) {
 
 export const statuses = ['Participated', 'Update accepted', 'Update rejected', 'Did not participate', 'Unknown']
 export function participation(rounds, columns) {
+  if (rounds?.length > 500) return []
   if (!populated(rounds) || !distinct(rounds.map(r => r.round)) || !rounds.every(r => positiveRound(r.round))) return []
   return ordered(rounds).map(({ round, updates }) => ({
     round, cells: columns.map(site => statuses.includes(updates?.[site]) ? updates[site] : 'Unknown'),
@@ -60,6 +62,7 @@ export function participation(rounds, columns) {
 
 // Only use a complete, explicitly authorized acceptance ledger for membership.
 export function weightRows(set, rounds) {
+  if (set?.entries?.length > sites.length) return null
   if (!set || set.disclosureApproved !== true || set.rule !== 'FedAvg' ||
       typeof set.complete !== 'boolean' || !populated(set.entries)) return null
   const ledger = participation(rounds, sites).find(r => r.round === set.round)
@@ -80,6 +83,7 @@ const traffic = ['Model download', 'Update upload', 'Round communication', 'Tota
 
 // One panel has one definition, boundary, measurement basis and unit.
 export function resourceRows(panel) {
+  if (panel?.points?.length > 500) return null
   const duration = timing.includes(panel?.kind)
   if (!duration && !traffic.includes(panel?.kind)) return null
   const { kind, points, basis, boundary, definition } = panel

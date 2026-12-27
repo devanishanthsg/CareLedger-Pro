@@ -41,6 +41,26 @@ const timing = { kind: 'Round duration', basis: 'Wall clock', definition: 'Start
 const evidence = { scope: 'Overall', experiment: run.experiment, rounds, weights,
   resources: [network, timing].map(panel => ({ ...panel, scope: 'Overall', experiment: run.experiment })) }
 
+test('federated windows honor 500 observations, four runs and eight panels without truncation', () => {
+  const points = Array.from({ length: 501 }, (_, i) => ({ round: i + 1, unit: 'bytes', value: i }))
+  const show = patch => render(TrainingEvidence, { evidence: { ...evidence, ...patch } })
+  const panel = evidence.resources[0]
+  assert.equal(resourceRows({ ...panel, points: points.slice(1) }).rows.length, 500)
+  assert.equal(resourceRows({ ...panel, points }), null)
+  assert.match(show({ rounds: points }), /500 observations/)
+  assert.match(show({ resources: [{ ...panel, points }] }), /500 observations/)
+  assert.match(show({ resources: Array(5).fill(panel) }), /four runs/)
+  assert.match(show({ resources: Array(7).fill(panel) }), /eight panels/)
+  assert.match(historyRows(Array(501).fill(run)).message, /500/)
+  assert.match(render(AnalyticsEvidence, { view, evidence: { history: Array(501).fill(run) } }), /500/)
+})
+
+test('conflicting nested round scope cannot release participation or weights', () => {
+  const html = render(TrainingEvidence, { evidence: { ...evidence, rounds: [{ ...rounds[0], scope: 'Other' }] } })
+  assert.doesNotMatch(html, /Update accepted|Applied share/)
+  assert.match(html, /scope or experiment/)
+})
+
 test('ordered checkpoints connect only consecutive rounds and include a numerical table', () => {
   assert.deepEqual(historyRows(history).rows.map(r => r.round), [1, 2, 5, 6])
   const html = render(AnalyticsEvidence, { view, evidence: { history } })

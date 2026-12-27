@@ -76,6 +76,9 @@ export default function LedgerOverhead({ workspace, view, panels }) {
       : scopesFor(workspace).includes(panel.scope)) &&
     (admin || (panel.kind === 'latency' && panel.summaryApproved === true && panel.points?.length === 0))) : []
   const proofs = visible.filter(p => p.kind === 'proof')
+  if (visible.some(panel => visible.filter(other => other.kind === panel.kind).length > 4)) {
+    return <Visualization title="Blockchain overhead" message="Select at most four runs per metric." />
+  }
   const comparison = proofComparison(proofs)
   return <div className="ledger-overhead">
     {comparison.message && <Visualization title={titles.proof} message={comparison.message} />}

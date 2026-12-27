@@ -60,6 +60,9 @@ function Provenance({ view, rows }) {
 
 export default function Results({ view, workspace, state = 'disconnected', records, evidence, onRetry }) {
   const permitted = workspaces.includes(workspace) && scopesFor(workspace).includes(view.scope)
+  if (state === 'available' && permitted && Array.isArray(records) && records.length > 4) {
+    return <EmptyState message="Select at most four runs per metric." />
+  }
   const valid = state === 'available' && permitted && displayEvidence(view, records)
   const rows = valid || []
   if (view.category === 'Resource efficiency' && state === 'available' && Array.isArray(evidence?.resources)) {
@@ -76,7 +79,7 @@ export default function Results({ view, workspace, state = 'disconnected', recor
     <EmptyState message="Comparison withheld. Evidence must match the selected study, scope, population, partition, seed and metric definitions." />
 
   return <div className="analytics-results">
-    {view.category === 'Model performance' && valid ? <Evaluation records={rows} /> : <Card as="section">
+    {view.category === 'Model performance' && valid ? <Evaluation records={rows} hospital={workspace.role === 'hospital'} /> : <Card as="section">
       <h2>{view.category}</h2>
       {feedback}
       {view.category === 'Model performance' ? <>

@@ -97,6 +97,17 @@ test('audit and resource fixtures show units with supplied zero values', () => {
 const single = (values, changes) => render({ records: [{ ...records[0], values, ...changes }] })
 const recall = records[0].values.Recall
 
+test('scoped scores alone do not authorize hospital sample counts', () => {
+  const workspace = workspaces[1]
+  const scope = workspace.label
+  const show = countsApproved => render({ workspace, view: { ...view, scope },
+    records: [{ ...records[0], countsApproved, metadata: { ...metadata, 'Evaluation scope': scope } }] })
+  assert.doesNotMatch(show(undefined), /Evaluation samples|Actual class/)
+  assert.match(show(true), /Evaluation samples/)
+  assert.match(render({ records: Array(5).fill(records[0]) }), /four runs/)
+  assert.match(single({}, { matrix: { labels: Array(501).fill('Paper') } }), /500 observations/)
+})
+
 test('PR-AUC still renders supplied average precision and trapezoidal summaries', () => {
   for (const calculation of ['average-precision', 'trapezoidal']) {
     assert.match(single({ 'PR-AUC': { ...recall, calculation } }), /PR-AUC<\/th><td>0.375<\/td>/)
