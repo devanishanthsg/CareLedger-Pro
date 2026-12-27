@@ -23,11 +23,17 @@ export default function DashboardLayout({ children, route, scope }) {
   const { workspace } = useDemoWorkspace()
   const [compact, setCompact] = useState(false)
   const drawer = useRef(null)
+  const desktopToggle = useRef(null)
 
   useEffect(() => {
     const dialog = drawer.current
     const desktop = window.matchMedia('(min-width: 64rem)')
-    function close() { dialog.close() }
+    function close() {
+      if (!desktop.matches || !dialog.open) return
+      dialog.close()
+      // The drawer trigger is now hidden, so focus its desktop counterpart.
+      desktopToggle.current?.focus()
+    }
     desktop.addEventListener('change', close)
     return () => desktop.removeEventListener('change', close)
   }, [])
@@ -37,7 +43,7 @@ export default function DashboardLayout({ children, route, scope }) {
   return (
     <div className={compact ? 'dashboard compact' : 'dashboard'}>
       <a href="#main" className="skip">Skip to content</a>
-      <DashboardTopbar compact={compact} toggle={() => setCompact(value => !value)}
+      <DashboardTopbar desktopToggle={desktopToggle} compact={compact} toggle={() => setCompact(value => !value)}
         open={() => drawer.current.showModal()} />
       <SimulationBanner>{workspace.label} · Research only · No authenticated session</SimulationBanner>
       <aside className="rail" id="desktop-menu"><Sidebar scope={scope} /></aside>

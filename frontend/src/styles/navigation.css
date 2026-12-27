@@ -43,7 +43,8 @@
 .choices h2 { font-size: var(--title) }
 .choices p { margin: var(--s2) 0 var(--s4) }
 main, main :focus, .navigation a { scroll-margin-top: 7rem }
-main:focus, main h1:focus { outline: none; box-shadow: none }
+main:focus-visible { outline: var(--focus); outline-offset: -3px }
+main h1:focus { outline: none; box-shadow: none }
 @media (max-width: 47.99rem) {
   .bar .navigation { margin-left: 0; width: 100% }
   .navigation a { padding-inline: var(--s2) }
