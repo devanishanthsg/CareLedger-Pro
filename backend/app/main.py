@@ -9,6 +9,7 @@ from app.core.config import Settings
 from app.db.engine import Database
 from app.core.errors import UnexpectedErrorBoundary, register_handlers
 from app.core.logging import request_logger
+from app.middleware.body_limit import BoundedJSONRoute
 from app.middleware.request_context import REQUEST_HEADER, ApiCORS, RequestContext
 
 
@@ -57,6 +58,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # routes supply only an endpoint, so index their declared paths as well.
     templates = {}
     for route in iter_route_contexts(application.routes):
+        # Check effective routes, including body fields inherited from dependencies.
+        has_body = getattr(route, "body_field", None) is not None
+        body_methods = (route.methods or set()) - {"GET", "HEAD", "OPTIONS"}
+        if (has_body or body_methods) and not isinstance(route.original_route, BoundedJSONRoute):
+            raise RuntimeError("Body-consuming API routes require bounded admission")
         if route.path:
             templates[id(route.original_route)] = route.path
             templates[id(route.endpoint)] = route.path

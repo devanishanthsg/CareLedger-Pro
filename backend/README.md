@@ -119,8 +119,50 @@ headers and exception text stay out of request logs. The HTTP error boundary
 handles unexpected route failures before they reach Uvicorn's traceback logger.
 These diagnostics provide no durable N13 audit trail.
 
-N02 owns MySQL schema design. N03 supplies the engine and transaction boundary. Before N04 accepts request bodies, enforce the proposed 32 KiB JSON
-limit during actual byte consumption and test missing or misleading Content-Length.
-N01 implements a 413 error mapping only. It has no body-size enforcement or
-public body-processing endpoints. Keep the [six shared corrections](../contracts/corrections-register.md)
-open until independently resolved.
+## N04-B request admission
+
+The only production API operations remain the two bodyless health GETs. N04-B
+adds infrastructure for future approved routes and no new public contract.
+The [body tests](tests/test_body_limit.py) register synthetic routes on an
+isolated application. Run them from `backend` with
+`..\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_body_limit.py`.
+
+For a jointly approved JSON operation, select
+`APIRouter(route_class=BoundedJSONRoute)` in the declaring router and include
+it before `create_app` completes. The factory checks effective body fields
+(including dependencies) and methods other than GET, HEAD and OPTIONS. Its
+registration check cannot detect later route additions or manual reads in
+bodyless handlers. Keep those handlers and outer middleware free of body reads.
+
+The [guard](app/middleware/body_limit.py) runs after method selection inside
+the existing request context, CORS and error handlers. It rejects visible
+framing conflicts and oversized declarations before receiving content. It
+counts actual ASGI bytes even without Content-Length, including across empty
+events. Exactly 32,768 bytes are permitted. A chunk that crosses the limit is
+rejected before copying. The guard neither drains the remaining stream nor
+retains a list of frames. A disconnect aborts processing. Cancellation propagates.
+
+Only complete, length-consistent bodies reach validation. Nonempty content
+requires application/json with optional UTF-8 charset and no compression.
+An empty body still depends on the endpoint schema. A strict precheck rejects
+malformed UTF-8, duplicate names and nonfinite numbers. It discards its decoded
+result before replaying the original bytes once to FastAPI for ordinary schema
+validation. The byte ceiling bounds content, not total memory. Account for
+server buffers, the immutable copy and decoded objects separately.
+
+Internal safeguards for this slice use 5 seconds idle and 10 seconds total
+receive time, 32 nesting levels, 1,024 combined container starts and commas
+outside strings, and 128 characters per number. Review these choices before
+adopting a business contract. Existing C02 handlers map visible framing errors
+to 400, overflow to 413 and invalid JSON or fields to 422. Receive timeout
+(408) and unsupported media or encoding (415) use the existing HTTP_ERROR
+fallback. The HTTP server controls wire framing and connection reuse. Tests
+use in-process ASGI events and do not establish network behavior.
+
+The shared byte reader also counts opaque multipart framing in tests only.
+There is no upload route or multipart parser. N01-F01 remains open for actual
+multipart enforcement of 8,192 metadata bytes, 16,384 artifact bytes and
+32,768 total bytes, cleanup and the separate artifact validation rules.
+Keep the [six shared corrections](../contracts/corrections-register.md) open.
+Authentication, object authorization, audited writes and replay remain deferred.
+N02 owns the MySQL schema. N03 owns the engine and transaction boundary.
