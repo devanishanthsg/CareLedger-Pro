@@ -1,5 +1,8 @@
 """Synthetic states and committed aggregate records only. No external data root."""
+from hashlib import sha256
 import json
+import re
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -8,6 +11,22 @@ import numpy as np
 from machine_learning.experiments import diabetes_artifact as a
 
 s = a.study
+ARTIFACT_REVISION = "283061911affac7c3c4224dd1cf14ba0acf5dff0"
+
+
+def historical_bytes(revision, path):
+    if not re.fullmatch("[0-9a-f]{40}", revision):
+        raise ValueError("Expected a full commit ID")
+    return subprocess.run(
+        ["git", "--no-replace-objects", "show", f"{revision}:{path}"],
+        cwd=a.ROOT, capture_output=True, check=True,
+    ).stdout
+
+
+def verify_sources(expected, revision=ARTIFACT_REVISION):
+    for path, digest in expected.items():
+        if sha256(historical_bytes(revision, path)).hexdigest() != digest:
+            raise ValueError(f"Historical source mismatch for {path}")
 
 
 def read(name):
@@ -97,8 +116,9 @@ class DiabetesIntegration(unittest.TestCase):
         for key in ("assignment_sha256", "manifest_sha256", "split_seed", "partition", "eligibility"):
             self.assertEqual(m[key], plan[key])
             self.assertEqual(m[key], study[key])
-        for path, digest in m["code_sha256"].items():
-            self.assertEqual(s.digest(a.ROOT / path), digest)
+        self.assertEqual(m, json.loads(historical_bytes(
+            ARTIFACT_REVISION, "docs/m04/model-artifact-manifest.json")))
+        verify_sources(m["code_sha256"])
         self.assertEqual(m["evidence_sha256"], a.PINS)
         self.assertEqual(m["feature"], a.identity(a.SPEC))
         self.assertEqual(m["config"], row["config"])
@@ -115,3 +135,14 @@ class DiabetesIntegration(unittest.TestCase):
             self.assertEqual(row[key], v["historical_" + key])
             self.assertEqual(row[key], v["reproduced_" + key])
         self.assertFalse(v["testing_evaluated"])
+
+    def test_historical_failures(self):
+        path = "machine_learning/models/state.py"
+        with self.assertRaisesRegex(ValueError, "Historical source mismatch"):
+            verify_sources({path: "0" * 64})
+        with self.assertRaises(ValueError):
+            historical_bytes("HEAD", path)
+        with self.assertRaises(subprocess.CalledProcessError):
+            historical_bytes("0" * 40, path)
+        with self.assertRaises(subprocess.CalledProcessError):
+            historical_bytes(ARTIFACT_REVISION, "missing-file.py")

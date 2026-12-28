@@ -9,7 +9,7 @@ import struct
 import numpy as np
 
 from .config import Config, require
-from .state import State, identity
+from .state import State, config_type, identity
 
 
 LIMIT = 16 * 1024
@@ -63,10 +63,11 @@ def loads(data, expected):
         require(type(obj) is dict and set(obj) == set(meta) | {"config", "coef", "intercept"})
         require(all(obj[k] == v for k, v in meta.items()))
         options = obj["config"]
-        require(type(options) is dict and set(options) == set(asdict(Config())))
+        validator = config_type(expected)
+        require(type(options) is dict and set(options) == set(asdict(validator())))
         for key in ("eta0", "alpha", "threshold"):
             options[key] = _decode(options[key])
-        config = Config(**options)
+        config = validator(**options)
         coef, bias = obj["coef"], obj["intercept"]
         require(type(coef) is list and len(coef) == 1 and type(coef[0]) is list)
         require(len(coef[0]) == expected.dimension and type(bias) is list and len(bias) == 1)

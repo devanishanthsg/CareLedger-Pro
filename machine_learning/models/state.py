@@ -5,22 +5,33 @@ from pathlib import Path
 
 import numpy as np
 
-from machine_learning.feature_engineering import diabetes
+from machine_learning.feature_engineering import diabetes, heart
 from machine_learning.feature_engineering.compatibility import digest, require_compatible
 from machine_learning.feature_engineering.schemas import Specification
-from .config import Config, require
+from .config import Config, HeartConfig, require
 
 
 REGISTRY = Path(__file__).resolve().parents[2] / "docs/m03/feature-registry.json"
+_SUPPORTED = {
+    ("diabetes", "1"): (diabetes.MINIMAL, "diabetes-minimal-v1", Config),
+    ("diabetes", "2"): (diabetes.EXPANDED, "diabetes-expanded-v2", Config),
+    ("heart", "1"): (heart.MINIMAL, "heart-minimal-v1", HeartConfig),
+    ("heart", "2"): (heart.EXPANDED, "heart-expanded-v2", HeartConfig),
+}
+
+
+def config_type(spec):
+    require(type(spec) is Specification and (spec.task, spec.version) in _SUPPORTED)
+    return _SUPPORTED[spec.task, spec.version][2]
 
 
 def identity(spec):
-    require(type(spec) is Specification and spec.task == "diabetes")
-    require_compatible(diabetes.MINIMAL if spec.version == "1" else diabetes.EXPANDED, spec)
+    require(type(spec) is Specification and (spec.task, spec.version) in _SUPPORTED)
+    canonical, expected_id, _ = _SUPPORTED[spec.task, spec.version]
+    require_compatible(canonical, spec)
     entries = [e for e in json.loads(REGISTRY.read_bytes())
                if e["task"] == spec.task and e["version"] == spec.version]
     require(len(entries) == 1)
-    expected_id = "diabetes-minimal-v1" if spec.version == "1" else "diabetes-expanded-v2"
     require(entries[0]["id"] == expected_id)
     entry = entries[0]
     require(entry["sha256"] == digest(spec) and entry["classes"] == [0, 1])
@@ -47,7 +58,7 @@ class State:
 
     def __init__(self, spec, config, coef, intercept):
         identity(spec)
-        require(type(config) is Config)
+        require(type(config) is config_type(spec))
         object.__setattr__(self, "spec", spec)
         object.__setattr__(self, "config", config)
         object.__setattr__(self, "_weights", validated(coef, (1, spec.dimension)))

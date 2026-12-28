@@ -1,0 +1,167 @@
+{
+  "task": "M05-02",
+  "synthetic_only": true,
+  "base": "e78941e645473cc610591a0b335e097576405ad6",
+  "historical_m04": {
+    "commit": "283061911affac7c3c4224dd1cf14ba0acf5dff0",
+    "manifest_sha256": "d79c140815616dbccd97151638f422238e2353f793c5446cbd81b94f72873da2",
+    "matching_git_blobs": 10,
+    "artifact_bytes": 798,
+    "artifact_sha256": "2831f38ca526eb603948a463f95a6e0e6c1328daba5cd3f0cd824d053d6f0abb",
+    "synthetic_inference_sha256": "e042a4c85f2b936ee8454eee18613e5e24e1b4f70ff3995575f229006f94b4c8"
+  },
+  "m05_source_sha256": {
+    "machine_learning/models/config.py": "3b23c98f46c39d9fa3187334ef26e30dff964d0f071506e6863cc52ab7d49bba",
+    "machine_learning/models/state.py": "82f09512b36669bee841dfb4523532aaf6cdcdf9b9e9bdf2b7fbf8bca74f4543",
+    "machine_learning/models/serialization.py": "27603d3910970cfc34f675c7f852deeb39e37078836f5d9eb4557df2217332a6",
+    "tests/test_diabetes_integration.py": "5f375ad1eddc370c658c4dc8e9c33afb97c4bcc215c815534415f98bc7e384ce",
+    "tests/test_heart_model_compatibility.py": "f115d33a396f43393fdb1e55578c2b13748c538b1d2190e241b77a5f619553ac",
+    "tests/test_heart_logistic_training.py": "32fffabfe3d06fb328e12b35932d0f2435f3ee1027fd78c2e64849f4b6c83beb",
+    "tests/test_heart_serialization.py": "8376f91740669a613ff24c5f91b3e29127388caabe884b1fb66dde9a7de0fcfc",
+    "machine_learning/models/logistic.py": "1d9331c6216e846023a1a08d82abbadbe3f5568a8619c3bd865cbd8a1992c279"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "sklearn": "1.8.0",
+    "pandas": "3.0.3"
+  },
+  "seed": 123,
+  "fixture_seed": 17,
+  "eta0": 0.01,
+  "alpha": 0.001,
+  "counter_order": [
+    "n_iter_",
+    "t_"
+  ],
+  "cases": [
+    {
+      "width": 6,
+      "epochs": 10,
+      "nonzero": false,
+      "fit_seconds": 0.11425440000311937,
+      "serialized_bytes": 525,
+      "max_parameter_error": 2.0816681711721685e-17,
+      "max_probability_error": 0,
+      "counters": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "width": 6,
+      "epochs": 10,
+      "nonzero": true,
+      "fit_seconds": 0.03978859999915585,
+      "serialized_bytes": 525,
+      "max_parameter_error": 4.85722573273506e-17,
+      "max_probability_error": 0,
+      "counters": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "width": 6,
+      "epochs": 50,
+      "nonzero": false,
+      "fit_seconds": 0.13608119999844348,
+      "serialized_bytes": 525,
+      "max_parameter_error": 3.608224830031759e-16,
+      "max_probability_error": 0,
+      "counters": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "width": 6,
+      "epochs": 50,
+      "nonzero": true,
+      "fit_seconds": 0.13838979999854928,
+      "serialized_bytes": 525,
+      "max_parameter_error": 3.191891195797325e-16,
+      "max_probability_error": 0,
+      "counters": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "width": 18,
+      "epochs": 10,
+      "nonzero": false,
+      "fit_seconds": 0.041766199999983655,
+      "serialized_bytes": 755,
+      "max_parameter_error": 3.469446951953614e-17,
+      "max_probability_error": 0,
+      "counters": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "width": 18,
+      "epochs": 10,
+      "nonzero": true,
+      "fit_seconds": 0.043612400000711204,
+      "serialized_bytes": 755,
+      "max_parameter_error": 5.551115123125783e-17,
+      "max_probability_error": 0,
+      "counters": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "width": 18,
+      "epochs": 50,
+      "nonzero": false,
+      "fit_seconds": 0.15500350000002072,
+      "serialized_bytes": 755,
+      "max_parameter_error": 4.440892098500626e-16,
+      "max_probability_error": 0,
+      "counters": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "width": 18,
+      "epochs": 50,
+      "nonzero": true,
+      "fit_seconds": 0.16280380000171135,
+      "serialized_bytes": 755,
+      "max_parameter_error": 5.273559366969494e-16,
+      "max_probability_error": 0,
+      "counters": [
+        [
+          1,
+          6
+        ]
+      ]
+    }
+  ],
+  "process": {
+    "WorkingSet64": 153833472,
+    "PeakWorkingSet64": 153833472
+  },
+  "tests": {
+    "baseline": 281,
+    "extended": 291
+  }
+}
