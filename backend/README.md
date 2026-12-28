@@ -164,5 +164,63 @@ There is no upload route or multipart parser. N01-F01 remains open for actual
 multipart enforcement of 8,192 metadata bytes, 16,384 artifact bytes and
 32,768 total bytes, cleanup and the separate artifact validation rules.
 Keep the [six shared corrections](../contracts/corrections-register.md) open.
-Authentication, object authorization, audited writes and replay remain deferred.
+Public authentication, object authorization, audited writes and replay remain deferred.
 N02 owns the MySQL schema. N03 owns the engine and transaction boundary.
+
+## N05-B internal authentication
+
+The [authentication package](app/auth/) has no application startup hooks,
+HTTP routes, default keys or browser contract. The health surface and GET-only
+CORS policy remain unchanged. Use synthetic identities only.
+
+- Construct `Authentication` with an `IdentityReader(database.sessions)`,
+  `Passwords`, `AccessTokens` and a freshly salted dummy verifier generated
+  at the configured cost from an independent random value. Keep signing
+  material separate from database, ledger and test credentials.
+- `sign_in` lowercases a printable ASCII login of 1–64 characters without
+  spaces. It releases the read session before password work, uses a dummy
+  check for missing or inactive identities, and compares fresh account,
+  credential, membership and hospital state before issuing an access token.
+  This reduces observable differences without guaranteeing equal timing.
+- `authenticate` verifies the token and reads the current identity on every
+  call. An administrator must have no membership. Both hospital account
+  types require active membership at an active hospital. A principal carries
+  public identifiers and a role. N06 must still authorize each action.
+  Never authorize with a decoded token alone.
+- Handle `AuthenticationFailed` with a generic denial and
+  `AuthenticationUnavailable` by failing closed. Keep credentials, verifiers,
+  tokens, raw exceptions and SQL parameters out of diagnostics.
+
+### Private security profile
+
+Passwords use NFC and 15–128 Unicode code points, with a 256-code-point
+pre-normalization ceiling. Whitespace is preserved. Argon2id v19 uses a
+random 16-byte salt, a 32-byte output and one lane. The supported range is
+19,456–65,536 KiB and 2–4 iterations. The default of 64 MiB and three
+iterations fit the local sequential trial at about 0.27 seconds per check.
+One process-wide slot bounds native work off the asyncio loop. Overload
+fails immediately and cancellation leaves the slot held until work ends.
+Rehash detection is advisory. Runtime reads never upgrade stored hashes.
+
+The private HS256 profile requires a dedicated externally generated random
+32-byte key supplied as `SecretBytes`, explicit algorithm, issuer, audience
+and 1–900 second lifetime. Clock tolerance defaults to zero and is capped
+at 30 seconds. Configuration checks cannot establish key entropy or custody.
+The verifier admits at most 4,096 ASCII bytes and one exact access type.
+No token-provided key selection is supported. UTC integer issue seconds
+plus a signed microsecond fraction preserve MySQL DATETIME(6) precision.
+Issuance before `credential_at` fails. Equality passes only with a matching
+`token_version` and valid live identity. Any future credential or disablement
+workflow must atomically advance the account version to prevent old tokens
+from returning to use. This reader cannot revoke a token itself.
+
+Run the offline checks from `backend` with
+`..\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests`.
+Use the [N03 opt-in procedure](../database/docs/n03-integration.md) for
+`mysql_tests`. The new live fixtures use the test account and roll back.
+No operational account or signing material is needed.
+
+Before enabling login, agree frontend contracts and protected transport,
+review input rules and compromised-password screening, design throttling,
+audit and key lifecycle, and authorize any required writes. Browser storage,
+service provisioning, expiry UX, logout, refresh and recovery remain open.
