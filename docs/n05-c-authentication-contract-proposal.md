@@ -1,8 +1,8 @@
 # N05-C · Authentication contract proposal
 
-**PROPOSED · PENDING JOINT APPROVAL · revision C1.** Review against
+**C1 with N05-C-N-R1 owner decisions · joint approval pending.** Review against
 [develop 40177aa](https://github.com/devanishanthsg/CareLedger-Pro/tree/40177aaa2e34bfd990e3da976b5aa333746462b8).
-Nishanth authorized this design work. Neither owner has adopted C1. The three
+See the [owner register](n05-c-frontend-handoff.md) for conditions. The three
 operations below are absent from the application. No account, grant, migration,
 credential or network change accompanies this proposal.
 
@@ -77,6 +77,32 @@ normalize_login. Password is at most 256 code points before NFC, then 15–128,
 no surrogates. Preserve whitespace, reject empty, never case-fold. These rules
 match the internal verifier. Password quality checks belong at provisioning.
 
+**D01 proposed precedence within application handling.** After route selection
+and pre-body admission, apply the first applicable rule. Do not read on early
+rejection. Transport failures outside the application may preempt these rules.
+
+1. Ambiguous framing, invalid or repeated length, conflicting transfer encoding,
+   forbidden query or extra credentials → 400. A valid declared length over
+   32,768 → 413. Reject an unsupported or repeated media/encoding declaration,
+   or known nonempty body without Content-Type → 415.
+2. During bounded receive, stop on the first timeout (408), observed overflow
+   (413) or inconsistent framing (400). For an undeclared length, the first
+   nonempty chunk without Content-Type fails 415 before buffering. Empty input
+   with absent or valid media → 422. Disconnect ends processing without issue.
+3. Strict UTF-8 and JSON first, rejecting duplicate decoded keys before object
+   binding. Retain the reader's depth 32 and 1,024 structural-entry caps.
+   Require exactly the two fields and strict string types. Null, coercion,
+   extra keys, invalid Unicode or bounds → the same 422. Then charge the
+   normalized name, reserve work, and verify credentials. The current reader
+   checks media before framing. Pin combined failures in L3 before exposure.
+
+Use the same code-point counting, NFC and full-value comparison for initial
+provisioning and verification, including significant whitespace. Keep N05-B
+Argon2id v19 verifier bounds above, including older accepted costs, without
+rewriting them. No legacy fallback, rehash or new screening at sign-in.
+Preflight any existing credential policy outside this task. A stored hash
+cannot prove the original plaintext followed the length or NFC policy.
+
 ```json
 {"username":"hospital_demo","password":"<synthetic-input-only>"}
 ```
@@ -110,7 +136,9 @@ enum as above, hospital_id null only for ADMIN, otherwise the current public
 hospital UUID. expires_at is validated exp formatted UTC to seconds with Z.
 For the M adapter, extend the verified service result to carry signed expiry
 alongside Principal. Never decode without validation or derive expiry from
-the configured lifetime at lookup time. No username, separate principal_type,
+the configured lifetime at lookup time. Subject and Principal both omit expiry today.
+Carry `exp` from the single verified decode and recheck after a slow read
+before returning success. No username, separate principal_type,
 status flag, internal IDs, versions, hashes, patient data or permissions.
 
 Verify first, then run one short fresh read of user and affiliation. No writes.
@@ -124,8 +152,9 @@ business operations from M, UI state or token claims. N06 owns those decisions.
 
 ### O · Sign out the account everywhere
 
-**BLOCKING** until audited write access and semantics are approved. C03 leaves
-logout optional. Recommend account-wide logout only, labelled clearly.
+**D07 conditional on [D12](n05-c-d12-authentication-audit.md).** Nishanth chose
+account-wide invalidation for the MVP. Label it **Sign out on all devices**.
+Fail closed until the guarded transaction and audit are authorized.
 
 1. Validate signature and time, then in a short READ COMMITTED unit lock the
    user by public UUID for update. Recheck site and membership using shared
@@ -165,13 +194,24 @@ Keep the exact nine signed claims. No optional or extra claims.
 | exp | Integer epoch seconds, strictly later than iat by at most configured TTL |
 | ver | Positive integer less than 2^64, exact users.token_version. Treat as opaque in JS |
 
+**D04 reconciliation.** G03-N §10 requests a profile without fixing claim
+names or values. Earlier five-minute advice was a candidate. Nishanth
+conditionally chose 900 seconds and zero tolerance for C1, without refresh.
+The [codec](../backend/app/auth/tokens.py#L89-L126) issues exp = iat + 900
+under that configuration and accepts a positive lifetime up to that bound.
+The proposed response reports nominal lifetime from issuance. Whole-second
+rounding and transmission reduce remaining time. The proposed issuer and
+audience still require agreement. No joint C03 replacement is implied.
+Map the database token_version to `ver`, keep `iat_us` for the UTC cutoff,
+and derive role and site live. No alias claims or optional alternate profile.
+
 Keep `ver` as the only token version claim. No role or
 principal_type claims. The client treats the token as opaque. Exact protected
 header alg HS256 and typ at+jwt. Require canonical segments, unique JSON keys,
 fixed algorithm independent of input, a valid signature, every claim, zero
 skew for C1, fail at now ≥ exp or future issuance and reject before nbf.
 Internal limits are 1–900 seconds and 0–30 seconds tolerance. Propose the
-[template](../.env.example) lifetime **900 seconds** pending approval.
+[template](../.env.example) lifetime **900 seconds** pending joint approval.
 The shorter five-minute alternative reduces replay time but requires more
 logins. UTC iat plus iat_us must be at least credential_at, with equality
 valid only when ver and live state match. Never apply skew to revocation.
@@ -188,11 +228,14 @@ or dynamic kid lookup in this profile. Follow [RFC 8725](https://www.rfc-editor.
 For M/O send one `Authorization: Bearer <access-token>` field. Field name and
 scheme case insensitive, one ASCII space, one nonempty compact value up to
 4,096 ASCII bytes. Inspect raw field multiplicity before combining headers.
-Reject duplicate fields, comma lists, malformed spacing, empty Bearer, query
-tokens and mixed transports as 400. Unsupported single scheme or absent
-credentials gives 401 with a bare Bearer challenge. Well-framed but invalid,
-oversize, unsigned, expired or revoked tokens give 401 invalid_token before
-identity use. No credentials in query, URL, cookies, diagnostics or client
+**D08 owner clarification relative to C1.** A single malformed credential,
+including empty Bearer or bad spacing, gets 401 SESSION_INVALID. Use a bare
+challenge for missing or unsupported credentials and invalid_token for a
+malformed Bearer, oversize, unsigned, expired or revoked token. Reject
+duplicate fields, comma lists, query tokens and mixed transports as 400
+INVALID_OPERATION for ambiguous or prohibited request framing. Confirm this
+boundary with Monish. Reject syntax and signature faults before SQL. Revocation
+requires current state. No credentials in query, URL, cookies, diagnostics or client
 storage. Transport-level header rejection may precede application handling.
 
 ## C02 response matrix · PROPOSED
@@ -206,9 +249,9 @@ for a repeated attempt. No details, exception strings or field echoes.
 
 | HTTP / code | Applies and trigger | Exact public message | Client response |
 |---|---|---|---|
-| 400 INVALID_OPERATION | All, ambiguous framing, disallowed input or malformed header | The requested operation is invalid. | Correct request |
+| 400 INVALID_OPERATION | All, ambiguous framing, disallowed input or conflicting credentials | The requested operation is invalid. | Correct request |
 | 400 AUTHENTICATION_FAILED | L, wrong password, unknown or disabled identity, invalid site or verifier, changed state | Sign-in failed. | Manual sign-in only |
-| 401 SESSION_INVALID | M/O, missing or unsupported credentials or rejected bearer, including disabled identity | Authentication required. | Clear identity once |
+| 401 SESSION_INVALID | M/O, missing, malformed or unsupported credentials or rejected bearer, including disabled identity | Authentication required. | Clear identity once |
 | 403 ACCESS_DENIED | Future N06 authenticated denial only, none of L/M/O | Access denied. | Clear denied data, no login loop |
 | 408 HTTP_ERROR | All, body timeout | The request could not be completed. | New deliberate attempt |
 | 413 PAYLOAD_TOO_LARGE | All, declared or measured body over limit | The request exceeds the permitted size. | Reduce input |
@@ -225,7 +268,7 @@ No challenge for ordinary validation errors. 429 includes integer Retry-After
 seconds. Capacity 503 includes Retry-After 1. Other 503 responses omit it.
 
 **Explicit C02 decision D08.** G03 §9 associates invalid authentication with
-401 and the earlier handoff suggested 401 for failed login. C1 proposes 400
+401 and the earlier handoff suggested 401 for failed login. Nishanth approved 400
 only for rejected JSON credential exchanges because L accepts no HTTP
 authentication scheme to challenge. Keep 401 for protected resources.
 This requires joint ratification before applying it. See
@@ -236,7 +279,12 @@ an explicit typed mapping. Preserve C02 headers through all error paths.
 
 ## Login admission and memory · PROPOSED, BLOCKING before exposure
 
-Start with one backend process. Treat these limits as review values pending measurement.
+Nishanth provisionally approved these local limits for one backend process.
+Validate fairness with reloads and shared peers. These are full bursts with
+continuous refill, not rolling ceilings. Update each gate atomically. At the
+first gate check both budgets and debit both together on admission. A later
+rejection never refunds an earlier gate. If multiple buckets are depleted
+return the longest applicable delay. Fail closed with 503 on limiter failure.
 Use an atomic in-process limiter and monotonic time. Count all attempts that
 reach each gate, including successes, unknown names and disabled identities.
 Apply the same rules and static replies regardless of account existence.
@@ -256,10 +304,13 @@ Apply the same rules and static replies regardless of account existence.
    activity when fully replenished. Reclaim up to 16 expired entries per
    request using a rotating cursor. If full after cleanup, reject unseen
    keys with generic capacity 503. Do not evict active counters to admit churn.
-4. Take one nonwaiting login permit before any lookup through completion,
-   always release on exit. Keep the existing independent hash slot and its
-   cancellation behavior. Do not double-acquire the native slot. Zero
-   application waiters. Busy or lost dependency returns 503. Bound HTTP
+4. Take one nonwaiting login permit before lookup and retain it
+   through final worker cleanup. On disconnect, stop new work and suppress the response.
+   Hold the permit until any SQL worker and native hash finish, even if the
+   caller exits. Release exactly once on completion or failed submission.
+   Keep the independent hash slot. Never double-acquire it. The existing
+   default and dummy cost is Argon2id 65,536 KiB, three passes, one lane.
+   Zero application waiters. Busy or lost dependency returns 503. Bound HTTP
    connections, headers and slow bodies upstream as well. Validate M/O
    headers before database work and bound protected-request admission separately.
    Do not turn the shared two-connection pool into a work queue.
@@ -295,7 +346,7 @@ and [revision 0001_n02](../backend/alembic/versions/0001_n02.py). No migration p
 | O · users | SELECT including guards. Lock user and shared affiliation rows | UPDATE only token_version, state_version, updated_at | R lacks UPDATE. BLOCKING, separate authorization |
 | Optional cost upgrade · users | SELECT verifier and guarded state | UPDATE password_hash, state_version, updated_at only if later approved | R lacks UPDATE. DEFERRED. A credential change separately requires credential_at and version revocation |
 | Bootstrap · users | Restricted SELECT id, public_id, account_role, username_norm for duplicate and existing admin checks | INSERT public_id, username_norm, account_role, password_hash, credential_at, is_active, state_version, token_version, created_at, updated_at | No bootstrap identity evidenced. BLOCKING, separate limited operator |
-| Security evidence · audit_events | Actor lookup from verified state. No event history read needed for insert | INSERT required event fields only. No UPDATE or DELETE | R lacks INSERT. BLOCKING for O and bootstrap. REQUIRES JOINT APPROVAL for L audit policy |
+| Security evidence · audit_events | Actor lookup from verified state. No event history read needed for insert | INSERT required event fields only. No UPDATE or DELETE | R lacks INSERT. BLOCKING for O and bootstrap. See D12 for login policy |
 
 **REQUIRES NISHANTH APPROVAL** for any grant or credential. Prefer a scoped
 revocation writer or constrained reviewed procedure over general table UPDATE.
@@ -316,6 +367,9 @@ login, operator change reference and hidden password entry twice. Require
 approved password screening, no known/common or context-derived choice.
 No CLI secret arguments, defaults, reusable fixture passwords, automatic
 startup action or public registration. Use a restricted short-lived identity.
+Screen normalized inputs against an approved offline list and project,
+operator and name-derived choices. If screening is unavailable, stop.
+Never send a password or derived verifier to an external service.
 
 Hash with Passwords before the transaction. Serialize bootstrap operators
 with one database-scoped named advisory lock on a dedicated connection,
@@ -335,4 +389,5 @@ Synthetic tests instead use random isolated users, ephemeral signing material
 and rollback fixtures in the authorized test schema. Later N07 hospital
 provisioning follows T02 with an authorized admin, exactly one active site
 membership, separate service credentials and N06 enforcement. No live or
-test user was created for this proposal.
+test user was created for this proposal. [D12](n05-c-d12-authentication-audit.md)
+specifies the proposed audit boundary, held decisions and future proof.

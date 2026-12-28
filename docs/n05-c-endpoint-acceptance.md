@@ -1,6 +1,6 @@
 # N05-C · Threat assessment and endpoint acceptance
 
-**PROPOSED · PENDING JOINT APPROVAL.** Future work against
+**N05-C-N-R1 · future specifications · joint approval pending.** Future work against
 [C1](n05-c-authentication-contract-proposal.md) and the
 [frontend handoff](n05-c-frontend-handoff.md). No test in this plan was run
 as part of N05-C. IDs identify scenarios, not a target test count.
@@ -72,17 +72,17 @@ observations, owner, decision and outstanding defects.
 |---|---|---|
 | L1 | Exchange valid mixed-case login, NFC-equivalent password, significant spaces and each eligible role | 200 with only access_token, token_type Bearer, expires_in 900. M confirms live identity. No automatic rehash or receipt. |
 | L2 | Compare wrong, unknown, disabled, missing site, inactive membership and corrupt verifier with an otherwise valid body | Identical 400 AUTHENTICATION_FAILED except UUID. One bounded check per admitted attempt where verifier work is available. Verify dummy path and assess cost differences without claiming equal timing. |
-| L3 | Omit, duplicate or add keys, use nulls, wrong types, empty bodies, invalid UTF-8/JSON and each exact username/password boundary ±1 | 422 for schema or JSON failures. Well-formed boundary requests reach verification. No truncation or credential echo. Exercise 400 framing, 408 timeout, 413 overflow and 415 media before SQL. |
-| L4 | Use fake clock and a stub verifier. Exhaust source, global and normalized name independently. Compare known and unknown. Change forwarded headers. Advance to refill. | 429 and exact rounded Retry-After. No SQL or hashing past the applicable gate. No permanent lock. Source uses actual peer. Expiry and saturation stay bounded. |
-| L5 | Hold an admitted stub job and submit another. Cancel the first waiter before native completion. Exercise map capacity. | Busy admission 503, Retry-After 1, no additional lookup for a busy login permit. Hash slot stays occupied until completion. Event loop and health responsive. |
+| L3 | Omit, duplicate or add keys, use nulls, wrong types, empty bodies, invalid UTF-8/JSON and each exact username/password boundary ±1 | 422 for schema or JSON failures. Well-formed boundary requests reach verification. No truncation or credential echo. Combine framing and media faults. Verify 400 framing first, declared oversize 413, then 415 media, 408 timeout or observed 413. Check NFC and significant whitespace through bootstrap and login. |
+| L4 | Use fake clock and a stub verifier. Exhaust source, global and normalized name independently. Compare known and unknown. Change forwarded headers. Advance to refill. | 429 and exact rounded Retry-After. No SQL or hashing past the applicable gate. Simultaneous debit, no partial global/peer charge, no bypass through cancellation or case, full map 503, reset after restart and shared-peer reload fairness covered. No permanent lock. Source uses actual peer. Expiry and saturation stay bounded. |
+| L5 | Hold an admitted stub job and submit another. Cancel the first waiter before native completion. Exercise map capacity. | Busy admission 503, Retry-After 1. Cancel while hashing, submit again before completion and require zero additional lookups. Both login permit and native slot stay occupied until worker completion and release exactly once. Event loop and health responsive. |
 | L6 | Fail first or second read, verifier infrastructure or signing service. Change credential or membership during hashing. Inject unexpected failure. | 503 for dependency failures, generic 400 on changed identity, 500 on unexpected failure. No usable token or leaked exception. |
 
 ### M · Current identity
 
 | ID | Setup and action | Required observation |
 |---|---|---|
-| M1 | Use L result as one bearer for each role | 200 with exactly public user_id, current role, nullable hospital_id and validated UTC expires_at. No internal ID, username, verifier, version or unrelated metadata. |
-| M2 | Omit header, use unsupported scheme, malformed, duplicate or comma-joined values, query-only token, invalid signature, unsigned, wrong algorithm/issuer/audience, expired at equality and oversized value | Missing/unsupported 401 bare challenge. Ambiguous input 400. Invalid token 401 invalid_token. No lookup for rejected credentials. Check 4,096/4,097-byte boundary with safe stubs. |
+| M1 | Use L result as one bearer for each role | 200 with exactly public user_id, current role, nullable hospital_id and validated UTC expires_at. No internal ID, username, verifier, version or unrelated metadata. Expiry must equal signed exp, with no added lifetime. Cross exp during a delayed read and require denial. |
+| M2 | Omit header, use unsupported scheme, malformed, duplicate or comma-joined values, query-only token, invalid signature, unsigned, wrong algorithm/issuer/audience, expired at equality and oversized value | Missing/unsupported 401 bare challenge. Conflicting transports or duplicate headers 400. Malformed single Bearer including empty or bad spacing and invalid token 401 invalid_token. No lookup for rejected credentials. Check 4,096/4,097-byte boundary with safe stubs. |
 | M3 | Between L and M disable account/site, suspend membership, change version or advance credential time. Check authorized identity display change through a controlled double | Stale tokens 401. No trusted role from client. Fresh valid token resolves live state. Ensure reactivation with version advance cannot restore old access. |
 | M4 | Remove DB availability in a controlled fixture or double | 503 with no stale identity. Restore the dependency and check recovery and pool return. |
 | M5 | Send body, Content-Type, extra query, and cache revalidation headers | Reject forbidden inputs. No conditional replay of identity. Each valid read checks live state and sends no-store. |
@@ -118,6 +118,32 @@ observations, owner, decision and outstanding defects.
 | R4 | Repeat original suite plus approved additions, dependency consistency and genuine MySQL integration | Preserve coverage of all 280 historical cases including 30 MySQL cases. Separate new counts, skips, failures and unavailable evidence. Stop release on mandatory failure. |
 | B1 | In authorized isolation only, simulate bootstrap races, duplicate login, existing disabled admin, rollback, audit failure and retry | One authorized admin maximum through bootstrap, no overwrite, no membership, transaction and audit atomic. Verify lock release and denial of unrelated writes. |
 | B2 | Reject missing/weak keys. Rotate test key with coordinated replacement. Exercise configuration and log redaction | Fail closed. Old token rejected, fresh issuance verified. No leaked key. Reconfirm operator and secret custody before exposure. |
+
+## D12 · future privilege tests
+
+**Not run.** Require separate approval of [D12](n05-c-d12-authentication-audit.md)
+and isolated synthetic testing. Never apply development templates to test.
+Use authorized equivalent disposable identities confined to the isolated
+schema. Existing broad test credentials cannot prove narrow rights. One
+case at a time, at most two coordinated worker sessions for interleavings,
+one login and one hash, bounded waits, no stress, no permanent live changes.
+Require a separately authorized observer for independent commit visibility,
+locks and cleanup. Record sanitized outcomes, counts and versions only.
+
+| ID | Bounded exercise | Required proof |
+|---|---|---|
+| P01 | Compare effective grants, roles, exact matched account and schema, active engines, session checks and revision before and after | No unexpected inherited rights, wildcard identities or access to other schemas. Runtime remains SELECT only and its grants are unchanged. |
+| P02 | Use G1–G3 projections for active admin and hospital identities in explicit transactions | User FOR UPDATE and ordered site and affiliation FOR SHARE work on the exact engine. Missing or inactive state fails closed. No additional table rights. |
+| P03 | Try unrelated reads and writes on disposable rows under each writer | Deny password read, logout role or credential updates, membership writes, unrelated table access, audit reads, edits and deletes. Bootstrap cannot update existing users. Verify unchanged rows independently. |
+| P04 | Run one eligible logout with G1 and G4 | One update advances both counters exactly once, credential time unchanged. Another session sees only the complete committed pair. Other users unchanged. |
+| P05 | Inject failure before event insertion, force a duplicate event UUID and simulate lost acknowledgement separately | Known failures leave both versions and event count unchanged. Unknown outcome blocks replay until UUID, state and digest reconciliation. No false 204. |
+| P06 | Use a barrier and two synthetic tokens on independent transactions | Exactly one success and one stale denial. Interleaved login cannot restore an old version. Use a separate approved test arrangement to model competing writers if the account is capped at one connection. |
+| P07 | Submit zero, decrease, stale, skipped increment, wrong subject, missing audit and maximum counter cases to application guards | No invalid transition. Separately demonstrate in rollback-only isolation that raw column rights alone cannot enforce these rules. If DB enforcement is required, reject A. |
+| P08 | Construct the two events from fixed synthetic UTC and UUID inputs | Independent byte-for-byte reconstruction, expected digest, correct actor and site, no unapproved metadata. Reject tampered bytes and invalid resource pairs. Require separately reviewed vectors. |
+| P09 | Bootstrap with existing disabled admin, duplicate name, contending operator, failed audit and successful empty fixture | No overwrite or second admin. One atomic user and SYSTEM event, no membership. Verify omitted columns default to NULL. |
+| P10 | Exercise lock contention, cancellation, failed release and physical disconnect | Only result 1 proceeds. No lock survives a closed session. Require independent absence evidence before retry. |
+| P11 | Rehearse partial provisioning and teardown of disposable identities | Close sessions, verify exact revocations, account removal, no usable remaining secret and no changes to unrelated accounts. |
+| P12 | Repeat on each approved 8.0.44 and 8.4 LTS target | Record independent outcomes, client authentication, lock semantics, index growth, connection counts, RAM and disk. One engine cannot stand in for the other. |
 
 ## Release sequence
 
