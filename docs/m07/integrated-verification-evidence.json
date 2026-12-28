@@ -1,0 +1,97 @@
+{
+  "module": "M07",
+  "task": "05",
+  "algorithm": "SHA-256",
+  "git_audit": {
+    "publications": {
+      "f742a00eb8b3403d77fc42d84b5ed18baa1198a8": {
+        "docs/m07/hospital-simulation-architecture.md": "5330961a7bf78a9fc5e306cb78d595a695d7cb5332a63b09f336b2bcbea31e80",
+        "docs/m07/scientific-partitioning-protocol.md": "1fd656eb7b081a4a9582f0b1ad13182b7378899e8a46d6c30fc90f9b91700966",
+        "docs/m07/hospital-data-isolation-and-security.md": "755597993609d369bdfa86170538d278adb8b0999d9bad93b1f3ff9f5916ad07",
+        "docs/m07/implementation-roadmap.md": "06acc38903ba506fad13285c7c5e268efb752f6b055db595d877ac7c8c26dd1c",
+        "docs/m07/task-01-planning-report.md": "54aa3ad4cb382f9f63a449803b4c4afe00f10d5773ce152fffda64f9c5c95129"
+      },
+      "47f36915ae24db5caf3dcaa800389517c0a11c82": {
+        "federated_learning/__init__.py": "7d7195a37158218b1c5329aa558e30d3a07e45e16482974c03cea44d5a94ce3d",
+        "federated_learning/partitioning.py": "fccd74458d65bda7bd9694187909c14353281ec152f0bcbf0ca22d5c19993e46",
+        "tests/test_hospital_partitioning.py": "f18c7dd57058ed31ae9c8543938270e257fca8021c070974a2154d7a9d32adf8",
+        "docs/m07/synthetic-allocation-evidence.json": "38f4905075877a123b6cb777aed7235a158178c233183bf94674ce649a83ef55",
+        "docs/m07/task-02-implementation-report.md": "2b1ae86620ae66c255b38ae1ba23349808854b81e755542d121e05e0cd2e74e3"
+      },
+      "7946955bb43a5919541000dab7c9896128b03a3e": {
+        "federated_learning/training_population_allocation.py": "d992664c7c7b62dc4905061417047c4767dddf60f804778dbece549b383da032",
+        "tests/test_training_population_allocation.py": "d08841483f20d9eaf9c38beacbb082f0a738df82a6f252d872755ecdf067b19c",
+        "docs/m07/task-03-implementation-report.md": "2a32f0f04326494360eaa28311559daa69ebd1ee6b3457808510089a15548b0b",
+        "docs/m07/training-allocation-verification.json": "a9b175cf0ef3b3543c4f91c2006176bc1a7b6880e4a1963cc26934344c929d18"
+      },
+      "677b9b41d579d0a6cf99fe23fe6e4ad9c54444a4": {
+        "federated_learning/hospital_client.py": "357a7c77ee2d2c6116fa9d1aee64b00875a7916960d29484220828e1c4e73a86",
+        "federated_learning/scoped_dataset.py": "2e91b60ec9954fe19a8056b0e5f0f50aa4cf6e9265dd18fc818543c90571d9d4",
+        "tests/test_hospital_client.py": "ea2a6b3d50583bb17bb03ade7e296e69bca99b8508232b2458f31715cb46b7f4",
+        "tests/test_scoped_dataset.py": "8ba824d22b8cac6c1f0d51f0922c97af037ad44243cde4a957c2f9fc9c88f577",
+        "docs/m07/hospital-client-interface.md": "2de0f2be500405ecfb754d03f9e0d47ed944f6d6705b080d176dddfcb1cf0de1",
+        "docs/m07/task-04-implementation-report.md": "2df2698ac8fe78ee27216eef587f6ce2f6442fe222bc5c981510858679ae88c4",
+        "docs/m07/hospital-client-verification.json": "ebee595daf337c5d2b92ccdd8a5ee5b2b263e5a95f82d9ab0e2e376a2553ac60"
+      }
+    },
+    "current_package": {
+      "federated_learning/__init__.py": "7d7195a37158218b1c5329aa558e30d3a07e45e16482974c03cea44d5a94ce3d",
+      "federated_learning/partitioning.py": "fccd74458d65bda7bd9694187909c14353281ec152f0bcbf0ca22d5c19993e46",
+      "federated_learning/training_population_allocation.py": "d992664c7c7b62dc4905061417047c4767dddf60f804778dbece549b383da032",
+      "federated_learning/hospital_client.py": "357a7c77ee2d2c6116fa9d1aee64b00875a7916960d29484220828e1c4e73a86",
+      "federated_learning/scoped_dataset.py": "2e91b60ec9954fe19a8056b0e5f0f50aa4cf6e9265dd18fc818543c90571d9d4",
+      "federated_learning/hospital_simulation_verification.py": "9d17c1c35123a061b2f2eee1220ab9afc7a668a8f1302c37d7dd91f7608e31cd"
+    },
+    "historical_source_checks": {
+      "283061911affac7c3c4224dd1cf14ba0acf5dff0": 10,
+      "f6dbf60c6d4a34b97fdbd6591dfdfd35b18d0e6d": 8,
+      "afdb0a7bd10d52396814c2d10b3938adb347744c": 13,
+      "3ce1ec06d3249f05251ad78ac180416d4688349e": 16,
+      "598dc627bcc278af3a6a9e14426d6374fafca804": 16,
+      "8ddca04e0e66fcaa72057444a2ea5b2108b4d5c4": 23,
+      "39207434f6ed31f2f64739a6d991f9354d122ef0": 27
+    },
+    "seconds": 4.395139000000199
+  },
+  "git_seconds_field": "historical inventory and source verification only",
+  "new_checks": {
+    "historical_source_entries": 113,
+    "publication_files": 21,
+    "synthetic_scopes": 30,
+    "synthetic_fingerprint_replays": 2,
+    "receipt_schema_and_preservation_seconds": 0.0013908,
+    "baseline": [
+      376,
+      31.081
+    ],
+    "focused": [
+      2,
+      0.128
+    ],
+    "final": [
+      378,
+      30.309
+    ],
+    "test_tuple": [
+      "passed",
+      "seconds"
+    ],
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "retained_evidence": {
+    "allocations": 6,
+    "reconstructions": 6,
+    "scopes": 30,
+    "aggregate_agreement": true,
+    "exact_historical_membership": "unverifiable",
+    "model_files_metadata_only": 5,
+    "model_bytes": 3645
+  },
+  "new_genuine_extractions": 0,
+  "new_genuine_allocations": 0,
+  "new_experiments": 0,
+  "peer_review": "pending",
+  "scientific_approval": "pending"
+}
