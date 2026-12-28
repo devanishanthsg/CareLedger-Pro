@@ -1,0 +1,331 @@
+{
+  "task": "M06-05",
+  "base": "39207434f6ed31f2f64739a6d991f9354d122ef0",
+  "publications": {
+    "m04": {
+      "revision": "283061911affac7c3c4224dd1cf14ba0acf5dff0",
+      "manifest_sha256": "d79c140815616dbccd97151638f422238e2353f793c5446cbd81b94f72873da2"
+    },
+    "m05": {
+      "revision": "3ce1ec06d3249f05251ad78ac180416d4688349e",
+      "manifest_sha256": "a8d1e2978dbc3fef94473ecb7696fcf2c0952eaa179a438205f716c691c58003"
+    },
+    "m06": {
+      "revision": "39207434f6ed31f2f64739a6d991f9354d122ef0",
+      "manifest_sha256": "e4f2735857a2a21ab115c3741433360a1c79422b49af12ae34f865704b9bb486"
+    }
+  },
+  "artifacts": [
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "diabetes",
+        "feature_id": "diabetes-expanded-v2",
+        "feature_revision": "2",
+        "feature_sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+        "dimension": 20,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "path": "artifacts/diabetes/expanded-v2/configuration-c-seed42.model.json",
+      "bytes": 798,
+      "sha256": "2831f38ca526eb603948a463f95a6e0e6c1328daba5cd3f0cd824d053d6f0abb",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.01,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "synthetic_sha256": "e042a4c85f2b936ee8454eee18613e5e24e1b4f70ff3995575f229006f94b4c8",
+      "shapes": [
+        [
+          1,
+          20
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 168
+    },
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "heart",
+        "feature_id": "heart-minimal-v1",
+        "feature_revision": "1",
+        "feature_sha256": "f5204aefc0c6c75943e2c5d9798df4fcb20e31b64a0f0db7196c8c34be4a834b",
+        "dimension": 6,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "path": "artifacts/heart-disease/minimal-v1/configuration-c08-seed42.model.json",
+      "bytes": 524,
+      "sha256": "29cb5796bb41e4b24e25d9a27ef5a0a0b7688c85e1bfa198f52e558238527510",
+      "config": {
+        "seed": 42,
+        "epochs": 50,
+        "eta0": 0.01,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "synthetic_sha256": "43277a252e2a632c97264e3b348e3453699b8670a172d630a04023dee9573ff3",
+      "shapes": [
+        [
+          1,
+          6
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 56
+    },
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "heart",
+        "feature_id": "heart-expanded-v2",
+        "feature_revision": "2",
+        "feature_sha256": "9da9c93c594ea14da65bfb34d83d4578ffe40a72afc655fe6b20653db6eec9d7",
+        "dimension": 18,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "path": "artifacts/heart-disease/expanded-v2/configuration-c08-seed42.model.json",
+      "bytes": 754,
+      "sha256": "ca41c43bcfdca0fbc27c911383a25e580e35793c6f5d185e91a6a063d81f1e4c",
+      "config": {
+        "seed": 42,
+        "epochs": 50,
+        "eta0": 0.01,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "synthetic_sha256": "5adee380bd7cb6141fbe8da2bf69058c778f6bf356cd4638c577986d71e7afc8",
+      "shapes": [
+        [
+          1,
+          18
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 152
+    },
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "readmission",
+        "feature_id": "readmission-minimal-v1",
+        "feature_revision": "1",
+        "feature_sha256": "9bd1bffd02b3a75f2a32b4abe1b1a3a0c292ddc0b88d71cf72f7bfe4901116d5",
+        "dimension": 13,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "path": "artifacts/readmission/minimal-v1/configuration-r02-seed42.model.json",
+      "bytes": 670,
+      "sha256": "030b57b5066a69c7ca9164e05325e66d17dca2412ea9f55ed3adb1539ef46b84",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "synthetic_sha256": "a52a9cffc361cf39ad2e969c8c69d38647900aced43eb7d5e12a3c7d62678e55",
+      "shapes": [
+        [
+          1,
+          13
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 112
+    },
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "readmission",
+        "feature_id": "readmission-expanded-v2",
+        "feature_revision": "2",
+        "feature_sha256": "e04c68f163682a9f885e9a59aed2c1db0c2fc4a34ebdd1e8712cd7663551d1de",
+        "dimension": 25,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "path": "artifacts/readmission/expanded-v2/configuration-r01-seed42.model.json",
+      "bytes": 899,
+      "sha256": "cc01aeeb2bf4017868682e898311b6ba0a2320fed650e8a8299a4f09ff2a9c9e",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "synthetic_sha256": "5e33f34f87713397ec2c128c699c39c31eff2d1c16698077cd7962be071a71d3",
+      "shapes": [
+        [
+          1,
+          25
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 208
+    }
+  ],
+  "real_data": {
+    "fits": 0,
+    "passes": 0,
+    "validation": 0,
+    "testing": 0
+  },
+  "task04_files": {
+    "readmission-validation-results.json": "34f39c2e1c29094597c9cba10588bf446e551bf6b0d54ae40e60249f7c61f82a",
+    "model-artifact-manifest.json": "e4f2735857a2a21ab115c3741433360a1c79422b49af12ae34f865704b9bb486",
+    "artifact-reproducibility-verification.json": "3082e461036025d3123e5f589ca2d977dc58fe573fb54d9d3aef79cc37b7e85f",
+    "readmission-model-card.md": "7d3d8621a24928361571779730c8b97a84fb381358423ce946e3e2df6c3aca3d",
+    "task-04-implementation-report.md": "1b344195cc0ed583281b55d434e2a04ed44233b171f6a69fb405adb2bdf1ab5b"
+  },
+  "sources": {
+    "readmission": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "mapping": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+  },
+  "assignment_sha256": "74cf0342c949d9ec78611af4f5c475af29d10d2ac9e208e8dd92c8b9af9b7bf5",
+  "manifest_sha256": "a3a783a92fb94e72c8bd1af98f1153cdba263d24767765cfcda15f6cd53ddd0a",
+  "counts": {
+    "training": {
+      "records": 64786,
+      "groups": 46425,
+      "negative": 57605,
+      "positive": 7181,
+      "percent": 71.427311,
+      "positive_percent": 11.084185
+    },
+    "validation": {
+      "records": 12957,
+      "groups": 9330,
+      "negative": 11521,
+      "positive": 1436,
+      "percent": 14.285242,
+      "positive_percent": 11.082812
+    },
+    "testing": {
+      "records": 12959,
+      "groups": 9289,
+      "negative": 11522,
+      "positive": 1437,
+      "percent": 14.287447,
+      "positive_percent": 11.088819
+    }
+  },
+  "patient_overlaps": {
+    "training_validation": 0,
+    "training_testing": 0,
+    "validation_testing": 0
+  },
+  "lock_sha256": "1ceb917f819fbba990449e08fc25c0580267831bc1f4546bae692c1b2112dd65",
+  "results_sha256": "d7a7e0d062d003e90799ec474126f2ae576678eb05bc350e3920f6f3ebc230c2",
+  "selections": {
+    "readmission-minimal-v1": {
+      "id": "R02",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "mean_ap": 0.191275423463295,
+      "sample_weight": null
+    },
+    "readmission-expanded-v2": {
+      "id": "R01",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "mean_ap": 0.19272748928383793,
+      "sample_weight": null
+    }
+  },
+  "synthetic": "np.eye(3, width, dtype=np.float32), SHA-256 of C-order [0,1] probabilities as <f8",
+  "source_checks": {
+    "m04": 10,
+    "m05": [
+      8,
+      13,
+      16
+    ],
+    "m06": [
+      16,
+      23,
+      27
+    ],
+    "task04_current_files": 27
+  },
+  "artifact_total_bytes": 3645,
+  "partition_evidence": "Published aggregates only. No replay or membership regeneration.",
+  "historical_budget": {
+    "logistic": 38,
+    "dummy": 8,
+    "total": 46,
+    "passes": 380
+  },
+  "fixed_validation": {
+    "seed": 42,
+    "threshold": 0.5,
+    "confusion_both": [
+      [
+        11519,
+        2
+      ],
+      [
+        1431,
+        5
+      ]
+    ],
+    "derived": {
+      "accuracy": 0.8894034112834761,
+      "precision": 0.7142857142857143,
+      "recall": 0.003481894150417827,
+      "specificity": 0.9998264039579897,
+      "f1": 0.00693000693000693,
+      "balanced_accuracy": 0.5016541490542038
+    },
+    "summary_checks": 20,
+    "absolute_tolerance": 1e-12,
+    "ranking_and_brier": "Publication integrity and arithmetic only. No new inference."
+  }
+}
