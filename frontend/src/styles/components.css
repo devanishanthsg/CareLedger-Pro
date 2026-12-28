@@ -1,0 +1,108 @@
+.wrap { width: min(var(--content), 100% - 2 * var(--gutter)); margin-inline: auto }
+.wrap--narrow { max-width: 42rem }
+header { background: var(--surface) }
+.bar, .bar strong, .badge, .button, .state { display: flex; align-items: center; gap: var(--s3) }
+.bar { min-height: 72px; flex-wrap: wrap; justify-content: space-between; padding-block: var(--s3) }
+.bar strong { font-size: var(--title); letter-spacing: -.03em }
+.brand-mark {
+  background: var(--blue);
+  color: var(--surface);
+  width: 36px;
+  line-height: 36px;
+  text-align: center;
+  border-radius: var(--radius);
+}
+.site-footer { padding-block: var(--s6); border-top: var(--border) }
+.disclaimer, .caption { font-size: var(--sm); color: var(--muted) }
+.disclaimer strong { color: var(--secondary) }
+.simulation {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--s2) var(--s4);
+  text-align: center;
+  background: var(--navy);
+  color: var(--surface);
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  max-width: 100%;
+  min-height: var(--touch);
+  padding: var(--s2) var(--s4);
+  background: var(--blue);
+  color: var(--surface);
+  font-weight: var(--medium);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--fast);
+}
+.button--small { padding-inline: var(--s3); font-size: var(--sm) }
+.button--large { padding: var(--s3) var(--s6); font-size: var(--lead) }
+.button--secondary { background: var(--navy) }
+.button--danger { background: var(--danger) }
+.button--outline { color: var(--info); background: var(--surface); border-color: currentColor }
+.button--ghost { background: transparent; color: var(--info) }
+.button:hover:not(:disabled) { background: var(--info) }
+.button--secondary:hover:not(:disabled) { background: var(--secondary) }
+.button--danger:hover:not(:disabled) { background: var(--error) }
+.button:is(.button--outline,.button--ghost):hover:not(:disabled) { background: var(--info-bg) }
+.button:active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor }
+.button:disabled, .field input:disabled {
+  background: var(--neutral-bg);
+  border-color: var(--control-line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.card {
+  min-width: 0;
+  padding: var(--space);
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow);
+}
+.card--raised { box-shadow: var(--raised) }
+.card--flat { box-shadow: none }
+.stat { margin: 0; color: var(--secondary) }
+.stat dd { margin: var(--s1) 0; font: var(--bold) var(--section)/var(--tight) var(--font); font-variant-numeric: tabular-nums }
+.stat small { font-size: var(--body); color: var(--muted) }
+
+.tone-success { background: var(--success-bg); color: var(--success) }
+.tone-error { background: var(--error-bg); color: var(--error) }
+.tone-info { background: var(--info-bg); color: var(--info) }
+.tone-warning { background: var(--warning-bg); color: var(--warning) }
+.tone-neutral { background: var(--neutral-bg); color: var(--neutral) }
+.badge { display: inline-flex; font-size: var(--sm); font-weight: var(--medium); padding: var(--s1) var(--s3); border-radius: var(--pill) }
+.state { flex-wrap: wrap; padding: var(--s4); border-radius: var(--radius); border-inline-start: var(--s1) solid currentColor }
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spinner { animation: spin var(--spin) linear infinite }
+}
+@keyframes spin { to { transform: rotate(1turn) } }
+
+.field { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--s2) }
+.field label { font-weight: var(--medium) }
+.field input {
+  min-width: 0;
+  min-height: var(--touch);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.field input::placeholder { color: var(--muted); opacity: 1 }
+.field input:focus { border-color: var(--blue) }
+.field input[aria-invalid="true"] { border: 2px solid var(--error) }
+.validation { color: var(--error); font-size: var(--sm) }
+.validation::before { content: "Error: "; font-weight: var(--bold) }

@@ -1,0 +1,64 @@
+:root {
+  --navy: #0F172A;
+  --blue: #2563EB;
+  --teal: #0D9488;
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: var(--navy);
+  --secondary: #334155;
+  --muted: #475569;
+  --line: #d8e2ee;
+  --control-line: #64748b;
+  --success: #115e59;
+  --success-bg: #ccfbf1;
+  --warning: #854d0e;
+  --warning-bg: #fef3c7;
+  --error: #991b1b;
+  --error-bg: #fee2e2;
+  --info: #1e40af;
+  --info-bg: #dbeafe;
+  --neutral: var(--secondary);
+  --neutral-bg: #e2e8f0;
+  --danger: #b91c1c;
+  --hero-start: #f1f6ff;
+
+  --font: system-ui, sans-serif;
+  --xs: .75rem;
+  --sm: .875rem;
+  --body: 1rem;
+  --lead: clamp(1rem, 1.6vw, 1.125rem);
+  --title: clamp(1.125rem, 1.65vw, 1.25rem);
+  --section: clamp(1.5rem, 2.4vw, 1.875rem);
+  --display: clamp(2rem, 6.2vw, 4.75rem);
+  --medium: 600;
+  --bold: 700;
+  --tight: 1.15;
+  --reading: 1.55;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+  --radius: 10px;
+  --panel-radius: 16px;
+  --pill: 999px;
+  --border: 1px solid var(--line);
+  --shadow: 0 4px 14px #0f172a08;
+  --raised: 0 8px 24px #0f172a14;
+  --focus: 3px solid var(--navy);
+  --focus-gap: 3px;
+  --fast: 150ms;
+  --spin: 900ms;
+  --touch: 44px;
+  --content: 70rem;
+  --space: clamp(var(--s4), 2.5vw, var(--s6));
+  --gutter: clamp(var(--s4), 5vw, var(--s12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 0ms; --spin: 0ms }
+  .spinner { animation: none }
+}

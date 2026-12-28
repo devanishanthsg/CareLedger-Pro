@@ -1,0 +1,118 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  min-height: 100vh;
+  --sidebar-text: #dbeafe;
+}
+.dashboard.compact { grid-template-columns: 5rem minmax(0, 1fr) }
+.topbar, .dashboard > .simulation { grid-column: 1 / -1 }
+.topbar, .brand, .crumbs, .task-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.topbar { padding: var(--s3) var(--space); border-bottom: var(--border) }
+.brand { font-weight: var(--bold); color: var(--navy); text-decoration: none; font-size: var(--title) }
+.topbar .identity { margin-left: auto; font-weight: var(--medium); font-size: var(--sm) }
+.rail-toggle { font-size: 1.5rem; line-height: 1 }
+.menu-toggle { display: none }
+.dashboard > .simulation { background: var(--info-bg); color: var(--info); font-size: var(--sm) }
+.rail, .drawer { background: var(--navy); color: var(--surface); padding: var(--s3) }
+.rail-label {
+  color: var(--sidebar-text);
+  margin: var(--s4) var(--s3);
+  font-size: var(--xs);
+  font-weight: var(--medium);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+:is(.rail, .drawer) nav { display: grid; gap: var(--s1) }
+:is(.rail, .drawer) a {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  color: var(--sidebar-text);
+  font-size: var(--sm);
+  font-weight: var(--medium);
+  padding: var(--s3);
+  min-height: var(--touch);
+  border-radius: var(--radius);
+  text-decoration: none;
+  scroll-margin: 6rem;
+}
+:is(.rail, .drawer) a:hover { background: var(--secondary) }
+:is(.rail, .drawer) a[aria-current] {
+  background: var(--blue);
+  color: var(--surface);
+  box-shadow: inset var(--s1) 0 var(--surface);
+}
+:is(.rail, .drawer) :focus-visible { outline-color: var(--surface) }
+:is(.rail, .drawer) svg {
+  width: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.compact .rail :is(.rail-label, a span) { display: none }
+.compact .rail a { justify-content: center }
+.drawer {
+  width: min(20rem, 90vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: none;
+  overscroll-behavior: contain;
+}
+.drawer::backdrop { background: rgb(15 23 42 / 55%) }
+body:has(.drawer[open]) { overflow: hidden }
+.canvas > .wrap { width: min(var(--content), 100% - 2 * var(--space)) }
+.crumbs { font-size: var(--sm); color: var(--muted); padding-block: var(--s4); gap: var(--s2) }
+
+.canvas main { min-height: 55vh; padding-bottom: var(--s8) }
+.canvas h1 { font-size: clamp(1.625rem, 3vw, 2.125rem); margin-bottom: var(--s2) }
+.canvas main > p { max-width: 70ch }
+.canvas .page { padding-block: 0; width: 100% }
+.stats, .panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s6);
+}
+.stats .card { border-top: 3px solid var(--teal) }
+.stats dd { margin-bottom: 0; color: var(--info) }
+.panels h2 { font-size: var(--title); margin-bottom: var(--s4) }
+.panels p { margin-top: var(--s3) }
+.task-list { list-style: none; padding: 0; margin: 0 }
+.task-list li { justify-content: space-between; padding-block: var(--s2); gap: var(--s1); color: var(--secondary) }
+.task-list li + li { border-top: var(--border) }
+.shortcuts { grid-column: 1 / -1 }
+.shortcuts div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--s2) }
+.shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s2) var(--s3);
+  background: var(--background);
+  border-radius: var(--radius);
+  font-size: var(--sm);
+  font-weight: var(--medium);
+  min-height: var(--touch);
+}
+.shortcuts a:hover { background: var(--info-bg) }
+@media (width < 64rem) {
+  .dashboard, .dashboard.compact { grid-template-columns: minmax(0, 1fr) }
+  .rail, .rail-toggle { display: none }
+  .menu-toggle { display: inline-flex; padding-inline: var(--s2) }
+}
+@media (width < 48rem) {
+  .stats, .panels { grid-template-columns: minmax(0, 1fr) }
+  .topbar { gap: var(--s2); justify-content: space-between }
+  .topbar .identity { margin-left: 0 }
+  .brand { font-size: var(--body); gap: var(--s2) }
+  .dashboard > .simulation { padding-inline: var(--s4); text-wrap: balance }
+}

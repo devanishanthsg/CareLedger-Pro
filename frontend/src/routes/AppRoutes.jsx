@@ -1,0 +1,56 @@
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import PublicLayout from '../layouts/PublicLayout'
+import AdminLayout from '../layouts/AdminLayout'
+import HospitalLayout from '../layouts/HospitalLayout'
+import AdminOverviewPage from '../pages/admin/AdminOverviewPage'
+import HospitalOverviewPage from '../pages/hospital/HospitalOverviewPage'
+import { useDemoWorkspace } from '../context/DemoWorkspaceContext'
+import WelcomePage from '../pages/public/WelcomePage'
+import LoginPage from '../pages/public/LoginPage'
+import ErrorPage from '../pages/errors/ErrorPage'
+import PlaceholderPage from '../pages/shared/PlaceholderPage'
+import DemoRouteGuard from './DemoRouteGuard'
+import { routes } from './routeConfig'
+
+function WorkspacePage({ route }) {
+  const { workspace } = useDemoWorkspace()
+  const admin = workspace.role === 'admin'
+  const Layout = admin ? AdminLayout : HospitalLayout
+  const Overview = admin ? AdminOverviewPage : HospitalOverviewPage
+  return (
+    <Layout route={route}>
+      {route.overview ? <Overview /> : <PlaceholderPage route={route} />}
+    </Layout>
+  )
+}
+
+function page(route) {
+  if (route.access === 'public' || route.access === 'error') {
+    const PublicPage = route.access === 'error' ? ErrorPage : route.path === '/' ? WelcomePage : LoginPage
+    return <PublicLayout><PublicPage route={route} /></PublicLayout>
+  }
+  return <DemoRouteGuard route={route}><WorkspacePage route={route} /></DemoRouteGuard>
+}
+
+export default function AppRoutes() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    const heading = document.querySelector('main h1')
+    if (heading) {
+      heading.tabIndex = -1
+      heading.focus({ preventScroll: true })
+    }
+  }, [pathname])
+  return (
+    <Routes>
+      {routes.map(route => (
+        <Route key={route.path} path={route.path} element={
+          <><title>{route.title + ' | CareLedger-Pro'}</title>{page(route)}</>
+        } />
+      ))}
+      <Route path="*" element={<Navigate replace to="/404" />} />
+    </Routes>
+  )
+}

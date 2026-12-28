@@ -1,0 +1,57 @@
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/components.css';
+@import './styles/navigation.css';
+@import './styles/dashboard.css';
+
+.hero {
+  background: linear-gradient(110deg, var(--hero-start) 25%, var(--info-bg) 75%, var(--success-bg));
+  border-block: var(--border);
+}
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  padding-block: var(--s12);
+}
+.network { width: 44%; flex: none; filter: drop-shadow(0 12px 10px #1e40af15) }
+.eyebrow { color: var(--success); font-size: var(--xs); text-transform: uppercase; letter-spacing: .13em }
+.intro h1 { margin-block: var(--s3) var(--s4); font-size: var(--display); letter-spacing: -.06em }
+.intro h1 span { color: var(--blue) }
+.intro p { max-width: 49ch; font-size: var(--lead); margin-bottom: var(--s6) }
+.research { padding-block: var(--s8); scroll-margin-top: var(--s12) }
+.cards {
+  margin-top: var(--space);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+}
+.cards .card { display: flex; flex-direction: column; padding-bottom: var(--s3) }
+.topic-icon {
+  width: var(--touch);
+  padding: var(--s3);
+  border-radius: var(--radius);
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  background: var(--info-bg);
+}
+.cards .card:nth-child(2) .topic-icon { background: var(--success-bg); stroke: var(--success) }
+.cards .card:last-child .topic-icon { background: var(--neutral-bg); stroke: var(--navy) }
+.cards h3 { margin-block: var(--s4) var(--s2) }
+.cards p { margin-bottom: var(--s3) }
+.cards details { margin-top: auto }
+.cards summary { cursor: pointer; color: var(--info); font-weight: var(--medium); font-size: var(--sm); line-height: var(--touch) }
+.cards summary:hover { text-decoration: underline }
+
+@media (max-width: 63.99rem) {
+  .cards { grid-template-columns: 1fr }
+  .intro { padding-block: var(--s8) }
+}
+@media (max-width: 47.99rem) {
+  .intro { flex-direction: column; align-items: start; padding-bottom: var(--s4) }
+  .network { width: min(90%, 22rem); align-self: center }
+  .intro h1 { font-size: clamp(2rem, 11vw, 4rem) }
+}
