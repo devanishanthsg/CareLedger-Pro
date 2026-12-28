@@ -1,0 +1,304 @@
+{
+  "module": "M04",
+  "task": "01",
+  "owner": "Monish",
+  "reviewer": "Nishanth",
+  "status": "planning only",
+  "approval": "pending scientific and peer review",
+  "scope": "All candidate, evaluation, artifact and federation settings are proposals.",
+  "frozen": {
+    "endpoint": "Cross-sectional BRFSS 2015 reported diabetes status",
+    "target": {
+      "0": 0,
+      "1": "excluded",
+      "2": 1
+    },
+    "classes": [
+      0,
+      1
+    ],
+    "eligibility": "M02-04.1",
+    "partition": "M02-05.1",
+    "split_seed": 42,
+    "manifest_sha256": "A3A783A92FB94E72C8BD1AF98F1153CDBA263D24767765CFCDA15F6CD53DDD0A",
+    "assignment_sha256": "5645d576436014944c95b9a6a8945bbdc4d6753fbc0b5ddb5826956f6f31ca66",
+    "eligible": 249049,
+    "negative": 213703,
+    "positive": 35346,
+    "counts": {
+      "training": {
+        "records": 177891,
+        "groups": 159743,
+        "negative": 152645,
+        "positive": 25246,
+        "percent": 71.428113,
+        "positive_percent": 14.191837
+      },
+      "validation": {
+        "records": 35579,
+        "groups": 31950,
+        "negative": 30529,
+        "positive": 5050,
+        "percent": 14.285944,
+        "positive_percent": 14.193766
+      },
+      "testing": {
+        "records": 35579,
+        "groups": 31923,
+        "negative": 30529,
+        "positive": 5050,
+        "percent": 14.285944,
+        "positive_percent": 14.193766
+      }
+    },
+    "registry": "docs/m03/feature-registry.json",
+    "specifications": [
+      {
+        "id": "diabetes-minimal-v1",
+        "inputs": [
+          "BMI",
+          "Age"
+        ],
+        "outputs": [
+          "diabetes.BMI.L",
+          "diabetes.Age.O.1",
+          "diabetes.Age.O.2",
+          "diabetes.Age.O.3",
+          "diabetes.Age.O.4",
+          "diabetes.Age.O.5",
+          "diabetes.Age.O.6",
+          "diabetes.Age.O.7",
+          "diabetes.Age.O.8",
+          "diabetes.Age.O.9",
+          "diabetes.Age.O.10",
+          "diabetes.Age.O.11",
+          "diabetes.Age.O.12",
+          "diabetes.Age.O.13"
+        ],
+        "dimension": 14,
+        "dtype": "float32",
+        "sha256": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899"
+      },
+      {
+        "id": "diabetes-expanded-v2",
+        "inputs": [
+          "BMI",
+          "Age",
+          "Sex",
+          "Smoker",
+          "PhysActivity",
+          "Fruits",
+          "Veggies",
+          "HvyAlcoholConsump"
+        ],
+        "outputs": [
+          "diabetes.BMI.L",
+          "diabetes.Age.O.1",
+          "diabetes.Age.O.2",
+          "diabetes.Age.O.3",
+          "diabetes.Age.O.4",
+          "diabetes.Age.O.5",
+          "diabetes.Age.O.6",
+          "diabetes.Age.O.7",
+          "diabetes.Age.O.8",
+          "diabetes.Age.O.9",
+          "diabetes.Age.O.10",
+          "diabetes.Age.O.11",
+          "diabetes.Age.O.12",
+          "diabetes.Age.O.13",
+          "diabetes.Sex.B",
+          "diabetes.Smoker.B",
+          "diabetes.PhysActivity.B",
+          "diabetes.Fruits.B",
+          "diabetes.Veggies.B",
+          "diabetes.HvyAlcoholConsump.B"
+        ],
+        "dimension": 20,
+        "dtype": "float32",
+        "sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb"
+      }
+    ]
+  },
+  "proposal": {
+    "training": "training only",
+    "selection": "validation only, scientifically admissible unweighted SGD configurations",
+    "testing": "sealed for predeclared M11-M12 final evaluation",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "candidates": {
+      "DummyClassifier": [
+        "most_frequent",
+        "prior"
+      ],
+      "LogisticRegression": {
+        "optional": true,
+        "solver": "lbfgs",
+        "C": 1,
+        "l1_ratio": 0,
+        "tol": 0.0001,
+        "max_iter": 200
+      },
+      "SGDClassifier": {
+        "loss": "log_loss",
+        "learning_rate": "constant",
+        "eta0": [
+          0.001,
+          0.01
+        ],
+        "alpha": [
+          0.0001,
+          0.001
+        ],
+        "epochs": 10,
+        "penalty": "l2",
+        "fit_intercept": true,
+        "shuffle": false,
+        "external_shuffle": "PCG64 SeedSequence([seed,0,0,epoch])",
+        "average": false,
+        "warm_start": false,
+        "early_stopping": false,
+        "tol": null,
+        "class_weight": null
+      }
+    },
+    "primary": "SGDClassifier",
+    "initial": {
+      "eta0": 0.001,
+      "alpha": 0.0001
+    },
+    "fit_caps": {
+      "dummy": 4,
+      "batch_reference": 2,
+      "primary": 24,
+      "optional_sensitivity": 6,
+      "total": 36
+    },
+    "sensitivity": "shared training-only N/(2*n_class) per class, separate from ranking, requires approval",
+    "primary_metric": "mean validation average_precision across three seeds",
+    "ties": [
+      "smaller dimension",
+      "smaller eta0",
+      "smaller alpha"
+    ],
+    "threshold": 0.5,
+    "positive": 1,
+    "undefined": "null with reason, undefined primary blocks selection",
+    "metrics": [
+      {
+        "name": "confusion_matrix",
+        "input": "hard",
+        "definition": "[[TN, FP], [FN, TP]]",
+        "undefined_if": "N=0",
+        "range": "counts 0..N"
+      },
+      {
+        "name": "accuracy",
+        "input": "hard",
+        "definition": "(TP+TN)/N",
+        "undefined_if": "N=0",
+        "range": "unitless 0..1"
+      },
+      {
+        "name": "balanced_accuracy",
+        "input": "hard",
+        "definition": "(recall+specificity)/2",
+        "undefined_if": "either class absent",
+        "range": "unitless 0..1"
+      },
+      {
+        "name": "precision",
+        "input": "hard",
+        "definition": "TP/(TP+FP)",
+        "undefined_if": "no predicted positives",
+        "range": "unitless 0..1"
+      },
+      {
+        "name": "recall",
+        "input": "hard",
+        "definition": "TP/(TP+FN)",
+        "undefined_if": "no positives",
+        "range": "unitless 0..1"
+      },
+      {
+        "name": "specificity",
+        "input": "hard",
+        "definition": "TN/(TN+FP)",
+        "undefined_if": "no negatives",
+        "range": "unitless 0..1"
+      },
+      {
+        "name": "F1",
+        "input": "hard",
+        "definition": "2TP/(2TP+FP+FN)",
+        "undefined_if": "denominator zero",
+        "range": "unitless 0..1"
+      },
+      {
+        "name": "ROC_AUC",
+        "input": "score",
+        "definition": "positive-negative pair concordance with half credit for ties",
+        "undefined_if": "either class absent",
+        "range": "unitless 0..1"
+      },
+      {
+        "name": "average_precision",
+        "input": "score",
+        "definition": "sum of recall increments times precision at each new recall level",
+        "undefined_if": "either class absent",
+        "range": "unitless 0..1"
+      },
+      {
+        "name": "trapezoidal_PR_AUC_optional",
+        "input": "score",
+        "definition": "sum of recall increments times mean precision at adjacent endpoints",
+        "undefined_if": "either class absent",
+        "range": "unitless 0..1"
+      },
+      {
+        "name": "Brier",
+        "input": "probability",
+        "definition": "mean squared difference between p and y",
+        "undefined_if": "N=0",
+        "range": "unitless 0..1"
+      }
+    ],
+    "uncertainty": {
+      "paired_group_bootstrap": 1000,
+      "seed": 2026,
+      "min_valid": 950,
+      "percentiles": [
+        2.5,
+        97.5
+      ]
+    },
+    "artifact": {
+      "architecture": "diabetes-logistic-v1",
+      "dtype": "float64",
+      "coefficient_shape": [
+        1,
+        "d"
+      ],
+      "intercept_shape": [
+        1
+      ],
+      "scalars": [
+        15,
+        21
+      ],
+      "max_bytes": 16384,
+      "format": "canonical local JSON with binary64 hex, detached SHA-256"
+    },
+    "federation": "one local epoch per round, shared initialization, no cross-spec averaging or optimizer exchange, C-FIX-01 unresolved"
+  },
+  "limitations": [
+    "self-report and selection bias",
+    "reverse causation",
+    "access and demographic proxies",
+    "no prospective or clinical validation",
+    "published test pattern matches 99.92% minimal and 97.18% expanded limit novelty conclusions",
+    "no test-driven selection"
+  ]
+}
