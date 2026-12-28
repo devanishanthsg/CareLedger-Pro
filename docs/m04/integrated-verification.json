@@ -1,0 +1,101 @@
+{
+  "task": "M04-06",
+  "status": "engineering verified",
+  "base": "283061911affac7c3c4224dd1cf14ba0acf5dff0",
+  "parent": "398b394e3719adcc3a23f194b2ce37e64855b0a0",
+  "remote": "283061911affac7c3c4224dd1cf14ba0acf5dff0",
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "sklearn": "1.8.0"
+  },
+  "fresh": {
+    "source_sha256": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+    "partition_manifest_sha256": "A3A783A92FB94E72C8BD1AF98F1153CDBA263D24767765CFCDA15F6CD53DDD0A",
+    "artifact_sha256_before_and_after": "2831f38ca526eb603948a463f95a6e0e6c1328daba5cd3f0cd824d053d6f0abb",
+    "artifact_bytes": 798,
+    "canonical_round_trip": true,
+    "finite_float64_shapes": [
+      [
+        1,
+        20
+      ],
+      [
+        1
+      ]
+    ],
+    "parameter_bytes": 168,
+    "synthetic_inference_sha256": "e042a4c85f2b936ee8454eee18613e5e24e1b4f70ff3995575f229006f94b4c8",
+    "verify_only_seconds": 6.3704726,
+    "inspection_working_set_bytes": 155078656,
+    "inspection_peak_bytes": 155078656,
+    "tests": {
+      "baseline": 277,
+      "final": 281,
+      "failures": 0
+    }
+  },
+  "registry": {
+    "minimal": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899",
+    "expanded": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb"
+  },
+  "historical": {
+    "assignment_sha256": "5645d576436014944c95b9a6a8945bbdc4d6753fbc0b5ddb5826956f6f31ca66",
+    "partition": "M02-05.1",
+    "eligibility": "M02-04.1",
+    "seed": 42,
+    "training": 177891,
+    "validation": 35579,
+    "reserved": 35579,
+    "eligible": 249049,
+    "dummy": 4,
+    "primary": 24,
+    "weighted": 6,
+    "comparative": 34,
+    "reproduction": 1,
+    "total": 35,
+    "passes": 310,
+    "selected": "diabetes-expanded-v2-C-42",
+    "validation_confusion": [
+      [
+        29987,
+        542
+      ],
+      [
+        4605,
+        445
+      ]
+    ],
+    "majority_validation_accuracy": 0.8580623401444673,
+    "validation_metrics": {
+      "accuracy": 0.8553360128165491,
+      "precision": 0.4508611955420466,
+      "recall": 0.08811881188118811,
+      "specificity": 0.9822463886796161,
+      "f1": 0.14742421732648667,
+      "brier": 0.11034437180962786,
+      "balanced_accuracy": 0.5351826002804021,
+      "roc_auc": 0.7547189281802823,
+      "average_precision": 0.3225318281488647,
+      "trapezoidal_pr_auc": 0.32240054383617256
+    },
+    "from_counts": [
+      "accuracy",
+      "precision",
+      "recall",
+      "specificity",
+      "f1",
+      "balanced_accuracy"
+    ],
+    "aggregate_only": [
+      "roc_auc",
+      "average_precision",
+      "trapezoidal_pr_auc",
+      "brier"
+    ]
+  },
+  "new_real_runs": 0,
+  "testing_evaluated": false,
+  "scientific_approval": "pending"
+}
