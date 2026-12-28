@@ -254,8 +254,10 @@ def test_signer_and_envelope(conn):
 
 
 def test_audit_encoding_and_retention(conn):
+    # Raw codec probe inside a rollback-only fixture. Committed rows use the allocator.
+    stamp = NOW.replace(microsecond=123000)
     data = dict(public_id=uuid4(), schema_version=1, event_type="TEST", actor_kind="SYSTEM",
-                outcome_code="TEST", occurred_at=NOW, request_id=uuid4(),
+                event_ordinal=9007199254740991, outcome_code="TEST", occurred_at=stamp, request_id=uuid4(),
                 metadata_bytes=b'{"synthetic":true}', event_digest=DIGEST)
     for invalid in [dict(public_id=b"short"), dict(event_digest=b"short")]:
         with pytest.raises(sa.exc.StatementError) as exc:
@@ -264,7 +266,7 @@ def test_audit_encoding_and_retention(conn):
     event = add(conn, "audit_events", **data)
     audit = T["audit_events"]
     row = conn.execute(sa.select(audit).where(audit.c.id == event)).one()
-    assert (row.public_id, row.event_digest, row.occurred_at) == (data["public_id"], DIGEST, NOW)
+    assert (row.public_id, row.event_digest, row.occurred_at) == (data["public_id"], DIGEST, stamp)
     assert json.loads(row.metadata_bytes) == {"synthetic": True}
     raw = conn.execute(sa.text("SELECT public_id, event_digest, JSON_EXTRACT(CONVERT(metadata_bytes "
                                "USING utf8mb4), '$.synthetic') FROM audit_events WHERE id=:id"),
@@ -483,20 +485,26 @@ def test_signer_one_pending_sequence(db):
 
 
 def test_runtime_cannot_delete_test_evidence(runtime, db):
-    from app.db.engine import Database, TEST
+    from app.db.audit import AuthEvent, append_auth_event
+    from app.db.audit_release import CLEAN
+    from app.db.engine import Database
 
+    schema = db.engine.url.database
+    assert schema == CLEAN
     with db.engine.begin() as seed:
         actor, _, _, number, sites = start(seed)
         item = contribution(seed, actor, number, sites[0])
-        audit = add(seed, "audit_events", public_id=uuid4(), schema_version=1, event_type="TEST",
-                    actor_kind="SYSTEM", outcome_code="TEST", occurred_at=NOW, request_id=uuid4(),
-                    metadata_bytes=b"{}", event_digest=DIGEST)
+        subject = seed.scalar(sa.select(User.public_id).where(User.id == actor))
+        event = AuthEvent(uuid4(), uuid4(), NOW, subject, "ADMIN")
+        append_auth_event(seed, event)
+        audit = seed.scalar(sa.select(T["audit_events"].c.id).where(
+            T["audit_events"].c.public_id == event.event_id))
     database = Database(runtime)
     try:
         with database.engine.connect() as c, db.engine.connect() as check:
             for name, row in [("model_updates", item), ("audit_events", audit)]:
                 with rejected(1142):
-                    c.execute(sa.text(f"DELETE FROM `{TEST}`.`{name}` WHERE id=:id"), {"id": row})
+                    c.execute(sa.text(f"DELETE FROM `{schema}`.`{name}` WHERE id=:id"), {"id": row})
                 assert check.scalar(sa.select(T[name].c.id).where(T[name].c.id == row)) == row
     finally:
         database.dispose()

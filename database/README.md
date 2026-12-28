@@ -1,5 +1,10 @@
 # CareLedger-Pro database design · N02
 
+**T2 branch update.** The [isolated ordinal revision](docs/audit-ordinal.md) adds one
+table and four columns to the historical inventory below. The reference DDL and
+dictionary reflect that revision. N02 and N03 remain the historical baseline.
+Do not use this branch to upgrade or serve the existing project databases.
+
 **N02 reference schema.** [N03 execution evidence and instructions](docs/n03-integration.md) cover local synthetic use on MySQL 8.0.44. This is a research coordinator for three simulated hospitals. Diabetes comes first. Heart disease and 30-day readmission reuse the same relations. Clinical validation remains outside this prototype.
 
 Start with the [four ER diagrams](docs/erd.md), then consult the [reference SQL](schema.sql), [column dictionary](docs/data-dictionary.md), [invariants and transaction boundaries](docs/transactions.md), [index inventory](docs/indexes.md), [capacity model](docs/storage-budget.md) and [synthetic acceptance plan](tests/acceptance-cases.md).
