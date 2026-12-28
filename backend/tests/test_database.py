@@ -1,4 +1,5 @@
 import ast
+from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 import re
@@ -85,14 +86,32 @@ async def test_driver_failure_is_sanitized_and_pool_disposed(make_app, monkeypat
     assert instance.state.database is None and db.engine.pool is not pool
 
 
+def test_t2_readiness_rejects_old_revision():
+    db = Database(Settings(_env_file=None, db_password="synthetic"))
+    try:
+        with pytest.MonkeyPatch.context() as patch:
+            connection = Mock()
+            connection.execute.return_value.scalars.return_value.all.return_value = ["0001_n02"]
+            patch.setattr(db.engine, "connect", lambda: nullcontext(connection))
+            assert not db.ready()
+            connection.execute.assert_called_once()
+    finally:
+        db.dispose()
+
+
 def test_reference_metadata_and_frozen_migration():
     sql = (ROOT.parent / "database/schema.sql").read_text("utf8")
     ddl = [s.strip() for s in re.sub(r"^--.*\n", "", sql, flags=re.M).split(";") if s.strip()]
     rev = ast.parse((ROOT / "alembic/versions/0001_n02.py").read_text("utf8"))
     upgrade = next(s for s in rev.body if getattr(s, "name", None) == "upgrade")
-    assert [ast.literal_eval(s.value.args[0]) for s in upgrade.body] == ddl
-    assert len(Base.registry.mappers) == len(metadata.tables) == len(ddl) - 1 == 23
-    assert sum(len(t.columns) for t in metadata.tables.values()) == 234
+    original = [ast.literal_eval(s.value.args[0]) for s in upgrade.body]
+    # Removing only the authorized T2 additions must recover every N02 statement.
+    prior = ["\n".join(line for line in stmt.splitlines()
+                       if not any(token in line for token in ("event_ordinal", "is_legacy")))
+             for stmt in ddl if not stmt.startswith("CREATE TABLE audit_ordinal_allocator ")]
+    assert original == prior
+    assert len(Base.registry.mappers) == len(metadata.tables) == len(ddl) - 1 == 24
+    assert sum(len(t.columns) for t in metadata.tables.values()) == 238
     for statement in ddl[:-1]:
         name = re.match(r"CREATE TABLE (\w+)", statement)[1]
         table = metadata.tables[name]

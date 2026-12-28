@@ -1,5 +1,9 @@
 # N03-R1 · Local MySQL integration
 
+**Historical instructions for revision 0001_n02 only.** On the T2 branch
+head is an isolated verification revision. Do not run the commands below
+against existing schemas. See the [cutover restrictions](audit-ordinal.md).
+
 Nishanth's owner-led technical self-review with Codex covers the N02 schema and
 the FastAPI dependency boundary. Independent review by Monish is deferred.
 This work runs locally with synthetic data. Full G05 integration remains open.

@@ -315,11 +315,24 @@ Append-only sanitized operational evidence. Integrity service · Restricted immu
 | request_id | BINARY(16) | no | — | — | Server request or internal correlation UUID |
 | metadata_bytes | VARBINARY(1024) | no | — | — | Versioned allowlisted bytes, empty allowed |
 | event_digest | BINARY(32) | no | — | — | Digest of immutable canonical event |
+| event_ordinal | BIGINT UNSIGNED | yes | NULL | uq_audit_ordinal[1] | Stream order from 1 through 9007199254740991 for new events |
+| is_legacy | TINYINT UNSIGNED | no | 0 | — | Migration-only provenance flag. Never grant writers access to set it. |
+
+- ck_audit_ordinal permits only legacy 1 with NULL position, or 0 with an in-range position and millisecond-aligned UTC time.
 
 - `CONSTRAINT fk_audit_actor FOREIGN KEY (actor_id) REFERENCES users (id)`
 - `CONSTRAINT fk_audit_org FOREIGN KEY (hospital_id) REFERENCES hospitals (id)`
 - ck_audit_actor requires `(actor_kind = 'SYSTEM' AND actor_id IS NULL) OR (actor_kind IN ('ADMIN', 'HOSPITAL_USER', 'HOSPITAL_SERVICE') AND actor_id IS NOT NULL)`
 - ck_audit_resource requires `(resource_kind IS NULL) = (resource_uuid IS NULL)`
+
+## audit_ordinal_allocator
+
+One InnoDB row for the shared stream. [Cutover and transaction rules](audit-ordinal.md).
+
+| Column | SQL type | Nullable | Default | Key positions | Meaning and validation |
+|---|---|---|---|---|---|
+| stream_id | TINYINT UNSIGNED | no | — | PRIMARY[1] | ck_allocator_stream permits only 1 |
+| last_ordinal | BIGINT UNSIGNED | no | — | — | ck_allocator_range caps the last allocated value at 9007199254740991. Zero denotes a verified empty stream. |
 
 ## audit_checkpoints
 

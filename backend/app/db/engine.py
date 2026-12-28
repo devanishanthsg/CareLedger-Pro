@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.core.config import Settings
 from app.db import metadata
 
-HEAD = "0001_n02"
+HEAD = "0002_audit_ordinal"
 DEV = "careledger_pro"
 TEST = "careledger_pro_test"
 

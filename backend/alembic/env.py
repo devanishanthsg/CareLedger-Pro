@@ -13,6 +13,20 @@ from app.db.engine import DEV, TEST, make_engine
 def run():
     if context.is_offline_mode():
         raise RuntimeError("An authenticated local migration connection is required")
+    # The isolated test runner supplies a live restricted connection, never a URL.
+    isolated = context.config.attributes.get("connection")
+    if isolated is not None:
+        if isolated.in_transaction() or isolated.engine.url.host != "127.0.0.1":
+            raise RuntimeError("Expected a clean loopback connection")
+        if isolated.exec_driver_sql("SELECT DATABASE(), CURRENT_USER(), @@port").one() != (
+            "careledger_pro_audit_t2", "clp_t2_migrate@127.0.0.1", 3306
+        ):
+            raise RuntimeError("Unexpected disposable migration account")
+        isolated.rollback()
+        context.configure(connection=isolated, target_metadata=metadata, transactional_ddl=False)
+        with context.begin_transaction():
+            context.run_migrations()
+        return
     args = context.get_x_argument(as_dictionary=True)
     name = args.get("database")
     if name not in (DEV, TEST):

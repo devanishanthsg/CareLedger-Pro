@@ -1,4 +1,4 @@
--- Proposed reference schema — static design, MySQL execution verification pending N03.
+-- T2 structure at 0002_audit_ordinal. Use Alembic for the controlled singleton seed.
 -- MySQL 8.4 LTS candidate. Empty selected schema only. No setup or seeding.
 -- Default restrictive foreign keys. Guard cross-row rules per docs/transactions.md.
 -- Formatting, normalization and strict input lengths are checked before binding.
@@ -305,7 +305,11 @@ CREATE TABLE audit_events (
     request_id BINARY(16) NOT NULL,
     metadata_bytes VARBINARY(1024) NOT NULL,
     event_digest BINARY(32) NOT NULL,
+    event_ordinal BIGINT UNSIGNED NULL DEFAULT NULL,
+    is_legacy TINYINT UNSIGNED NOT NULL DEFAULT 0,
     PRIMARY KEY (id),
+    CONSTRAINT uq_audit_ordinal UNIQUE (event_ordinal),
+    CONSTRAINT ck_audit_ordinal CHECK ((is_legacy = 1 AND event_ordinal IS NULL) OR (is_legacy = 0 AND event_ordinal IS NOT NULL AND event_ordinal BETWEEN 1 AND 9007199254740991 AND MOD(MICROSECOND(occurred_at), 1000) = 0)),
     CONSTRAINT uq_audit_public UNIQUE (public_id),
     KEY ix_audit_actor (actor_id, occurred_at),
     KEY ix_audit_org (hospital_id, occurred_at),
@@ -315,6 +319,15 @@ CREATE TABLE audit_events (
     CONSTRAINT fk_audit_org FOREIGN KEY (hospital_id) REFERENCES hospitals (id),
     CONSTRAINT ck_audit_actor CHECK ((actor_kind = 'SYSTEM' AND actor_id IS NULL) OR (actor_kind IN ('ADMIN', 'HOSPITAL_USER', 'HOSPITAL_SERVICE') AND actor_id IS NOT NULL)),
     CONSTRAINT ck_audit_resource CHECK ((resource_kind IS NULL) = (resource_uuid IS NULL))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
+
+-- One controlled stream. Never initialize from a row ID or checkpoint position.
+CREATE TABLE audit_ordinal_allocator (
+    stream_id TINYINT UNSIGNED NOT NULL,
+    last_ordinal BIGINT UNSIGNED NOT NULL,
+    PRIMARY KEY (stream_id),
+    CONSTRAINT ck_allocator_stream CHECK (stream_id = 1),
+    CONSTRAINT ck_allocator_range CHECK (last_ordinal <= 9007199254740991)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin;
 
 -- Frozen ordered audit batch, confirmed through its outbox event.

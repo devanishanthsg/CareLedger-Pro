@@ -44,7 +44,11 @@ class AuditEvent(Base):
     request_id = sa.Column(PublicID(), nullable=False)
     metadata_bytes = sa.Column(mysql.VARBINARY(1024), nullable=False)
     event_digest = sa.Column(Digest(), nullable=False)
+    event_ordinal = sa.Column(mysql.BIGINT(unsigned=True), nullable=True, autoincrement=False)
+    is_legacy = sa.Column(mysql.TINYINT(unsigned=True), nullable=False, server_default=sa.text("0"))
     __table_args__ = (
+        sa.UniqueConstraint('event_ordinal', name="uq_audit_ordinal"),
+        sa.CheckConstraint("(is_legacy = 1 AND event_ordinal IS NULL) OR (is_legacy = 0 AND event_ordinal IS NOT NULL AND event_ordinal BETWEEN 1 AND 9007199254740991 AND MOD(MICROSECOND(occurred_at), 1000) = 0)", name="ck_audit_ordinal"),
         sa.PrimaryKeyConstraint('id'),
         sa.UniqueConstraint('public_id', name="uq_audit_public"),
         sa.Index("ix_audit_actor", 'actor_id', 'occurred_at'),
@@ -55,6 +59,18 @@ class AuditEvent(Base):
         sa.ForeignKeyConstraint(['hospital_id'], ['hospitals.id'], name="fk_audit_org"),
         sa.CheckConstraint("(actor_kind = 'SYSTEM' AND actor_id IS NULL) OR (actor_kind IN ('ADMIN', 'HOSPITAL_USER', 'HOSPITAL_SERVICE') AND actor_id IS NOT NULL)", name="ck_audit_actor"),
         sa.CheckConstraint("(resource_kind IS NULL) = (resource_uuid IS NULL)", name="ck_audit_resource"),
+        TABLE_OPTIONS,
+    )
+
+
+class AuditOrdinalAllocator(Base):
+    __tablename__ = "audit_ordinal_allocator"
+    stream_id = sa.Column(mysql.TINYINT(unsigned=True), nullable=False, autoincrement=False)
+    last_ordinal = sa.Column(mysql.BIGINT(unsigned=True), nullable=False, autoincrement=False)
+    __table_args__ = (
+        sa.PrimaryKeyConstraint('stream_id'),
+        sa.CheckConstraint("stream_id = 1", name="ck_allocator_stream"),
+        sa.CheckConstraint("last_ordinal <= 9007199254740991", name="ck_allocator_range"),
         TABLE_OPTIONS,
     )
 
