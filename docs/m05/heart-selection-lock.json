@@ -1,0 +1,255 @@
+{
+  "status": "locked before fixed validation",
+  "provenance": {
+    "base": "f6dbf60c6d4a34b97fdbd6591dfdfd35b18d0e6d",
+    "frozen": {
+      "eligibility": "M02-04.1",
+      "split_seed": 42,
+      "partition": "M02-05.1",
+      "assignment_sha256": "0fdd849c01877e1cbd9607a91939065457df738860737a826660e1deeed32abd",
+      "specifications": [
+        {
+          "id": "heart-minimal-v1",
+          "sha256": "f5204aefc0c6c75943e2c5d9798df4fcb20e31b64a0f0db7196c8c34be4a834b",
+          "inputs": [
+            "age",
+            "cp",
+            "trestbps"
+          ],
+          "outputs": [
+            "heart.age.L",
+            "heart.cp.O.1",
+            "heart.cp.O.2",
+            "heart.cp.O.3",
+            "heart.cp.O.4",
+            "heart.trestbps.L"
+          ],
+          "dimension": 6,
+          "dtype": "float32",
+          "classes": [
+            0,
+            1
+          ],
+          "context": "intake",
+          "parameters": 7,
+          "raw_bytes": 56
+        },
+        {
+          "id": "heart-expanded-v2",
+          "sha256": "9da9c93c594ea14da65bfb34d83d4578ffe40a72afc655fe6b20653db6eec9d7",
+          "inputs": [
+            "age",
+            "cp",
+            "trestbps",
+            "sex",
+            "chol",
+            "fbs",
+            "restecg",
+            "thalach",
+            "exang",
+            "oldpeak",
+            "slope"
+          ],
+          "outputs": [
+            "heart.age.L",
+            "heart.cp.O.1",
+            "heart.cp.O.2",
+            "heart.cp.O.3",
+            "heart.cp.O.4",
+            "heart.trestbps.L",
+            "heart.sex.B",
+            "heart.chol.L",
+            "heart.fbs.B",
+            "heart.restecg.O.0",
+            "heart.restecg.O.1",
+            "heart.restecg.O.2",
+            "heart.thalach.L",
+            "heart.exang.B",
+            "heart.oldpeak.I",
+            "heart.slope.O.1",
+            "heart.slope.O.2",
+            "heart.slope.O.3"
+          ],
+          "dimension": 18,
+          "dtype": "float32",
+          "classes": [
+            0,
+            1
+          ],
+          "context": "later workup, provisional",
+          "parameters": 19,
+          "raw_bytes": 152
+        }
+      ],
+      "source_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+      "counts": {
+        "training": {
+          "records": 216,
+          "groups": 216,
+          "negative": 117,
+          "positive": 99,
+          "percent": 71.287129,
+          "positive_percent": 45.833333
+        },
+        "validation": {
+          "records": 43,
+          "groups": 43,
+          "negative": 23,
+          "positive": 20,
+          "percent": 14.191419,
+          "positive_percent": 46.511628
+        },
+        "testing": {
+          "records": 44,
+          "groups": 44,
+          "negative": 24,
+          "positive": 20,
+          "percent": 14.521452,
+          "positive_percent": 45.454545
+        }
+      },
+      "base": "de890e3df1e3ef6a71993f15657964f4eee4ccdb",
+      "manifest_sha256": "A3A783A92FB94E72C8BD1AF98F1153CDBA263D24767765CFCDA15F6CD53DDD0A"
+    },
+    "split": "training",
+    "splitter": "StratifiedKFold",
+    "folds": 5,
+    "shuffle": true,
+    "inner_seed": 314159,
+    "training_seed": 42,
+    "settings": {
+      "loss": "log_loss",
+      "penalty": "l2",
+      "learning_rate": "constant",
+      "fit_intercept": true,
+      "average": false,
+      "warm_start": false,
+      "early_stopping": false,
+      "shuffle": false,
+      "class_weight": null,
+      "n_jobs": 1,
+      "random_state": 42,
+      "max_iter": 1,
+      "tol": null
+    },
+    "grid": {
+      "C01": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "C02": {
+        "seed": 42,
+        "epochs": 50,
+        "eta0": 0.001,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "C03": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "C04": {
+        "seed": 42,
+        "epochs": 50,
+        "eta0": 0.001,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "C05": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.01,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "C06": {
+        "seed": 42,
+        "epochs": 50,
+        "eta0": 0.01,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "C07": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.01,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "C08": {
+        "seed": 42,
+        "epochs": 50,
+        "eta0": 0.01,
+        "alpha": 0.001,
+        "threshold": 0.5
+      }
+    },
+    "initialization": "fresh zeros",
+    "order": "PCG64 SeedSequence([42,0,0,epoch])",
+    "threads": 1,
+    "sample_weight": null,
+    "python": "3.14.6",
+    "sklearn": "1.8.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "sha256": {
+      "machine_learning/experiments/heart_selection.py": "97b3efc0aa6bed0bf1513f35fced33b26148ef5191d65fa85dc73ccf6976aca2",
+      "machine_learning/models/config.py": "3b23c98f46c39d9fa3187334ef26e30dff964d0f071506e6863cc52ab7d49bba",
+      "machine_learning/models/state.py": "82f09512b36669bee841dfb4523532aaf6cdcdf9b9e9bdf2b7fbf8bca74f4543",
+      "machine_learning/models/logistic.py": "1d9331c6216e846023a1a08d82abbadbe3f5568a8619c3bd865cbd8a1992c279",
+      "machine_learning/evaluation/binary_metrics.py": "d0adce416176d542250b1d5a3ec4d8e6740623cd6851e98c7615f9fc38f88c9c",
+      "machine_learning/feature_engineering/heart.py": "6fc81b0439593315d2de1d59edb50c80a6666d05bde0994a90b05ce0278814f0",
+      "machine_learning/feature_engineering/transformations.py": "68dd34ca711b72a4307941b953626f7abad96b6e3f51bad13cda18429522b4aa",
+      "machine_learning/feature_engineering/compatibility.py": "c4b8fe859d4a62915c4305fa3c33e3d3e2d3d95b9bc1ed019c65fc3a01bb8dfe",
+      "machine_learning/preprocessing/boundaries.py": "08efb514602d6cc988cb2b58ef080e97cae22e26627c56028765b34d76c49713",
+      "machine_learning/preprocessing/eligibility.py": "e1d8dc44c517ee0a2a9b6d5c3bf0807b0a52fddc7f8c040e828c7a8252d0ed2e",
+      "machine_learning/preprocessing/partitioning.py": "377366b1b98d89537eb3df91c1784740a4dc212aeaf21dc0f988235f2c4ebdb0",
+      "docs/m05/model-training-plan.json": "74e261d4a0922f8aec01430ff1fbd6410c238be2f2d71f9c76ac92fbde64efa6",
+      "docs/m03/feature-registry.json": "90ae301a67ac0629318377ba37f8d18c34ffff2c1a43a9f27e6ca716978016e7"
+    }
+  },
+  "rule": "max mean of five held-out APs, then fewer epochs, larger alpha, smaller eta0",
+  "change_control": "Explicit protocol review required. No validation-based reselection.",
+  "selections": {
+    "heart-minimal-v1": {
+      "candidate": "C08",
+      "config": {
+        "seed": 42,
+        "epochs": 50,
+        "eta0": 0.01,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "average_precision": {
+        "defined": 5,
+        "mean": 0.7288858521848985,
+        "sample_sd": 0.09965183564980756,
+        "minimum": 0.6257806077462277,
+        "maximum": 0.8498222666440594
+      }
+    },
+    "heart-expanded-v2": {
+      "candidate": "C08",
+      "config": {
+        "seed": 42,
+        "epochs": 50,
+        "eta0": 0.01,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "average_precision": {
+        "defined": 5,
+        "mean": 0.8889106468945387,
+        "sample_sd": 0.04076130755496757,
+        "minimum": 0.8482555147415827,
+        "maximum": 0.9405426349901638
+      }
+    }
+  }
+}
