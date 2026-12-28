@@ -6,12 +6,15 @@
 | `develop` | Shared integration branch for reviewed prerequisites |
 | `feature/n01-backend-foundation` | N01 backend foundation, merged |
 | `feature/n02-database-design` | N02 physical design, merged |
+| `feature/n03-database-integration` | N03 MySQL integration, merged in PR #6 |
+| `feature/n04-rest-api-foundation` | N04 independent REST foundation, merged in PR #7 |
+| `feature/n05-authentication-foundation` | [N05-B internal authentication](n05-b-integration.md), merged in PR #8 |
 | `feature/n09a-blockchain-feasibility` | Single-validator prototype, separate from develop |
 | `feature/m01-dataset-selection` | Future Monish branch for M01 |
 
 ## G05-R3 prerequisite review
 
-**N03 is ready for separate authorization.** Nishanth led the technical
+**N03 was ready for separate authorization.** Nishanth led the technical
 self-review with Codex assistance. Both prerequisite reviews passed. Monish's
 independent review is deferred. Full G05 integration remains open.
 
@@ -25,8 +28,9 @@ independent review is deferred. Full G05 integration remains open.
 The original session check allowed 101 rounds. The [corrected schema](../database/schema.sql)
 requires three participants and a non-null target of 1 through 100. Static
 comparison with N09-A matched all nine added cases in the [69-case plan](../database/tests/acceptance-cases.md).
-MySQL enforcement, service validation and migration parity still require
-runtime tests. N03 has not started.
+At that stage, MySQL enforcement, service validation and migration parity
+still required runtime tests. See the [module tracker](module-tracker.md)
+for subsequent integration evidence.
 
 Keep the [outstanding verifications](outstanding-verifications.md) and all
 seven N01 follow-ups open, including body limits, dependency assessment,

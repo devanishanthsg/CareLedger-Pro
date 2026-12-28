@@ -1,7 +1,9 @@
 # Module tracker
 
 40 original modules, comprising 15 for Nishanth, 15 for Monish and 10 shared.
-N01 and N02 are integrated. N09-A is separate prototype evidence within N09.
+N01–N03 are integrated. N04 and N05 each have an integrated foundation.
+N05-B is part of N05. N09-A is separate prototype evidence within N09.
+Earlier module evidence describes the checks at that stage.
 
 ## Nishanth
 
@@ -9,9 +11,9 @@ N01 and N02 are integrated. N09-A is separate prototype evidence within N09.
 |---|---|---|
 | N01 | Backend architecture | IMPLEMENTED and integrated. Nishanth's owner review passed with Codex assistance. Monish's independent review is deferred. [FastAPI foundation](../backend/README.md) includes typed configuration, v1 health, C02 errors, request IDs, safe logging, CORS and OpenAPI. Windows Python 3.12.3, pip check clean, 46 passed, 0 failed, 0 skipped. Live loopback verified both health routes, docs, schema, 404 and shutdown. Training unavailable, dependency checks and N04 body limits pending. |
 | N02 | Database design | DESIGN COMPLETE and integrated — Owner review passed with Codex assistance. Monish's independent review is deferred. Nishanth owns the [reference DDL, ERDs, dictionary, transactions, indexes, estimates and test plan](../database/README.md). N02-R1 aligns CLM1, profile, manifest and ledger limits with the G03 working baseline. Static checks passed for 23 tables and 69 future cases including G05-F01. C-FIX-03 physical design only. Shared ML, ledger and recovery decisions open. MySQL execution, migrations and runtime verification pending N03. |
-| N03 | Database integration | IMPLEMENTED locally on the feature branch. [N03-R1 evidence](../database/docs/n03-integration.md) covers MySQL 8.0.44, SQLAlchemy, Alembic and FastAPI. 46 regressions, 12 new offline tests and 27 live tests passed. Owner-led review with Codex. Independent review, 8.4 LTS, restart and recovery verification deferred. Integration pending. |
-| N04 | REST API development | NOT_STARTED |
-| N05 | Authentication | NOT_STARTED |
+| N03 | Database integration | IMPLEMENTED and integrated in [PR #6](https://github.com/devanishanthsg/CareLedger-Pro/pull/6). [N03-R1 evidence](../database/docs/n03-integration.md) covers MySQL 8.0.44, SQLAlchemy, Alembic and FastAPI. 46 regressions, 12 new offline tests and 27 live tests passed. Owner-led review with Codex. Independent review, 8.4 LTS, restart and recovery verification deferred. |
+| N04 | REST API development | PARTIAL. [PR #7](https://github.com/devanishanthsg/CareLedger-Pro/pull/7) integrated the request admission foundation. The 26 proposed business operations, multipart parsing and individual part limits remain open. |
+| N05 | Authentication | PARTIAL. [N05-B](n05-b-integration.md) implemented and integrated in PR #8. Both runs passed 280 tests including 30 live MySQL cases. Owner review passed. Independent review deferred. Shared contracts, public endpoints, account bootstrap, abuse protection, write approval and end-to-end client testing remain open. |
 | N06 | Role-based access control | NOT_STARTED |
 | N07 | Hospital management | NOT_STARTED |
 | N08 | Federated training orchestration | NOT_STARTED |
