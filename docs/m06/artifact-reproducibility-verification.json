@@ -1,0 +1,68 @@
+{
+  "reproductions": [
+    {
+      "context": "readmission-minimal-v1",
+      "fit": {
+        "wall": 0.473800100000517,
+        "cpu": 0.484375
+      },
+      "reproduction": {
+        "wall": 0.4903426999953808,
+        "cpu": 0.484375
+      },
+      "replica_sha256": "030b57b5066a69c7ca9164e05325e66d17dca2412ea9f55ed3adb1539ef46b84",
+      "identical_parameters": true,
+      "identical_state": true,
+      "identical_bytes": true,
+      "synthetic_match": true
+    },
+    {
+      "context": "readmission-expanded-v2",
+      "fit": {
+        "wall": 0.5537039000046207,
+        "cpu": 0.5625
+      },
+      "reproduction": {
+        "wall": 0.5777111999996123,
+        "cpu": 0.578125
+      },
+      "replica_sha256": "cc01aeeb2bf4017868682e898311b6ba0a2320fed650e8a8299a4f09ff2a9c9e",
+      "identical_parameters": true,
+      "identical_state": true,
+      "identical_bytes": true,
+      "synthetic_match": true
+    }
+  ],
+  "verified": {
+    "readmission-minimal-v1": "a52a9cffc361cf39ad2e969c8c69d38647900aced43eb7d5e12a3c7d62678e55",
+    "readmission-expanded-v2": "5e33f34f87713397ec2c128c699c39c31eff2d1c16698077cd7962be071a71d3"
+  },
+  "reserved_evaluated": false,
+  "seconds": {
+    "authentication": {
+      "wall": 234.25305330000265,
+      "cpu": 228.921875
+    },
+    "training_extraction": {
+      "wall": 17.2166928000006,
+      "cpu": 16.796875
+    },
+    "validation_extraction": {
+      "wall": 7.721932000000379,
+      "cpu": 7.640625
+    },
+    "experiment": {
+      "wall": 4.419062100001611,
+      "cpu": 4.421875
+    },
+    "publication_and_reload": {
+      "wall": 0.09890950000408338,
+      "cpu": 0.046875
+    },
+    "total": {
+      "wall": 263.7614742000005,
+      "cpu": 257.890625
+    }
+  },
+  "peak_working_set_bytes": 205869056
+}

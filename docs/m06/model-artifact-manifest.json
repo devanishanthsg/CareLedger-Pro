@@ -1,0 +1,259 @@
+{
+  "base": "8ddca04e0e66fcaa72057444a2ea5b2108b4d5c4",
+  "lock_sha256": "1ceb917f819fbba990449e08fc25c0580267831bc1f4546bae692c1b2112dd65",
+  "results_sha256": "d7a7e0d062d003e90799ec474126f2ae576678eb05bc350e3920f6f3ebc230c2",
+  "artifact_seed": 42,
+  "selections": {
+    "readmission-minimal-v1": {
+      "id": "R02",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "mean_ap": 0.191275423463295,
+      "sample_weight": null
+    },
+    "readmission-expanded-v2": {
+      "id": "R01",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "mean_ap": 0.19272748928383793,
+      "sample_weight": null
+    }
+  },
+  "manifest_sha256": "a3a783a92fb94e72c8bd1af98f1153cdba263d24767765cfcda15f6cd53ddd0a",
+  "sources": {
+    "readmission": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "mapping": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+  },
+  "assignment_sha256": "74cf0342c949d9ec78611af4f5c475af29d10d2ac9e208e8dd92c8b9af9b7bf5",
+  "counts": {
+    "training": {
+      "records": 64786,
+      "groups": 46425,
+      "negative": 57605,
+      "positive": 7181,
+      "percent": 71.427311,
+      "positive_percent": 11.084185
+    },
+    "validation": {
+      "records": 12957,
+      "groups": 9330,
+      "negative": 11521,
+      "positive": 1436,
+      "percent": 14.285242,
+      "positive_percent": 11.082812
+    },
+    "testing": {
+      "records": 12959,
+      "groups": 9289,
+      "negative": 11522,
+      "positive": 1437,
+      "percent": 14.287447,
+      "positive_percent": 11.088819
+    }
+  },
+  "patient_overlaps": {
+    "training_validation": 0,
+    "training_testing": 0,
+    "validation_testing": 0
+  },
+  "environment": {
+    "python": "3.14.6",
+    "sklearn": "1.8.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3"
+  },
+  "source_sha256": {
+    "machine_learning/models/config.py": "aa641ec251e53800bb20810a413d0fae832b2695982f97afbbb5705867d47f21",
+    "machine_learning/models/state.py": "f39e62b5cab6aabc571445981f5b5cc802ad64f85866604b23e610ffe83198b5",
+    "machine_learning/preprocessing/boundaries.py": "b9fbdecabdf5707f8e8570e39107c027985de703674f3193d1665240dea58859",
+    "tests/test_readmission_model_compatibility.py": "5807cb4e5086f6903a75583b616e5b5f901fa3297b0b471dcef66714823acb60",
+    "tests/test_readmission_grouped_access.py": "8880921f8de49757e80f877d959e061ae813dda0f5034366ab397ad90e5d77b6",
+    "tests/test_readmission_logistic_training.py": "b201b3976d67f346f4d699150ed3f255a67119f43b86a0ee0b06eed64ea50631",
+    "tests/test_readmission_serialization.py": "b49430544c01ec025cd9efaedf8554cdfaf72d0db2293d1e23fbb1ee75b2f6b9",
+    "machine_learning/models/logistic.py": "1d9331c6216e846023a1a08d82abbadbe3f5568a8619c3bd865cbd8a1992c279",
+    "machine_learning/models/serialization.py": "27603d3910970cfc34f675c7f852deeb39e37078836f5d9eb4557df2217332a6",
+    "machine_learning/feature_engineering/readmission.py": "4a809f8cc8047967e6ca7bc4a8927e5b6ea3d60a7f94b085e413643c71b41250",
+    "machine_learning/preprocessing/grouping.py": "c7046b8bacd999a4bf54a3f28cc1074f9668a791f8b20e0f5e789ea5e2e46185",
+    "machine_learning/preprocessing/validation.py": "5c5e81939cb705e5819aa867fccc714a10f03467748cffc1d87e898ff37462ab",
+    "machine_learning/preprocessing/eligibility.py": "e1d8dc44c517ee0a2a9b6d5c3bf0807b0a52fddc7f8c040e828c7a8252d0ed2e",
+    "machine_learning/preprocessing/ingestion.py": "66ef7a1fb26f1b52a092459c87ebeb07fb90579f57b76db137603e85d38aff83",
+    "machine_learning/preprocessing/partitioning.py": "377366b1b98d89537eb3df91c1784740a4dc212aeaf21dc0f988235f2c4ebdb0",
+    "tests/test_preprocessing_integration.py": "d7cdf9112c60b5ee5124f3ff321fd917efa48ea9f09842841824712662307445",
+    "machine_learning/experiments/readmission_selection.py": "3103f12e15f2700adbf975ce197e566ae1e0667c238d01d8084bb96d9cacd759",
+    "tests/test_readmission_selection.py": "9b1b438d292c2fc21bc49eb5f9c1d365ea47a14329f6751fd87e7ec5a8c02272",
+    "machine_learning/evaluation/binary_metrics.py": "d0adce416176d542250b1d5a3ec4d8e6740623cd6851e98c7615f9fc38f88c9c",
+    "machine_learning/feature_engineering/transformations.py": "68dd34ca711b72a4307941b953626f7abad96b6e3f51bad13cda18429522b4aa",
+    "docs/m03/feature-registry.json": "90ae301a67ac0629318377ba37f8d18c34ffff2c1a43a9f27e6ca716978016e7",
+    "docs/m06/scientific-experiment-protocol.md": "28aa99861bb61d05f2f796d8e1261477d4566f36b4e51fdd734cf38ec1787316",
+    "docs/m06/grouped-training-access-contract.md": "6409d86b9684c6a4a89609dcfcd4a6c3a2a6b8ee63741bacbe840eb907ce57ec",
+    "machine_learning/experiments/readmission_artifact.py": "983e9bf28563f82d74b198db3403a18ed73d61d0ec4b69b9b70fb4e05e1df5a1",
+    "machine_learning/experiments/heart_artifact.py": "bf15ac794e1cb5af66510d6c2f1c035993dd0f075b3fa531034aefacc36a92ef",
+    "machine_learning/experiments/heart_selection.py": "97b3efc0aa6bed0bf1513f35fced33b26148ef5191d65fa85dc73ccf6976aca2",
+    "tests/test_readmission_artifact.py": "4436cddfad5eb1ad3a985c72560fe13f61f02f1023202649a869a59ee6b86cec"
+  },
+  "synthetic": "np.eye(3, width, dtype=np.float32), SHA-256 of C-order [0,1] probabilities as <f8",
+  "artifacts": [
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "readmission",
+        "feature_id": "readmission-minimal-v1",
+        "feature_revision": "1",
+        "feature_sha256": "9bd1bffd02b3a75f2a32b4abe1b1a3a0c292ddc0b88d71cf72f7bfe4901116d5",
+        "dimension": 13,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "path": "artifacts/readmission/minimal-v1/configuration-r02-seed42.model.json",
+      "bytes": 670,
+      "sha256": "030b57b5066a69c7ca9164e05325e66d17dca2412ea9f55ed3adb1539ef46b84",
+      "synthetic_sha256": "a52a9cffc361cf39ad2e969c8c69d38647900aced43eb7d5e12a3c7d62678e55",
+      "shapes": [
+        [
+          1,
+          13
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 112,
+      "validation": {
+        "accuracy": 0.8894034112834761,
+        "precision": 0.7142857142857143,
+        "recall": 0.003481894150417827,
+        "specificity": 0.9998264039579897,
+        "f1": 0.00693000693000693,
+        "brier": 0.09579170585294808,
+        "balanced_accuracy": 0.5016541490542038,
+        "roc_auc": 0.6227456994481918,
+        "average_precision": 0.19052525927057523,
+        "trapezoidal_pr_auc": 0.1923392211183228
+      },
+      "confusion": [
+        [
+          11519,
+          2
+        ],
+        [
+          1431,
+          5
+        ]
+      ]
+    },
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "readmission",
+        "feature_id": "readmission-expanded-v2",
+        "feature_revision": "2",
+        "feature_sha256": "e04c68f163682a9f885e9a59aed2c1db0c2fc4a34ebdd1e8712cd7663551d1de",
+        "dimension": 25,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "path": "artifacts/readmission/expanded-v2/configuration-r01-seed42.model.json",
+      "bytes": 899,
+      "sha256": "cc01aeeb2bf4017868682e898311b6ba0a2320fed650e8a8299a4f09ff2a9c9e",
+      "synthetic_sha256": "5e33f34f87713397ec2c128c699c39c31eff2d1c16698077cd7962be071a71d3",
+      "shapes": [
+        [
+          1,
+          25
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 208,
+      "validation": {
+        "accuracy": 0.8894034112834761,
+        "precision": 0.7142857142857143,
+        "recall": 0.003481894150417827,
+        "specificity": 0.9998264039579897,
+        "f1": 0.00693000693000693,
+        "brier": 0.0958868985139998,
+        "balanced_accuracy": 0.5016541490542038,
+        "roc_auc": 0.6283172740875992,
+        "average_precision": 0.19066564010791612,
+        "trapezoidal_pr_auc": 0.18996039940171253
+      },
+      "confusion": [
+        [
+          11519,
+          2
+        ],
+        [
+          1431,
+          5
+        ]
+      ]
+    }
+  ],
+  "reproduction": [
+    {
+      "context": "readmission-minimal-v1",
+      "fit": {
+        "wall": 0.473800100000517,
+        "cpu": 0.484375
+      },
+      "reproduction": {
+        "wall": 0.4903426999953808,
+        "cpu": 0.484375
+      },
+      "replica_sha256": "030b57b5066a69c7ca9164e05325e66d17dca2412ea9f55ed3adb1539ef46b84",
+      "identical_parameters": true,
+      "identical_state": true,
+      "identical_bytes": true,
+      "synthetic_match": true
+    },
+    {
+      "context": "readmission-expanded-v2",
+      "fit": {
+        "wall": 0.5537039000046207,
+        "cpu": 0.5625
+      },
+      "reproduction": {
+        "wall": 0.5777111999996123,
+        "cpu": 0.578125
+      },
+      "replica_sha256": "cc01aeeb2bf4017868682e898311b6ba0a2320fed650e8a8299a4f09ff2a9c9e",
+      "identical_parameters": true,
+      "identical_state": true,
+      "identical_bytes": true,
+      "synthetic_match": true
+    }
+  ]
+}
