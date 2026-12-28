@@ -1,12 +1,10 @@
 """Reported survey status. Fixed source encodings and aggregate-only audit."""
 from collections import Counter
-from hashlib import sha256
 from itertools import combinations
 import json
 from time import perf_counter
 
 from machine_learning.preprocessing import boundaries as m02
-from machine_learning.preprocessing.eligibility import decide
 from machine_learning.preprocessing.validation import INTEGRAL
 from .compatibility import digest, require_compatible
 from .schemas import Feature, Specification, check
@@ -57,27 +55,12 @@ def transform(spec, selected):
 
 
 def _observations(session, partitions, inputs):
-    """Single source-order join on M02's verified immutable membership bytes."""
+    """Use the public verified projection for each explicitly requested split."""
     check(type(session) is m02.VerifiedPartitions)
     binding = session.binding(TASK)
-    session._check(binding)
-    tags = session._tags[TASK]
-    check(sha256(tags).hexdigest() == binding.assignment_sha256)
-    schema = m02.SCHEMAS[TASK]
-    check(set(inputs) <= {item[0] for item in binding.features})
-    indices = [(key, schema.fields.index(key)) for key in inputs]
-    target = schema.fields.index(schema.target)
-    counts = Counter()
-    for tag, row in zip(tags, m02.read_study(session._root, TASK), strict=True):
-        label = decide(TASK, row[target]).binary
-        check((tag == 0) == (label is None) and tag <= len(m02.PARTS))
-        if tag:
-            part = m02.PARTS[tag - 1]
-            counts[part] += 1
-            if part in partitions:
-                yield part, {key: row[i] for key, i in indices}, label
-    check(tuple(counts[p] for p in m02.PARTS) == binding.counts)
-    session._check(binding)
+    for part in partitions:
+        for values, label in session.supervised(binding, part, inputs):
+            yield part, dict(zip(inputs, values, strict=True)), label
 
 
 def supervised(session, spec, partition):
@@ -97,9 +80,12 @@ def overlap(counters):
     return summary
 
 
-def verify(root):
+def verify(root, *, session=None):
     start = perf_counter()
-    session = m02.VerifiedPartitions(root)
+    if session is None:
+        session = m02.VerifiedPartitions(root)
+    else:
+        check(root is None and type(session) is m02.VerifiedPartitions)
     binding = session.binding(TASK)
     frozen = json.loads(m02.partitioning.FROZEN.read_bytes())["studies"][TASK]
     report = dict(session_seconds=perf_counter() - start, assignment=binding.assignment_sha256)

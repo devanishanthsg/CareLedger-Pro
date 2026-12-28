@@ -89,6 +89,31 @@ class VerifiedPartitions:
         self._check(binding)
         return self._stream(binding, number)
 
+    def supervised(self, binding, partition, inputs):
+        """Stream (selected predictor tuple, binary label) in verified source order."""
+        number = partition_number(partition)
+        self._check(binding)
+        require(type(inputs) is tuple and inputs and all(type(k) is str for k in inputs))
+        require(len(set(inputs)) == len(inputs))
+        require(set(inputs) <= {item[0] for item in binding.features})
+        study = binding.study
+        fields = SCHEMAS[study].fields
+        indices = tuple(fields.index(key) for key in inputs)
+        target = fields.index(SCHEMAS[study].target)
+        disposition = fields.index(eligibility.DISPOSITION) if study == "readmission" else None
+        tags = self._tags[study]
+        counts = [0] * len(PARTS)
+        for tag, row in zip(tags, read_study(self._root, study), strict=True):
+            code = row[disposition] if disposition is not None else None
+            label = eligibility.decide(study, row[target], code).binary
+            require(tag <= len(PARTS) and (tag == 0) == (label is None))
+            if tag:
+                counts[tag - 1] += 1
+            if tag == number:
+                yield tuple(row[i] for i in indices), label
+        require(tuple(counts) == binding.counts)
+        self._check(binding)
+
     def _stream(self, binding, number):
         study = binding.study
         positions = projection(SCHEMAS[study])
