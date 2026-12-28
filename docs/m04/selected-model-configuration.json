@@ -1,0 +1,78 @@
+{
+  "status": "provisional engineering configuration only",
+  "scientific_approval": "pending",
+  "test_evaluated": false,
+  "artifact_created": false,
+  "feature_id": "diabetes-expanded-v2",
+  "grid": "C",
+  "artifact_seed": 42,
+  "weighted": false,
+  "feature": {
+    "architecture": "binary-logistic",
+    "revision": 1,
+    "task": "diabetes",
+    "feature_id": "diabetes-expanded-v2",
+    "feature_revision": "2",
+    "feature_sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+    "dimension": 20,
+    "classes": [
+      0,
+      1
+    ],
+    "dtype": "float64"
+  },
+  "config": {
+    "seed": 42,
+    "epochs": 10,
+    "eta0": 0.01,
+    "alpha": 0.0001,
+    "threshold": 0.5,
+    "loss": "log_loss",
+    "penalty": "l2",
+    "learning_rate": "constant",
+    "fit_intercept": true,
+    "average": false,
+    "warm_start": false,
+    "early_stopping": false,
+    "shuffle": false,
+    "class_weight": null,
+    "n_jobs": 1,
+    "random_state": 42,
+    "max_iter": 1,
+    "tol": null
+  },
+  "selection": "maximum unweighted validation mean AP then ascending dimension, eta0, alpha",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "per_feature": [
+    {
+      "feature_id": "diabetes-minimal-v1",
+      "grid": "C",
+      "eta0": 0.01,
+      "alpha": 0.0001,
+      "ap": {
+        "mean": 0.3128450633470984,
+        "sample_sd": 0.0003379936829284533,
+        "minimum": 0.31263096274520974,
+        "maximum": 0.3132347095236367
+      }
+    },
+    {
+      "feature_id": "diabetes-expanded-v2",
+      "grid": "C",
+      "eta0": 0.01,
+      "alpha": 0.0001,
+      "ap": {
+        "mean": 0.3223858903741684,
+        "sample_sd": 0.000126778497424321,
+        "minimum": 0.32230295093785416,
+        "maximum": 0.3225318281488647
+      }
+    }
+  ],
+  "evidence": "hyperparameter-experiment-results.json",
+  "assignment_sha256": "5645d576436014944c95b9a6a8945bbdc4d6753fbc0b5ddb5826956f6f31ca66"
+}
