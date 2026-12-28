@@ -1,0 +1,454 @@
+{
+  "classification": "synthetic engineering verification only",
+  "base": "b5dfb673de0aef4bfa94c894744cf7c47da33249",
+  "source_sha256": {
+    "federated_learning/local_training.py": "c5e6f353b8b77cc620d394f42b2e13a5011d552142190a9787fbb4a1fb59c362",
+    "tests/test_local_training.py": "6b1d6f2cbdcf0a8683b7338b31be1681052096ff0f02c9cbe81f8f681eff75a1"
+  },
+  "policy": {
+    "version": 1,
+    "seed": 42,
+    "epochs": 1,
+    "weighting": "unweighted",
+    "lifecycle": "fresh-per-epoch",
+    "settings": "federated-execution-configuration.md",
+    "session": "synthetic-m08",
+    "round": 0,
+    "parent_version": 0,
+    "parents": {
+      "iid-proxy": "zero",
+      "quantity-skew": "nonzero"
+    },
+    "unique_seed_inputs": 36,
+    "unexpected_collisions": 0
+  },
+  "logical_combinations": 30,
+  "repetitions": 2,
+  "completed_epochs": 60,
+  "canonical_pairs_equal": 30,
+  "parents_preserved": true,
+  "updates_changed": 60,
+  "serialization_revision": 1,
+  "genuine_access": false,
+  "evaluations": 0,
+  "artifacts": 0,
+  "tests": {
+    "baseline": [
+      386,
+      48.777
+    ],
+    "nonfitting": [
+      4,
+      0.997
+    ],
+    "final": [
+      391,
+      58.089
+    ],
+    "fields": [
+      "passed",
+      "seconds"
+    ],
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "attempted": 60,
+  "completed": 60,
+  "visits": 1200,
+  "wall_seconds": 6.999170799994317,
+  "cpu_seconds": 6.796875,
+  "peak_process_bytes": 158195712,
+  "combinations": [
+    {
+      "feature": "diabetes-expanded-v2",
+      "scenario": "iid-proxy",
+      "site": "sim-a",
+      "observations": 20,
+      "parent": "eda8a4e7adc60c2072c06a4abb72d64dd784a3154d709e580dc6220048e4129e",
+      "policy": "bad80afb136716eef5a277a87893afee7baa91aeb0c7e606cbca417b068015e3",
+      "update": "1890b4caf50698c25b2f531ea4e693f4e889bb23d39ea48567c3e1f7e27c55f8",
+      "elapsed": [
+        0.06470110000373097,
+        0.05796420000115177
+      ]
+    },
+    {
+      "feature": "diabetes-expanded-v2",
+      "scenario": "iid-proxy",
+      "site": "sim-b",
+      "observations": 20,
+      "parent": "eda8a4e7adc60c2072c06a4abb72d64dd784a3154d709e580dc6220048e4129e",
+      "policy": "bad80afb136716eef5a277a87893afee7baa91aeb0c7e606cbca417b068015e3",
+      "update": "8b078f4076e9b37aa5034c2f9458cbb2c6feeeaaa5225047376050c993d2ae6d",
+      "elapsed": [
+        0.049821000000520144,
+        0.05395999999745982
+      ]
+    },
+    {
+      "feature": "diabetes-expanded-v2",
+      "scenario": "iid-proxy",
+      "site": "sim-c",
+      "observations": 20,
+      "parent": "eda8a4e7adc60c2072c06a4abb72d64dd784a3154d709e580dc6220048e4129e",
+      "policy": "bad80afb136716eef5a277a87893afee7baa91aeb0c7e606cbca417b068015e3",
+      "update": "3bdf583f6db7d47d7d9ca3142e8418f90b27d194098629d9f525a3c84379be8e",
+      "elapsed": [
+        0.05726610000419896,
+        0.05390139999508392
+      ]
+    },
+    {
+      "feature": "diabetes-expanded-v2",
+      "scenario": "quantity-skew",
+      "site": "sim-a",
+      "observations": 30,
+      "parent": "21ccd37cf23a0859534e667ac3585879465ee8a9b48dee086a8bbaaaa8b31fe5",
+      "policy": "bad80afb136716eef5a277a87893afee7baa91aeb0c7e606cbca417b068015e3",
+      "update": "7f6dce8dbc0b2535c05f8c27d14ea8bbe889e40fc969e84ca3afabc1be142601",
+      "elapsed": [
+        0.055685799998173025,
+        0.05464840000058757
+      ]
+    },
+    {
+      "feature": "diabetes-expanded-v2",
+      "scenario": "quantity-skew",
+      "site": "sim-b",
+      "observations": 18,
+      "parent": "21ccd37cf23a0859534e667ac3585879465ee8a9b48dee086a8bbaaaa8b31fe5",
+      "policy": "bad80afb136716eef5a277a87893afee7baa91aeb0c7e606cbca417b068015e3",
+      "update": "3737bb76fff6bf3b07d5e1124d007ed834df86566c384e4b79018c73afc0400d",
+      "elapsed": [
+        0.04949940000369679,
+        0.053823199996259063
+      ]
+    },
+    {
+      "feature": "diabetes-expanded-v2",
+      "scenario": "quantity-skew",
+      "site": "sim-c",
+      "observations": 12,
+      "parent": "21ccd37cf23a0859534e667ac3585879465ee8a9b48dee086a8bbaaaa8b31fe5",
+      "policy": "bad80afb136716eef5a277a87893afee7baa91aeb0c7e606cbca417b068015e3",
+      "update": "624f45c4c4c2703e57b56adface4f1281de27197ea1b4cbbb0c573fb096237c4",
+      "elapsed": [
+        0.05488099999638507,
+        0.0523957999976119
+      ]
+    },
+    {
+      "feature": "heart-minimal-v1",
+      "scenario": "iid-proxy",
+      "site": "sim-a",
+      "observations": 20,
+      "parent": "3b51284b97e9c45de761131622114301454819ddca830f970f33dc3c7460ee3c",
+      "policy": "65ab2329f96950ecf529c27e14863f854440972be520a44c563a6f4eb070f893",
+      "update": "d03ef9b0d65db9c815c8c88663a1874723a6921d4ade169168841c508bfebb72",
+      "elapsed": [
+        0.042970900001819246,
+        0.04726230000233045
+      ]
+    },
+    {
+      "feature": "heart-expanded-v2",
+      "scenario": "iid-proxy",
+      "site": "sim-a",
+      "observations": 20,
+      "parent": "fa1dcf12849eb221f67263d37358fc48f30c871ede2f7ad01cb3462dc02e9a7b",
+      "policy": "68cb81e1997408c999bdc0f64d6d625baf1bb18f091289ee777478b73556d9fb",
+      "update": "2eb37072557b6bd268f026fbec030be415e0b4be8a4a8c11242fd3a6a685f93b",
+      "elapsed": [
+        0.05268970000179252,
+        0.05559650000213878
+      ]
+    },
+    {
+      "feature": "heart-minimal-v1",
+      "scenario": "iid-proxy",
+      "site": "sim-b",
+      "observations": 20,
+      "parent": "3b51284b97e9c45de761131622114301454819ddca830f970f33dc3c7460ee3c",
+      "policy": "65ab2329f96950ecf529c27e14863f854440972be520a44c563a6f4eb070f893",
+      "update": "d8eb4f27ab8f152de9c0c6acbd5dd4229f78c3be6de7e7704586ffb0779477c5",
+      "elapsed": [
+        0.046158999997715,
+        0.04398650000075577
+      ]
+    },
+    {
+      "feature": "heart-expanded-v2",
+      "scenario": "iid-proxy",
+      "site": "sim-b",
+      "observations": 20,
+      "parent": "fa1dcf12849eb221f67263d37358fc48f30c871ede2f7ad01cb3462dc02e9a7b",
+      "policy": "68cb81e1997408c999bdc0f64d6d625baf1bb18f091289ee777478b73556d9fb",
+      "update": "b21774f1ec9db8fbec8dd71517100cf7517b4911128eb62ef041efecd3bf2972",
+      "elapsed": [
+        0.05357720000029076,
+        0.053490600002987776
+      ]
+    },
+    {
+      "feature": "heart-minimal-v1",
+      "scenario": "iid-proxy",
+      "site": "sim-c",
+      "observations": 20,
+      "parent": "3b51284b97e9c45de761131622114301454819ddca830f970f33dc3c7460ee3c",
+      "policy": "65ab2329f96950ecf529c27e14863f854440972be520a44c563a6f4eb070f893",
+      "update": "72c20362a40f869d0e05a3db719b015941fda3209b3630fbce31ca68e43aabe1",
+      "elapsed": [
+        0.042915300000458956,
+        0.04539430000295397
+      ]
+    },
+    {
+      "feature": "heart-expanded-v2",
+      "scenario": "iid-proxy",
+      "site": "sim-c",
+      "observations": 20,
+      "parent": "fa1dcf12849eb221f67263d37358fc48f30c871ede2f7ad01cb3462dc02e9a7b",
+      "policy": "68cb81e1997408c999bdc0f64d6d625baf1bb18f091289ee777478b73556d9fb",
+      "update": "04dc69464600384855b00efde5ab04d7e8800b16fcbca2a15f5e87f59fb39557",
+      "elapsed": [
+        0.05556600000272738,
+        0.051780800000415184
+      ]
+    },
+    {
+      "feature": "heart-minimal-v1",
+      "scenario": "quantity-skew",
+      "site": "sim-a",
+      "observations": 30,
+      "parent": "eea2667a2aa8c3b05de060eaca8ca3ca0ebddd7fa451c506f63ed1ad2b396ce8",
+      "policy": "65ab2329f96950ecf529c27e14863f854440972be520a44c563a6f4eb070f893",
+      "update": "22caf78bb0f2720856c5b5facf324d94f5516dcd1b131e2c598f1457a5e700dd",
+      "elapsed": [
+        0.08632210000359919,
+        0.0787482000014279
+      ]
+    },
+    {
+      "feature": "heart-expanded-v2",
+      "scenario": "quantity-skew",
+      "site": "sim-a",
+      "observations": 30,
+      "parent": "df3ab2618879ef1f913559d8b603ea40cdb7e7c0e0d72c5745db3b6c3d611ac8",
+      "policy": "68cb81e1997408c999bdc0f64d6d625baf1bb18f091289ee777478b73556d9fb",
+      "update": "adac6281bb2c5dce6e12ec7dd54496af889b031ea3e347a429f622154e9b756c",
+      "elapsed": [
+        0.0547560999984853,
+        0.05251140000473242
+      ]
+    },
+    {
+      "feature": "heart-minimal-v1",
+      "scenario": "quantity-skew",
+      "site": "sim-b",
+      "observations": 18,
+      "parent": "eea2667a2aa8c3b05de060eaca8ca3ca0ebddd7fa451c506f63ed1ad2b396ce8",
+      "policy": "65ab2329f96950ecf529c27e14863f854440972be520a44c563a6f4eb070f893",
+      "update": "ee9ea5f66a2707e4676e421ce47d7553e85349108beac67312674dc8f6cd9398",
+      "elapsed": [
+        0.04624330000660848,
+        0.0463441000028979
+      ]
+    },
+    {
+      "feature": "heart-expanded-v2",
+      "scenario": "quantity-skew",
+      "site": "sim-b",
+      "observations": 18,
+      "parent": "df3ab2618879ef1f913559d8b603ea40cdb7e7c0e0d72c5745db3b6c3d611ac8",
+      "policy": "68cb81e1997408c999bdc0f64d6d625baf1bb18f091289ee777478b73556d9fb",
+      "update": "6cc3ecbcd7577f2a91eafbd6647ef80cf5770dda1bbec0bfb09e97cf3c26d6f5",
+      "elapsed": [
+        0.05700719999731518,
+        0.05885069999931147
+      ]
+    },
+    {
+      "feature": "heart-minimal-v1",
+      "scenario": "quantity-skew",
+      "site": "sim-c",
+      "observations": 12,
+      "parent": "eea2667a2aa8c3b05de060eaca8ca3ca0ebddd7fa451c506f63ed1ad2b396ce8",
+      "policy": "65ab2329f96950ecf529c27e14863f854440972be520a44c563a6f4eb070f893",
+      "update": "0a8e7ea2ff7d65e6661bf06f102fdf9ea1b2ddb647d5910fb59a76f126becdb0",
+      "elapsed": [
+        0.04368650000105845,
+        0.04190259999450063
+      ]
+    },
+    {
+      "feature": "heart-expanded-v2",
+      "scenario": "quantity-skew",
+      "site": "sim-c",
+      "observations": 12,
+      "parent": "df3ab2618879ef1f913559d8b603ea40cdb7e7c0e0d72c5745db3b6c3d611ac8",
+      "policy": "68cb81e1997408c999bdc0f64d6d625baf1bb18f091289ee777478b73556d9fb",
+      "update": "6bc162f0902552f95c1f1368060dfcab69666528303376249bf418f1614e909e",
+      "elapsed": [
+        0.05421740000019781,
+        0.052053999999770895
+      ]
+    },
+    {
+      "feature": "readmission-minimal-v1",
+      "scenario": "iid-proxy",
+      "site": "sim-a",
+      "observations": 20,
+      "parent": "a6a48e01361a4483844fab7c5aeeb18ccbd0961cc38fdb987ce41f4074730151",
+      "policy": "3808c991557629ef2ca789c7f8c08804e7a59bb65f2ce8372d53f58e5d3ef13c",
+      "update": "d860291a877718a8d58b438c465a9e6e8965997f5829c6c3c67b6327b6e17aec",
+      "elapsed": [
+        0.04913040000246838,
+        0.04443869999522576
+      ]
+    },
+    {
+      "feature": "readmission-expanded-v2",
+      "scenario": "iid-proxy",
+      "site": "sim-a",
+      "observations": 20,
+      "parent": "b9b262a76c2391deb6ab5a28ee55212a14b0b4cdc38096dd113c714c2b870526",
+      "policy": "07c525b6fd1a09aa317575b283e3a199ebea8bcce315b145605876f7aa24b62a",
+      "update": "a33a885a1f171718147e5b1f5438d3701fadaac7581f0ff4106887a850ac7c4b",
+      "elapsed": [
+        0.05438180000055581,
+        0.056595100002596155
+      ]
+    },
+    {
+      "feature": "readmission-minimal-v1",
+      "scenario": "iid-proxy",
+      "site": "sim-b",
+      "observations": 20,
+      "parent": "a6a48e01361a4483844fab7c5aeeb18ccbd0961cc38fdb987ce41f4074730151",
+      "policy": "3808c991557629ef2ca789c7f8c08804e7a59bb65f2ce8372d53f58e5d3ef13c",
+      "update": "a7d797f8ec68495ebd0c71b8085f7a7136dcc661626370a1068b1286e962aab0",
+      "elapsed": [
+        0.046217399998568,
+        0.04368879999674391
+      ]
+    },
+    {
+      "feature": "readmission-expanded-v2",
+      "scenario": "iid-proxy",
+      "site": "sim-b",
+      "observations": 20,
+      "parent": "b9b262a76c2391deb6ab5a28ee55212a14b0b4cdc38096dd113c714c2b870526",
+      "policy": "07c525b6fd1a09aa317575b283e3a199ebea8bcce315b145605876f7aa24b62a",
+      "update": "2329b5dc2c82e613a6c9694129849e742062f95395619d2981c5796c55968dac",
+      "elapsed": [
+        0.057879899999534246,
+        0.05341990000306396
+      ]
+    },
+    {
+      "feature": "readmission-minimal-v1",
+      "scenario": "iid-proxy",
+      "site": "sim-c",
+      "observations": 20,
+      "parent": "a6a48e01361a4483844fab7c5aeeb18ccbd0961cc38fdb987ce41f4074730151",
+      "policy": "3808c991557629ef2ca789c7f8c08804e7a59bb65f2ce8372d53f58e5d3ef13c",
+      "update": "bf585fbd2dd4f89ae3a6f8885ce672fd8de4a85392505133b6b4f34a70fe1712",
+      "elapsed": [
+        0.04930140000215033,
+        0.0503099999987171
+      ]
+    },
+    {
+      "feature": "readmission-expanded-v2",
+      "scenario": "iid-proxy",
+      "site": "sim-c",
+      "observations": 20,
+      "parent": "b9b262a76c2391deb6ab5a28ee55212a14b0b4cdc38096dd113c714c2b870526",
+      "policy": "07c525b6fd1a09aa317575b283e3a199ebea8bcce315b145605876f7aa24b62a",
+      "update": "08c0db96dd019c7ba54a50a45f477ba10b4b9714308d3c2f20f8ce815c45d078",
+      "elapsed": [
+        0.050361099994916,
+        0.050676999999268446
+      ]
+    },
+    {
+      "feature": "readmission-minimal-v1",
+      "scenario": "quantity-skew",
+      "site": "sim-a",
+      "observations": 30,
+      "parent": "9fa64bdcdc9d939526eba6d01559e1fc4dc4dcc3fc9edab8a508d81ed482ecfe",
+      "policy": "3808c991557629ef2ca789c7f8c08804e7a59bb65f2ce8372d53f58e5d3ef13c",
+      "update": "95d67c01681998eb97ce8855446535b710470bb6641c694643f0f211900999d9",
+      "elapsed": [
+        0.04273970000213012,
+        0.04284449999977369
+      ]
+    },
+    {
+      "feature": "readmission-expanded-v2",
+      "scenario": "quantity-skew",
+      "site": "sim-a",
+      "observations": 30,
+      "parent": "95ee4ff2554491a95a5307340d038c6f003ba6300a01368a076f7df196628f19",
+      "policy": "07c525b6fd1a09aa317575b283e3a199ebea8bcce315b145605876f7aa24b62a",
+      "update": "aa8d62061d5253aadc2bbd74f27dd48a05d0c7ca5dde663da37ed1a3ef7726c1",
+      "elapsed": [
+        0.05306209999980638,
+        0.05441900000005262
+      ]
+    },
+    {
+      "feature": "readmission-minimal-v1",
+      "scenario": "quantity-skew",
+      "site": "sim-b",
+      "observations": 18,
+      "parent": "9fa64bdcdc9d939526eba6d01559e1fc4dc4dcc3fc9edab8a508d81ed482ecfe",
+      "policy": "3808c991557629ef2ca789c7f8c08804e7a59bb65f2ce8372d53f58e5d3ef13c",
+      "update": "f961e2cb926aac0cfbf0aae4b7433adf3e7566d630a201b1af8f3bb36ca229ea",
+      "elapsed": [
+        0.04829210000025341,
+        0.047396300004038494
+      ]
+    },
+    {
+      "feature": "readmission-expanded-v2",
+      "scenario": "quantity-skew",
+      "site": "sim-b",
+      "observations": 18,
+      "parent": "95ee4ff2554491a95a5307340d038c6f003ba6300a01368a076f7df196628f19",
+      "policy": "07c525b6fd1a09aa317575b283e3a199ebea8bcce315b145605876f7aa24b62a",
+      "update": "0ee076b0bd9707177e6333580b0d37ca5bd8dc898e5e29ff33c1581db0989208",
+      "elapsed": [
+        0.060403399998904206,
+        0.055975300005229656
+      ]
+    },
+    {
+      "feature": "readmission-minimal-v1",
+      "scenario": "quantity-skew",
+      "site": "sim-c",
+      "observations": 12,
+      "parent": "9fa64bdcdc9d939526eba6d01559e1fc4dc4dcc3fc9edab8a508d81ed482ecfe",
+      "policy": "3808c991557629ef2ca789c7f8c08804e7a59bb65f2ce8372d53f58e5d3ef13c",
+      "update": "33c6fcc4264ab83391e6480afac6a02c1758431dbcd38640ae7bc02c7397cbd5",
+      "elapsed": [
+        0.05143369999859715,
+        0.05433690000063507
+      ]
+    },
+    {
+      "feature": "readmission-expanded-v2",
+      "scenario": "quantity-skew",
+      "site": "sim-c",
+      "observations": 12,
+      "parent": "95ee4ff2554491a95a5307340d038c6f003ba6300a01368a076f7df196628f19",
+      "policy": "07c525b6fd1a09aa317575b283e3a199ebea8bcce315b145605876f7aa24b62a",
+      "update": "d64d349f9c452688a2f33c20a2420a5f2db6c428cab649e819dda45bd496396c",
+      "elapsed": [
+        0.05206670000188751,
+        0.05396269999619108
+      ]
+    }
+  ]
+}
