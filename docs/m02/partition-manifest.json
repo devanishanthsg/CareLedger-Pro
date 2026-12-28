@@ -1,0 +1,176 @@
+{
+  "version": "M02-05.1",
+  "eligibility": "M02-04.1",
+  "source_sha256": {
+    "diabetes": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+    "heart": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "readmission": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "mapping": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+  },
+  "seed": 42,
+  "algorithm": "sklearn.StratifiedGroupKFold(7, shuffle=True)",
+  "folds": {
+    "testing": [
+      0
+    ],
+    "validation": [
+      1
+    ],
+    "training": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "nominal": {
+    "training": 0.7142857142857143,
+    "validation": 0.14285714285714285,
+    "testing": 0.14285714285714285
+  },
+  "requested": {
+    "training": 0.7,
+    "validation": 0.15,
+    "testing": 0.15
+  },
+  "order": "Original data rows, first eligible appearance numbers each group",
+  "grouping": "Schema v1.0 ordered numeric predictor JSON, literal ?, or exact readmission patient key",
+  "digest": "SHA-256 of source-order bytes 0 excluded, 1 train, 2 validation, 3 test",
+  "python": "3.14.6",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "pandas": "3.0.3",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "studies": {
+    "diabetes": {
+      "eligible": 249049,
+      "excluded": 4631,
+      "groups": 223616,
+      "repeated_groups": 12032,
+      "mixed_groups": 1536,
+      "largest_group": 59,
+      "partitions": {
+        "training": {
+          "records": 177891,
+          "groups": 159743,
+          "negative": 152645,
+          "positive": 25246,
+          "percent": 71.428113,
+          "positive_percent": 14.191837
+        },
+        "validation": {
+          "records": 35579,
+          "groups": 31950,
+          "negative": 30529,
+          "positive": 5050,
+          "percent": 14.285944,
+          "positive_percent": 14.193766
+        },
+        "testing": {
+          "records": 35579,
+          "groups": 31923,
+          "negative": 30529,
+          "positive": 5050,
+          "percent": 14.285944,
+          "positive_percent": 14.193766
+        }
+      },
+      "overlaps": {
+        "training_validation": 0,
+        "training_testing": 0,
+        "validation_testing": 0
+      },
+      "assignment_sha256": "5645d576436014944c95b9a6a8945bbdc4d6753fbc0b5ddb5826956f6f31ca66"
+    },
+    "heart": {
+      "eligible": 303,
+      "excluded": 0,
+      "groups": 303,
+      "repeated_groups": 0,
+      "mixed_groups": 0,
+      "largest_group": 1,
+      "partitions": {
+        "training": {
+          "records": 216,
+          "groups": 216,
+          "negative": 117,
+          "positive": 99,
+          "percent": 71.287129,
+          "positive_percent": 45.833333
+        },
+        "validation": {
+          "records": 43,
+          "groups": 43,
+          "negative": 23,
+          "positive": 20,
+          "percent": 14.191419,
+          "positive_percent": 46.511628
+        },
+        "testing": {
+          "records": 44,
+          "groups": 44,
+          "negative": 24,
+          "positive": 20,
+          "percent": 14.521452,
+          "positive_percent": 45.454545
+        }
+      },
+      "overlaps": {
+        "training_validation": 0,
+        "training_testing": 0,
+        "validation_testing": 0
+      },
+      "assignment_sha256": "0fdd849c01877e1cbd9607a91939065457df738860737a826660e1deeed32abd"
+    },
+    "readmission": {
+      "eligible": 90702,
+      "excluded": 11064,
+      "groups": 65044,
+      "repeated_groups": 14563,
+      "mixed_groups": 5536,
+      "largest_group": 39,
+      "partitions": {
+        "training": {
+          "records": 64786,
+          "groups": 46425,
+          "negative": 57605,
+          "positive": 7181,
+          "percent": 71.427311,
+          "positive_percent": 11.084185
+        },
+        "validation": {
+          "records": 12957,
+          "groups": 9330,
+          "negative": 11521,
+          "positive": 1436,
+          "percent": 14.285242,
+          "positive_percent": 11.082812
+        },
+        "testing": {
+          "records": 12959,
+          "groups": 9289,
+          "negative": 11522,
+          "positive": 1437,
+          "percent": 14.287447,
+          "positive_percent": 11.088819
+        }
+      },
+      "overlaps": {
+        "training_validation": 0,
+        "training_testing": 0,
+        "validation_testing": 0
+      },
+      "assignment_sha256": "74cf0342c949d9ec78611af4f5c475af29d10d2ac9e208e8dd92c8b9af9b7bf5",
+      "patient_overlaps": {
+        "training_validation": 0,
+        "training_testing": 0,
+        "validation_testing": 0
+      }
+    }
+  }
+}
