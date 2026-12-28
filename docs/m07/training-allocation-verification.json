@@ -1,0 +1,13 @@
+{
+  "algorithm": "whole-group-sha256",
+  "version": 1,
+  "seed": 7101,
+  "scenarios": [
+    "iid-proxy",
+    "quantity-skew"
+  ],
+  "verified": 6,
+  "conservation": true,
+  "in_memory_replay": true,
+  "evidence": "restricted aggregates"
+}
