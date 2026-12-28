@@ -1,0 +1,19 @@
+{
+  "module": "M07",
+  "task": "04",
+  "baseline_tests": 366,
+  "focused_tests": 10,
+  "final_tests": 376,
+  "synthetic_scopes_verified": 30,
+  "training_scopes_verified": 30,
+  "scenarios_reconstructed": 6,
+  "task03_aggregate_match": true,
+  "historical_membership_equality": "unverified",
+  "alignment": true,
+  "conservation": true,
+  "training_only": true,
+  "model_fits": 0,
+  "inference": 0,
+  "holdout_evaluations": 0,
+  "private_evidence": "restricted aggregates only"
+}
