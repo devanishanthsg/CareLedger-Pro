@@ -1,0 +1,106 @@
+{
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "sklearn": "1.8.0"
+  },
+  "source_sha256": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+  "manifest_sha256": "A3A783A92FB94E72C8BD1AF98F1153CDBA263D24767765CFCDA15F6CD53DDD0A",
+  "assignment_sha256": "5645d576436014944c95b9a6a8945bbdc4d6753fbc0b5ddb5826956f6f31ca66",
+  "eligibility": "M02-04.1",
+  "partition": "M02-05.1",
+  "split_seed": 42,
+  "model_id": "diabetes-expanded-v2-C-42",
+  "status": "provisional",
+  "research_only": true,
+  "scientific_approval": "pending",
+  "feature": {
+    "architecture": "binary-logistic",
+    "revision": 1,
+    "task": "diabetes",
+    "feature_id": "diabetes-expanded-v2",
+    "feature_revision": "2",
+    "feature_sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+    "dimension": 20,
+    "classes": [
+      0,
+      1
+    ],
+    "dtype": "float64"
+  },
+  "artifact_schema_revision": 1,
+  "input_dtype": "float32",
+  "parameter_count": 21,
+  "parameter_bytes": 168,
+  "serialized_bytes": 798,
+  "artifact_sha256": "2831f38ca526eb603948a463f95a6e0e6c1328daba5cd3f0cd824d053d6f0abb",
+  "external_path": "artifacts/diabetes/expanded-v2/configuration-c-seed42.model.json",
+  "estimator": "SGDClassifier",
+  "grid": "C",
+  "config": {
+    "seed": 42,
+    "epochs": 10,
+    "eta0": 0.01,
+    "alpha": 0.0001,
+    "threshold": 0.5,
+    "loss": "log_loss",
+    "penalty": "l2",
+    "learning_rate": "constant",
+    "fit_intercept": true,
+    "average": false,
+    "warm_start": false,
+    "early_stopping": false,
+    "shuffle": false,
+    "class_weight": null,
+    "n_jobs": 1,
+    "random_state": 42,
+    "max_iter": 1,
+    "tol": null
+  },
+  "weighted": false,
+  "training": 177891,
+  "validation": 35579,
+  "historical_id": "diabetes-expanded-v2-C-42",
+  "historical_state_sha256": "2831f38ca526eb603948a463f95a6e0e6c1328daba5cd3f0cd824d053d6f0abb",
+  "reproduced": true,
+  "metrics": {
+    "accuracy": 0.8553360128165491,
+    "precision": 0.4508611955420466,
+    "recall": 0.08811881188118811,
+    "specificity": 0.9822463886796161,
+    "f1": 0.14742421732648667,
+    "brier": 0.11034437180962786,
+    "balanced_accuracy": 0.5351826002804021,
+    "roc_auc": 0.7547189281802823,
+    "average_precision": 0.3225318281488647,
+    "trapezoidal_pr_auc": 0.32240054383617256
+  },
+  "confusion": [
+    [
+      29987,
+      542
+    ],
+    [
+      4605,
+      445
+    ]
+  ],
+  "evidence_sha256": {
+    "selected-model-configuration.json": "a088fa87d41de07058c6fee1f8a75619b4093114d8c601b9acd1bd84cc059ea4",
+    "hyperparameter-experiment-results.json": "0e0726eb9e6f7d7e961c1bb20ab954b841057d8a8e3876bf4282d6335bc67021"
+  },
+  "baseline_commit": "398b394e3719adcc3a23f194b2ce37e64855b0a0",
+  "code_sha256": {
+    "machine_learning/experiments/diabetes_artifact.py": "edf1f5c1105a0771e08eb2408ee7f10ffb10fc5a0f00172aefeed5788fa14e16",
+    "machine_learning/experiments/diabetes_selection.py": "1d63daf3f3f6a587169c7eb157e01c494a756634bf0a70eabdf2deaf33dc826b",
+    "machine_learning/experiments/diabetes_baseline.py": "455668e24775f8888bbb89a11bf4e968c19a481d08b752d531d544dd692948cc",
+    "machine_learning/models/logistic.py": "1d9331c6216e846023a1a08d82abbadbe3f5568a8619c3bd865cbd8a1992c279",
+    "machine_learning/models/serialization.py": "ca7e212e51b9776439ed3ad2ee672ef5c197ef81f519d5834202b982b8d2aef5",
+    "machine_learning/feature_engineering/diabetes.py": "1ae4a7f08adfcfa7a526ba7e56b734a30609246eaef8bad9aa7202e1ef2e881c",
+    "machine_learning/evaluation/binary_metrics.py": "d0adce416176d542250b1d5a3ec4d8e6740623cd6851e98c7615f9fc38f88c9c",
+    "machine_learning/models/state.py": "ad28ae079b21aadd4fecb16a4d91130c73a5edec6d24f5505492e32ccd4d8efe",
+    "machine_learning/models/config.py": "9d5d137e78b2e6eee20502e00627477fa4588168f9961f66564c25e7a186741b",
+    "machine_learning/preprocessing/boundaries.py": "08efb514602d6cc988cb2b58ef080e97cae22e26627c56028765b34d76c49713"
+  }
+}
