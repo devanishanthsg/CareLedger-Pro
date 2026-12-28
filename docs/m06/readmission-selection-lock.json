@@ -1,0 +1,143 @@
+{
+  "status": "locked before fixed validation",
+  "provenance": {
+    "base": "598dc627bcc278af3a6a9e14426d6374fafca804",
+    "dataset": "UCI 296",
+    "sources": {
+      "readmission": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+      "mapping": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+    },
+    "manifest_sha256": "a3a783a92fb94e72c8bd1af98f1153cdba263d24767765cfcda15f6cd53ddd0a",
+    "assignment_sha256": "74cf0342c949d9ec78611af4f5c475af29d10d2ac9e208e8dd92c8b9af9b7bf5",
+    "eligibility": "M02-04.1",
+    "partition": "M02-05.1",
+    "outer_seed": 42,
+    "split": "training",
+    "features": [
+      {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "readmission",
+        "feature_id": "readmission-minimal-v1",
+        "feature_revision": "1",
+        "feature_sha256": "9bd1bffd02b3a75f2a32b4abe1b1a3a0c292ddc0b88d71cf72f7bfe4901116d5",
+        "dimension": 13,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "readmission",
+        "feature_id": "readmission-expanded-v2",
+        "feature_revision": "2",
+        "feature_sha256": "e04c68f163682a9f885e9a59aed2c1db0c2fc4a34ebdd1e8712cd7663551d1de",
+        "dimension": 25,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      }
+    ],
+    "splitter": "StratifiedGroupKFold",
+    "n_splits": 3,
+    "shuffle": true,
+    "inner_seed": 314159,
+    "training_seed": 42,
+    "threshold": 0.5,
+    "primary_weight": null,
+    "grid": {
+      "R01": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "R02": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "R03": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.01,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "R04": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.01,
+        "alpha": 0.001,
+        "threshold": 0.5
+      }
+    },
+    "threads": 1,
+    "initialization": "fresh zeros",
+    "python": "3.14.6",
+    "sklearn": "1.8.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "sha256": {
+      "machine_learning/models/config.py": "aa641ec251e53800bb20810a413d0fae832b2695982f97afbbb5705867d47f21",
+      "machine_learning/models/state.py": "f39e62b5cab6aabc571445981f5b5cc802ad64f85866604b23e610ffe83198b5",
+      "machine_learning/preprocessing/boundaries.py": "b9fbdecabdf5707f8e8570e39107c027985de703674f3193d1665240dea58859",
+      "tests/test_readmission_model_compatibility.py": "5807cb4e5086f6903a75583b616e5b5f901fa3297b0b471dcef66714823acb60",
+      "tests/test_readmission_grouped_access.py": "8880921f8de49757e80f877d959e061ae813dda0f5034366ab397ad90e5d77b6",
+      "tests/test_readmission_logistic_training.py": "b201b3976d67f346f4d699150ed3f255a67119f43b86a0ee0b06eed64ea50631",
+      "tests/test_readmission_serialization.py": "b49430544c01ec025cd9efaedf8554cdfaf72d0db2293d1e23fbb1ee75b2f6b9",
+      "machine_learning/models/logistic.py": "1d9331c6216e846023a1a08d82abbadbe3f5568a8619c3bd865cbd8a1992c279",
+      "machine_learning/models/serialization.py": "27603d3910970cfc34f675c7f852deeb39e37078836f5d9eb4557df2217332a6",
+      "machine_learning/feature_engineering/readmission.py": "4a809f8cc8047967e6ca7bc4a8927e5b6ea3d60a7f94b085e413643c71b41250",
+      "machine_learning/preprocessing/grouping.py": "c7046b8bacd999a4bf54a3f28cc1074f9668a791f8b20e0f5e789ea5e2e46185",
+      "machine_learning/preprocessing/validation.py": "5c5e81939cb705e5819aa867fccc714a10f03467748cffc1d87e898ff37462ab",
+      "machine_learning/preprocessing/eligibility.py": "e1d8dc44c517ee0a2a9b6d5c3bf0807b0a52fddc7f8c040e828c7a8252d0ed2e",
+      "machine_learning/preprocessing/ingestion.py": "66ef7a1fb26f1b52a092459c87ebeb07fb90579f57b76db137603e85d38aff83",
+      "machine_learning/preprocessing/partitioning.py": "377366b1b98d89537eb3df91c1784740a4dc212aeaf21dc0f988235f2c4ebdb0",
+      "tests/test_preprocessing_integration.py": "d7cdf9112c60b5ee5124f3ff321fd917efa48ea9f09842841824712662307445",
+      "machine_learning/experiments/readmission_selection.py": "3103f12e15f2700adbf975ce197e566ae1e0667c238d01d8084bb96d9cacd759",
+      "tests/test_readmission_selection.py": "9b1b438d292c2fc21bc49eb5f9c1d365ea47a14329f6751fd87e7ec5a8c02272",
+      "machine_learning/evaluation/binary_metrics.py": "d0adce416176d542250b1d5a3ec4d8e6740623cd6851e98c7615f9fc38f88c9c",
+      "machine_learning/feature_engineering/transformations.py": "68dd34ca711b72a4307941b953626f7abad96b6e3f51bad13cda18429522b4aa",
+      "docs/m03/feature-registry.json": "90ae301a67ac0629318377ba37f8d18c34ffff2c1a43a9f27e6ca716978016e7",
+      "docs/m06/scientific-experiment-protocol.md": "28aa99861bb61d05f2f796d8e1261477d4566f36b4e51fdd734cf38ec1787316",
+      "docs/m06/grouped-training-access-contract.md": "6409d86b9684c6a4a89609dcfcd4a6c3a2a6b8ee63741bacbe840eb907ce57ec"
+    }
+  },
+  "selections": {
+    "readmission-minimal-v1": {
+      "id": "R02",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.001,
+        "threshold": 0.5
+      },
+      "mean_ap": 0.191275423463295,
+      "sample_weight": null
+    },
+    "readmission-expanded-v2": {
+      "id": "R01",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "eta0": 0.001,
+        "alpha": 0.0001,
+        "threshold": 0.5
+      },
+      "mean_ap": 0.19272748928383793,
+      "sample_weight": null
+    }
+  },
+  "rule": "maximum equal mean of three full-precision APs, then larger alpha, then smaller eta0. Unweighted only. No sensitivity substitution.",
+  "results_sha256": "d7a7e0d062d003e90799ec474126f2ae576678eb05bc350e3920f6f3ebc230c2"
+}
