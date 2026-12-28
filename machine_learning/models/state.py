@@ -5,10 +5,10 @@ from pathlib import Path
 
 import numpy as np
 
-from machine_learning.feature_engineering import diabetes, heart
+from machine_learning.feature_engineering import diabetes, heart, readmission
 from machine_learning.feature_engineering.compatibility import digest, require_compatible
 from machine_learning.feature_engineering.schemas import Specification
-from .config import Config, HeartConfig, require
+from .config import Config, HeartConfig, ReadmissionConfig, require
 
 
 REGISTRY = Path(__file__).resolve().parents[2] / "docs/m03/feature-registry.json"
@@ -17,6 +17,8 @@ _SUPPORTED = {
     ("diabetes", "2"): (diabetes.EXPANDED, "diabetes-expanded-v2", Config),
     ("heart", "1"): (heart.MINIMAL, "heart-minimal-v1", HeartConfig),
     ("heart", "2"): (heart.EXPANDED, "heart-expanded-v2", HeartConfig),
+    ("readmission", "1"): (readmission.MINIMAL, "readmission-minimal-v1", ReadmissionConfig),
+    ("readmission", "2"): (readmission.EXPANDED, "readmission-expanded-v2", ReadmissionConfig),
 }
 
 

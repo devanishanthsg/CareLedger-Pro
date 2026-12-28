@@ -1,0 +1,107 @@
+{
+  "task": "M06-02",
+  "base": "a20116b183080823a8b399ebc6044bc3d04d5ee3",
+  "synthetic_only": true,
+  "real_fits": 0,
+  "actual_inner_folds": 0,
+  "assignment_recorded": "74cf0342c949d9ec78611af4f5c475af29d10d2ac9e208e8dd92c8b9af9b7bf5",
+  "feature_sha256": [
+    "9bd1bffd02b3a75f2a32b4abe1b1a3a0c292ddc0b88d71cf72f7bfe4901116d5",
+    "e04c68f163682a9f885e9a59aed2c1db0c2fc4a34ebdd1e8712cd7663551d1de"
+  ],
+  "synthetic_grouping": {
+    "training_encounters": 10,
+    "mixed_groups": 5,
+    "held_out_outer_encounters": 4,
+    "excluded": 1,
+    "inner_splits": 3,
+    "random_state": 314159,
+    "intersections": 0
+  },
+  "synthetic_optimizer": {
+    "negative": 6,
+    "positive": 2,
+    "epochs": 10,
+    "seed": 123,
+    "eta0": 0.01,
+    "alpha": 0.001,
+    "atol": 2e-15,
+    "rtol": 0,
+    "results": {
+      "13_unweighted": {
+        "max_abs_error": 8.326672684688674e-17,
+        "serialized_bytes": 671
+      },
+      "13_balanced": {
+        "max_abs_error": 1.3877787807814457e-16,
+        "serialized_bytes": 671
+      },
+      "25_unweighted": {
+        "max_abs_error": 1.249000902703301e-16,
+        "serialized_bytes": 900
+      },
+      "25_balanced": {
+        "max_abs_error": 1.3877787807814457e-16,
+        "serialized_bytes": 900
+      }
+    }
+  },
+  "probe_seconds": 9.075545699997747,
+  "peak_working_set_bytes": 155574272,
+  "historical": [
+    {
+      "revision": "283061911affac7c3c4224dd1cf14ba0acf5dff0",
+      "matched": 10
+    },
+    {
+      "revision": "f6dbf60c6d4a34b97fdbd6591dfdfd35b18d0e6d",
+      "matched": 8
+    },
+    {
+      "revision": "afdb0a7bd10d52396814c2d10b3938adb347744c",
+      "matched": 13
+    },
+    {
+      "revision": "3ce1ec06d3249f05251ad78ac180416d4688349e",
+      "matched": 16
+    }
+  ],
+  "legacy": [
+    {
+      "id": "diabetes-expanded-v2",
+      "bytes": 798,
+      "sha256": "2831f38ca526eb603948a463f95a6e0e6c1328daba5cd3f0cd824d053d6f0abb",
+      "synthetic_sha256": "e042a4c85f2b936ee8454eee18613e5e24e1b4f70ff3995575f229006f94b4c8"
+    },
+    {
+      "id": "heart-minimal-v1",
+      "bytes": 524,
+      "sha256": "29cb5796bb41e4b24e25d9a27ef5a0a0b7688c85e1bfa198f52e558238527510",
+      "synthetic_sha256": "43277a252e2a632c97264e3b348e3453699b8670a172d630a04023dee9573ff3"
+    },
+    {
+      "id": "heart-expanded-v2",
+      "bytes": 754,
+      "sha256": "ca41c43bcfdca0fbc27c911383a25e580e35793c6f5d185e91a6a063d81f1e4c",
+      "synthetic_sha256": "5adee380bd7cb6141fbe8da2bf69058c778f6bf356cd4638c577986d71e7afc8"
+    }
+  ],
+  "m06_source_sha256": {
+    "machine_learning/models/config.py": "aa641ec251e53800bb20810a413d0fae832b2695982f97afbbb5705867d47f21",
+    "machine_learning/models/state.py": "f39e62b5cab6aabc571445981f5b5cc802ad64f85866604b23e610ffe83198b5",
+    "machine_learning/preprocessing/boundaries.py": "b9fbdecabdf5707f8e8570e39107c027985de703674f3193d1665240dea58859",
+    "tests/test_readmission_model_compatibility.py": "5807cb4e5086f6903a75583b616e5b5f901fa3297b0b471dcef66714823acb60",
+    "tests/test_readmission_grouped_access.py": "8880921f8de49757e80f877d959e061ae813dda0f5034366ab397ad90e5d77b6",
+    "tests/test_readmission_logistic_training.py": "b201b3976d67f346f4d699150ed3f255a67119f43b86a0ee0b06eed64ea50631",
+    "tests/test_readmission_serialization.py": "b49430544c01ec025cd9efaedf8554cdfaf72d0db2293d1e23fbb1ee75b2f6b9",
+    "machine_learning/models/logistic.py": "1d9331c6216e846023a1a08d82abbadbe3f5568a8619c3bd865cbd8a1992c279",
+    "machine_learning/models/serialization.py": "27603d3910970cfc34f675c7f852deeb39e37078836f5d9eb4557df2217332a6",
+    "machine_learning/feature_engineering/readmission.py": "4a809f8cc8047967e6ca7bc4a8927e5b6ea3d60a7f94b085e413643c71b41250",
+    "machine_learning/preprocessing/grouping.py": "c7046b8bacd999a4bf54a3f28cc1074f9668a791f8b20e0f5e789ea5e2e46185",
+    "machine_learning/preprocessing/validation.py": "5c5e81939cb705e5819aa867fccc714a10f03467748cffc1d87e898ff37462ab",
+    "machine_learning/preprocessing/eligibility.py": "e1d8dc44c517ee0a2a9b6d5c3bf0807b0a52fddc7f8c040e828c7a8252d0ed2e",
+    "machine_learning/preprocessing/ingestion.py": "66ef7a1fb26f1b52a092459c87ebeb07fb90579f57b76db137603e85d38aff83",
+    "machine_learning/preprocessing/partitioning.py": "377366b1b98d89537eb3df91c1784740a4dc212aeaf21dc0f988235f2c4ebdb0",
+    "tests/test_preprocessing_integration.py": "d7cdf9112c60b5ee5124f3ff321fd917efa48ea9f09842841824712662307445"
+  }
+}

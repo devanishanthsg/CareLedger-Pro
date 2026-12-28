@@ -1,18 +1,22 @@
 """Verified access and training-only fitted state for trusted local operators."""
 import argparse
+from contextlib import contextmanager
 from hashlib import sha256
 import json
 from pathlib import Path
 import time
 from types import MappingProxyType
 
-from . import eligibility, partitioning
+from . import eligibility, grouping, partitioning
 from .ingestion import fingerprints, sources
 from .schemas import SCHEMAS
 from .transformation_state import Binding, BoundaryError, FittedState, Operation, require
 from .validation import read_study
 
 PARTS = ("training", "validation", "testing")
+_INTAKE = ("age", "number_outpatient", "number_emergency", "number_inpatient")
+_DISCHARGE = _INTAKE + ("time_in_hospital", "num_lab_procedures", "num_procedures",
+                        "num_medications", "max_glu_serum", "A1Cresult")
 PINNED = {
     "diabetes": "5645d576436014944c95b9a6a8945bbdc4d6753fbc0b5ddb5826956f6f31ca66",
     "heart": "0fdd849c01877e1cbd9607a91939065457df738860737a826660e1deeed32abd",
@@ -96,8 +100,41 @@ class VerifiedPartitions:
         require(type(inputs) is tuple and inputs and all(type(k) is str for k in inputs))
         require(len(set(inputs)) == len(inputs))
         require(set(inputs) <= {item[0] for item in binding.features})
+        for predictors, label, _ in self._labeled_rows(binding, number, inputs):
+            yield predictors, label
+
+    @contextmanager
+    def grouped_training(self, binding, inputs):
+        """Consume one verified readmission training stream before using any rows."""
+        self._check(binding)
+        require(binding.study == "readmission")
+        require(type(inputs) is tuple and all(type(k) is str for k in inputs))
+        require(inputs in (_INTAKE, _DISCHARGE))
+        require(set(inputs) <= {item[0] for item in binding.features})
+        complete = False
+
+        def consume():
+            nonlocal complete
+            yield from self._labeled_rows(binding, partition_number("training"), inputs, grouped=True)
+            complete = True
+
+        rows = consume()
+        try:
+            yield rows
+            require(complete)
+            self._check(binding)
+        finally:
+            rows.close()
+
+    def _labeled_rows(self, binding, number, inputs, *, grouped=False):
         study = binding.study
+        if grouped:
+            require(study == "readmission" and number == partition_number("training"))
+            require(inputs in (_INTAKE, _DISCHARGE))
         fields = SCHEMAS[study].fields
+        patient = fields.index("patient_nbr") if grouped else None
+        tokens = {}
+        positives = 0
         indices = tuple(fields.index(key) for key in inputs)
         target = fields.index(SCHEMAS[study].target)
         disposition = fields.index(eligibility.DISPOSITION) if study == "readmission" else None
@@ -110,8 +147,17 @@ class VerifiedPartitions:
             if tag:
                 counts[tag - 1] += 1
             if tag == number:
-                yield tuple(row[i] for i in indices), label
+                token = None
+                if grouped:
+                    key = grouping.identifier(row[patient])
+                    token = tokens.setdefault(key, len(tokens))
+                    positives += label
+                yield tuple(row[i] for i in indices), label, token
         require(tuple(counts) == binding.counts)
+        if grouped:
+            expected = json.loads(self._manifest)["studies"][study]["partitions"]["training"]
+            require(len(tokens) == expected["groups"] and positives == expected["positive"])
+            require(counts[0] - positives == expected["negative"])
         self._check(binding)
 
     def _stream(self, binding, number):

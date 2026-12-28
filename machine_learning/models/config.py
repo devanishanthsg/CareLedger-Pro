@@ -41,3 +41,11 @@ class HeartConfig(Config):
         self._validate_common()
         require(type(self.epochs) is int and self.epochs in (10, 50))
         require(self.threshold == 0.5)
+
+
+@dataclass(frozen=True, slots=True)
+class ReadmissionConfig(Config):
+    def __post_init__(self):
+        self._validate_common()
+        require(type(self.epochs) is int and self.epochs == 10)
+        require(self.threshold == 0.5)
