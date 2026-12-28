@@ -1,0 +1,486 @@
+{
+  "manifest_sha256": "a3a783a92fb94e72c8bd1af98f1153cdba263d24767765cfcda15f6cd53ddd0a",
+  "sources": {
+    "diabetes": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+    "heart": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "readmission": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "mapping": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+  },
+  "session_seconds": 851.2397953,
+  "studies": {
+    "diabetes": {
+      "session_seconds": 0.0006157999996503349,
+      "assignment": "5645d576436014944c95b9a6a8945bbdc4d6753fbc0b5ddb5826956f6f31ca66",
+      "training": {
+        "negative": 152645,
+        "positive": 25246
+      },
+      "validation": {
+        "negative": 30529,
+        "positive": 5050
+      },
+      "testing": {
+        "negative": 30529,
+        "positive": 5050
+      },
+      "minimal": {
+        "inputs": [
+          "BMI",
+          "Age"
+        ],
+        "source_count": 2,
+        "outputs": [
+          "diabetes.BMI.L",
+          "diabetes.Age.O.1",
+          "diabetes.Age.O.2",
+          "diabetes.Age.O.3",
+          "diabetes.Age.O.4",
+          "diabetes.Age.O.5",
+          "diabetes.Age.O.6",
+          "diabetes.Age.O.7",
+          "diabetes.Age.O.8",
+          "diabetes.Age.O.9",
+          "diabetes.Age.O.10",
+          "diabetes.Age.O.11",
+          "diabetes.Age.O.12",
+          "diabetes.Age.O.13"
+        ],
+        "dimension": 14,
+        "dtype": "float32",
+        "sha256": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899",
+        "records": {
+          "training": 177891,
+          "validation": 35579,
+          "testing": 35579
+        },
+        "total": 249049,
+        "invalid": 0,
+        "nonfinite": 0,
+        "missing_policy": "reject",
+        "transform_and_count_seconds": 14.06732050046594,
+        "overlap": {
+          "unique": {
+            "training": 830,
+            "validation": 623,
+            "testing": 641
+          },
+          "training_validation": {
+            "shared": 602,
+            "later_hits": 35557,
+            "later_fraction": 0.9993816577194412
+          },
+          "training_testing": {
+            "shared": 618,
+            "later_hits": 35551,
+            "later_fraction": 0.9992130189156525
+          },
+          "validation_testing": {
+            "shared": 540,
+            "later_hits": 35442,
+            "later_fraction": 0.9961494139801569
+          }
+        }
+      },
+      "expanded": {
+        "inputs": [
+          "BMI",
+          "Age",
+          "Sex",
+          "Smoker",
+          "PhysActivity",
+          "Fruits",
+          "Veggies",
+          "HvyAlcoholConsump"
+        ],
+        "source_count": 8,
+        "outputs": [
+          "diabetes.BMI.L",
+          "diabetes.Age.O.1",
+          "diabetes.Age.O.2",
+          "diabetes.Age.O.3",
+          "diabetes.Age.O.4",
+          "diabetes.Age.O.5",
+          "diabetes.Age.O.6",
+          "diabetes.Age.O.7",
+          "diabetes.Age.O.8",
+          "diabetes.Age.O.9",
+          "diabetes.Age.O.10",
+          "diabetes.Age.O.11",
+          "diabetes.Age.O.12",
+          "diabetes.Age.O.13",
+          "diabetes.Sex.B",
+          "diabetes.Smoker.B",
+          "diabetes.PhysActivity.B",
+          "diabetes.Fruits.B",
+          "diabetes.Veggies.B",
+          "diabetes.HvyAlcoholConsump.B"
+        ],
+        "dimension": 20,
+        "dtype": "float32",
+        "sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+        "records": {
+          "training": 177891,
+          "validation": 35579,
+          "testing": 35579
+        },
+        "total": 249049,
+        "invalid": 0,
+        "nonfinite": 0,
+        "missing_policy": "reject",
+        "transform_and_count_seconds": 19.208422599718688,
+        "overlap": {
+          "unique": {
+            "training": 16438,
+            "validation": 9095,
+            "testing": 9120
+          },
+          "training_validation": {
+            "shared": 8140,
+            "later_hits": 34555,
+            "later_fraction": 0.9712189774867197
+          },
+          "training_testing": {
+            "shared": 8199,
+            "later_hits": 34575,
+            "later_fraction": 0.9717811068326822
+          },
+          "validation_testing": {
+            "shared": 6133,
+            "later_hits": 31450,
+            "later_fraction": 0.8839483965260406
+          }
+        }
+      },
+      "total_seconds": 71.84941099999924,
+      "audit_seconds": 71.85173979999854
+    },
+    "heart": {
+      "assignment": "0fdd849c01877e1cbd9607a91939065457df738860737a826660e1deeed32abd",
+      "minimal": {
+        "inputs": [
+          "age",
+          "cp",
+          "trestbps"
+        ],
+        "outputs": [
+          "heart.age.L",
+          "heart.cp.O.1",
+          "heart.cp.O.2",
+          "heart.cp.O.3",
+          "heart.cp.O.4",
+          "heart.trestbps.L"
+        ],
+        "dimension": 6,
+        "dtype": "float32",
+        "sha256": "f5204aefc0c6c75943e2c5d9798df4fcb20e31b64a0f0db7196c8c34be4a834b",
+        "records": {
+          "training": {
+            "negative": 117,
+            "positive": 99,
+            "total": 216
+          },
+          "validation": {
+            "negative": 23,
+            "positive": 20,
+            "total": 43
+          },
+          "testing": {
+            "negative": 24,
+            "positive": 20,
+            "total": 44
+          }
+        },
+        "total": 303,
+        "invalid": 0,
+        "nonfinite": 0,
+        "overlap": {
+          "unique": {
+            "training": 207,
+            "validation": 42,
+            "testing": 44
+          },
+          "training_validation": {
+            "shared": 4,
+            "later_hits": 4,
+            "later_fraction": 0.09302325581395349
+          },
+          "training_testing": {
+            "shared": 7,
+            "later_hits": 7,
+            "later_fraction": 0.1590909090909091
+          },
+          "validation_testing": {
+            "shared": 1,
+            "later_hits": 1,
+            "later_fraction": 0.022727272727272728
+          }
+        },
+        "seconds": 0.4001144000012573
+      },
+      "expanded": {
+        "inputs": [
+          "age",
+          "cp",
+          "trestbps",
+          "sex",
+          "chol",
+          "fbs",
+          "restecg",
+          "thalach",
+          "exang",
+          "oldpeak",
+          "slope"
+        ],
+        "outputs": [
+          "heart.age.L",
+          "heart.cp.O.1",
+          "heart.cp.O.2",
+          "heart.cp.O.3",
+          "heart.cp.O.4",
+          "heart.trestbps.L",
+          "heart.sex.B",
+          "heart.chol.L",
+          "heart.fbs.B",
+          "heart.restecg.O.0",
+          "heart.restecg.O.1",
+          "heart.restecg.O.2",
+          "heart.thalach.L",
+          "heart.exang.B",
+          "heart.oldpeak.I",
+          "heart.slope.O.1",
+          "heart.slope.O.2",
+          "heart.slope.O.3"
+        ],
+        "dimension": 18,
+        "dtype": "float32",
+        "sha256": "9da9c93c594ea14da65bfb34d83d4578ffe40a72afc655fe6b20653db6eec9d7",
+        "records": {
+          "training": {
+            "negative": 117,
+            "positive": 99,
+            "total": 216
+          },
+          "validation": {
+            "negative": 23,
+            "positive": 20,
+            "total": 43
+          },
+          "testing": {
+            "negative": 24,
+            "positive": 20,
+            "total": 44
+          }
+        },
+        "total": 303,
+        "invalid": 0,
+        "nonfinite": 0,
+        "overlap": {
+          "unique": {
+            "training": 216,
+            "validation": 43,
+            "testing": 44
+          },
+          "training_validation": {
+            "shared": 0,
+            "later_hits": 0,
+            "later_fraction": 0.0
+          },
+          "training_testing": {
+            "shared": 0,
+            "later_hits": 0,
+            "later_fraction": 0.0
+          },
+          "validation_testing": {
+            "shared": 0,
+            "later_hits": 0,
+            "later_fraction": 0.0
+          }
+        },
+        "seconds": 0.41537570000036794
+      },
+      "audit_seconds": 0.8165802000003168
+    },
+    "readmission": {
+      "assignment": "74cf0342c949d9ec78611af4f5c475af29d10d2ac9e208e8dd92c8b9af9b7bf5",
+      "eligible": 90702,
+      "excluded": 11064,
+      "patients": 65044,
+      "patient_overlaps": {
+        "training_validation": 0,
+        "training_testing": 0,
+        "validation_testing": 0
+      },
+      "minimal": {
+        "inputs": [
+          "age",
+          "number_outpatient",
+          "number_emergency",
+          "number_inpatient"
+        ],
+        "source_count": 4,
+        "outputs": [
+          "readmission.age.O.[0-10)",
+          "readmission.age.O.[10-20)",
+          "readmission.age.O.[20-30)",
+          "readmission.age.O.[30-40)",
+          "readmission.age.O.[40-50)",
+          "readmission.age.O.[50-60)",
+          "readmission.age.O.[60-70)",
+          "readmission.age.O.[70-80)",
+          "readmission.age.O.[80-90)",
+          "readmission.age.O.[90-100)",
+          "readmission.number_outpatient.L",
+          "readmission.number_emergency.L",
+          "readmission.number_inpatient.L"
+        ],
+        "dimension": 13,
+        "dtype": "float32",
+        "sha256": "9bd1bffd02b3a75f2a32b4abe1b1a3a0c292ddc0b88d71cf72f7bfe4901116d5",
+        "records": {
+          "training": {
+            "negative": 57605,
+            "positive": 7181,
+            "total": 64786,
+            "patients": 46425
+          },
+          "validation": {
+            "negative": 11521,
+            "positive": 1436,
+            "total": 12957,
+            "patients": 9330
+          },
+          "testing": {
+            "negative": 11522,
+            "positive": 1437,
+            "total": 12959,
+            "patients": 9289
+          }
+        },
+        "total": 90702,
+        "invalid": 0,
+        "nonfinite": 0,
+        "missing_policy": "reject",
+        "unknown_policy": "reject",
+        "overlap": {
+          "unique": {
+            "training": 1802,
+            "validation": 770,
+            "testing": 790
+          },
+          "training_validation": {
+            "shared": 597,
+            "later_hits": 12758,
+            "later_fraction": 0.9846415065215713
+          },
+          "training_testing": {
+            "shared": 613,
+            "later_hits": 12759,
+            "later_fraction": 0.9845667103943205
+          },
+          "validation_testing": {
+            "shared": 422,
+            "later_hits": 12495,
+            "later_fraction": 0.9641947681148236
+          }
+        },
+        "seconds": 23.556543499998952
+      },
+      "expanded": {
+        "inputs": [
+          "age",
+          "number_outpatient",
+          "number_emergency",
+          "number_inpatient",
+          "time_in_hospital",
+          "num_lab_procedures",
+          "num_procedures",
+          "num_medications",
+          "max_glu_serum",
+          "A1Cresult"
+        ],
+        "source_count": 10,
+        "outputs": [
+          "readmission.age.O.[0-10)",
+          "readmission.age.O.[10-20)",
+          "readmission.age.O.[20-30)",
+          "readmission.age.O.[30-40)",
+          "readmission.age.O.[40-50)",
+          "readmission.age.O.[50-60)",
+          "readmission.age.O.[60-70)",
+          "readmission.age.O.[70-80)",
+          "readmission.age.O.[80-90)",
+          "readmission.age.O.[90-100)",
+          "readmission.number_outpatient.L",
+          "readmission.number_emergency.L",
+          "readmission.number_inpatient.L",
+          "readmission.time_in_hospital.L",
+          "readmission.num_lab_procedures.L",
+          "readmission.num_procedures.L",
+          "readmission.num_medications.L",
+          "readmission.max_glu_serum.O.None",
+          "readmission.max_glu_serum.O.Norm",
+          "readmission.max_glu_serum.O.>200",
+          "readmission.max_glu_serum.O.>300",
+          "readmission.A1Cresult.O.None",
+          "readmission.A1Cresult.O.Norm",
+          "readmission.A1Cresult.O.>7",
+          "readmission.A1Cresult.O.>8"
+        ],
+        "dimension": 25,
+        "dtype": "float32",
+        "sha256": "e04c68f163682a9f885e9a59aed2c1db0c2fc4a34ebdd1e8712cd7663551d1de",
+        "records": {
+          "training": {
+            "negative": 57605,
+            "positive": 7181,
+            "total": 64786,
+            "patients": 46425
+          },
+          "validation": {
+            "negative": 11521,
+            "positive": 1436,
+            "total": 12957,
+            "patients": 9330
+          },
+          "testing": {
+            "negative": 11522,
+            "positive": 1437,
+            "total": 12959,
+            "patients": 9289
+          }
+        },
+        "total": 90702,
+        "invalid": 0,
+        "nonfinite": 0,
+        "missing_policy": "reject",
+        "unknown_policy": "reject",
+        "overlap": {
+          "unique": {
+            "training": 62128,
+            "validation": 12837,
+            "testing": 12822
+          },
+          "training_validation": {
+            "shared": 900,
+            "later_hits": 946,
+            "later_fraction": 0.07301072779192715
+          },
+          "training_testing": {
+            "shared": 976,
+            "later_hits": 1025,
+            "later_fraction": 0.07909560922910719
+          },
+          "validation_testing": {
+            "shared": 219,
+            "later_hits": 237,
+            "later_fraction": 0.01828844818273015
+          }
+        },
+        "seconds": 27.151434999999765
+      },
+      "audit_seconds": 50.71310730000005
+    }
+  },
+  "total_seconds": 974.6212364000003,
+  "peak_working_set_bytes": 201420800
+}
