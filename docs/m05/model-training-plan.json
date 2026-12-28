@@ -1,0 +1,190 @@
+{
+  "module": "M05",
+  "status": "proposed, pending scientific and peer review",
+  "frozen": {
+    "eligibility": "M02-04.1",
+    "split_seed": 42,
+    "partition": "M02-05.1",
+    "assignment_sha256": "0fdd849c01877e1cbd9607a91939065457df738860737a826660e1deeed32abd",
+    "specifications": [
+      {
+        "id": "heart-minimal-v1",
+        "sha256": "f5204aefc0c6c75943e2c5d9798df4fcb20e31b64a0f0db7196c8c34be4a834b",
+        "inputs": [
+          "age",
+          "cp",
+          "trestbps"
+        ],
+        "outputs": [
+          "heart.age.L",
+          "heart.cp.O.1",
+          "heart.cp.O.2",
+          "heart.cp.O.3",
+          "heart.cp.O.4",
+          "heart.trestbps.L"
+        ],
+        "dimension": 6,
+        "dtype": "float32",
+        "classes": [
+          0,
+          1
+        ],
+        "context": "intake",
+        "parameters": 7,
+        "raw_bytes": 56
+      },
+      {
+        "id": "heart-expanded-v2",
+        "sha256": "9da9c93c594ea14da65bfb34d83d4578ffe40a72afc655fe6b20653db6eec9d7",
+        "inputs": [
+          "age",
+          "cp",
+          "trestbps",
+          "sex",
+          "chol",
+          "fbs",
+          "restecg",
+          "thalach",
+          "exang",
+          "oldpeak",
+          "slope"
+        ],
+        "outputs": [
+          "heart.age.L",
+          "heart.cp.O.1",
+          "heart.cp.O.2",
+          "heart.cp.O.3",
+          "heart.cp.O.4",
+          "heart.trestbps.L",
+          "heart.sex.B",
+          "heart.chol.L",
+          "heart.fbs.B",
+          "heart.restecg.O.0",
+          "heart.restecg.O.1",
+          "heart.restecg.O.2",
+          "heart.thalach.L",
+          "heart.exang.B",
+          "heart.oldpeak.I",
+          "heart.slope.O.1",
+          "heart.slope.O.2",
+          "heart.slope.O.3"
+        ],
+        "dimension": 18,
+        "dtype": "float32",
+        "classes": [
+          0,
+          1
+        ],
+        "context": "later workup, provisional",
+        "parameters": 19,
+        "raw_bytes": 152
+      }
+    ],
+    "source_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "counts": {
+      "training": {
+        "records": 216,
+        "groups": 216,
+        "negative": 117,
+        "positive": 99,
+        "percent": 71.287129,
+        "positive_percent": 45.833333
+      },
+      "validation": {
+        "records": 43,
+        "groups": 43,
+        "negative": 23,
+        "positive": 20,
+        "percent": 14.191419,
+        "positive_percent": 46.511628
+      },
+      "testing": {
+        "records": 44,
+        "groups": 44,
+        "negative": 24,
+        "positive": 20,
+        "percent": 14.521452,
+        "positive_percent": 45.454545
+      }
+    },
+    "base": "de890e3df1e3ef6a71993f15657964f4eee4ccdb",
+    "manifest_sha256": "A3A783A92FB94E72C8BD1AF98F1153CDBA263D24767765CFCDA15F6CD53DDD0A"
+  },
+  "source": "raw/heart-disease/uci-cleveland/processed.cleveland.data",
+  "outcome": {
+    "num_0": 0,
+    "num_1_to_4": 1
+  },
+  "engine": {
+    "estimator": "SGDClassifier",
+    "loss": "log_loss",
+    "penalty": "l2",
+    "learning_rate": "constant",
+    "fit_intercept": true,
+    "initializer": "zeros",
+    "shuffle": false,
+    "external_order": "PCG64 SeedSequence([seed,0,0,epoch])",
+    "average": false,
+    "early_stopping": false,
+    "warm_start": false,
+    "class_weight": null,
+    "threads": 1,
+    "threshold": 0.5,
+    "parameter_dtype": "float64"
+  },
+  "grid": {
+    "eta0": [
+      0.001,
+      0.01
+    ],
+    "alpha": [
+      0.0001,
+      0.001
+    ],
+    "epochs": [
+      10,
+      50
+    ]
+  },
+  "cv": {
+    "partition": "training",
+    "n_splits": 5,
+    "method": "StratifiedKFold",
+    "shuffle": true,
+    "random_state": 314159,
+    "training_seed": 42,
+    "shared_folds": true,
+    "baselines": [
+      "most_frequent",
+      "prior"
+    ],
+    "selection": "per context, maximize unrounded mean fold average precision",
+    "ties": [
+      "epochs ascending",
+      "alpha descending",
+      "eta0 ascending"
+    ]
+  },
+  "confirmation": {
+    "lock_before_validation": true,
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "artifact_seed": 42,
+    "max_reproductions_per_context": 1,
+    "reserved_testing": "M11/M12"
+  },
+  "budget": {
+    "cv_primary": 80,
+    "cv_baselines": 10,
+    "confirmation": 6,
+    "confirmation_baselines": 2,
+    "reproduction_max": 2,
+    "max_fits": 100,
+    "cv_passes": 2400,
+    "max_total_passes": 2800
+  },
+  "executed_heart_fits": 0
+}
