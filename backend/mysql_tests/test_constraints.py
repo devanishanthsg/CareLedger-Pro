@@ -486,10 +486,11 @@ def test_signer_one_pending_sequence(db):
 
 def test_runtime_cannot_delete_test_evidence(runtime, db):
     from app.db.audit import AuthEvent, append_auth_event
-    from app.db.engine import Database, TEST
+    from app.db.audit_release import CLEAN
+    from app.db.engine import Database
 
     schema = db.engine.url.database
-    assert schema in (TEST, "careledger_pro_audit_t2")
+    assert schema == CLEAN
     with db.engine.begin() as seed:
         actor, _, _, number, sites = start(seed)
         item = contribution(seed, actor, number, sites[0])

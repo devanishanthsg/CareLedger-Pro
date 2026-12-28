@@ -1,4 +1,4 @@
-"""Isolated T2 cutover. MySQL DDL commits independently. Quiesce all writers."""
+"""Guarded audit cutover. MySQL DDL commits independently. Quiesce all writers."""
 
 import sqlalchemy as sa
 from alembic import op
@@ -18,9 +18,16 @@ def _isolated():
 
 
 def upgrade():
-    db = _isolated()
-    if op.get_context().config.attributes.get("synthetic_no_prior_ranges") is not True:
-        raise RuntimeError("Unresolved historical checkpoint ranges")
+    from app.db.audit_release import authorize
+
+    db = op.get_bind()
+    attrs = op.get_context().config.attributes
+    if db.exec_driver_sql("SELECT DATABASE()").scalar_one() == "careledger_pro_audit_t2":
+        _isolated()
+        if attrs.get("synthetic_no_prior_ranges") is not True:
+            raise RuntimeError("Unresolved historical checkpoint ranges")
+    else:
+        authorize(db, attrs)
     inspector = sa.inspect(db)
     names = {c["name"] for c in inspector.get_columns("audit_events")}
     if inspector.has_table("audit_ordinal_allocator") or names & {"event_ordinal", "is_legacy"}:

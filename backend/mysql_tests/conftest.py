@@ -6,7 +6,8 @@ import pytest
 from dotenv import dotenv_values
 
 from app.core.config import Settings
-from app.db.engine import Database, DEV, TEST
+from app.db.audit_release import CLEAN
+from app.db.engine import Database
 
 
 def credentials(variable, schema, username):
@@ -19,12 +20,12 @@ def credentials(variable, schema, username):
 
 @pytest.fixture
 def runtime():
-    return credentials("CLP_RUNTIME_ENV", DEV, "clp_runtime")
+    return credentials("CLP_T4_READER_ENV", CLEAN, "clp_t4_reader")
 
 
 @pytest.fixture
 def db():
-    database = Database(credentials("CLP_TEST_ENV", TEST, "clp_test"))
+    database = Database(credentials("CLP_T4_TEST_ENV", CLEAN, "clp_t4_test"))
     try:
         assert database.ready()
         yield database

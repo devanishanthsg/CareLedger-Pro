@@ -6,6 +6,59 @@
 The six historical D12 grant definitions describe the pre-ordinal test.
 No authority to provision operational users, deploy, issue tokens or expose routes.
 
+## T4 release restrictions
+
+The original T2 evidence and its isolated path below remain historical. The
+[release guard](../../backend/app/db/audit_release.py) adds two rehearsal paths.
+It does not enable either existing project database. Ordinary online Alembic
+commands without an injected connection, including stamp, fail before connecting.
+Do not run historical N03 commands on this branch.
+
+| Database | Allowed migration identity | Boundary |
+|---|---|---|
+| careledger_restore_t3_dev | clp_restore_dev | Fresh verified development restore. Independent disposable experiment only. |
+| careledger_pro_audit_t4 | clp_t4_migrate | New empty synthetic experiment. Initialize 0001_n02 on an empty schema first. |
+| careledger_pro_test and its restore | none | Preserve legacy evidence and pending outbox entries. Never dispatch them. |
+| careledger_pro | none authorized | Requires a separate reviewed release with an owner-approved manifest digest. No live digest is pinned. |
+
+Use a verified TLS loopback connection with the exact role-free account and
+server UUID. Confirm exclusive maintenance and no other writers independently.
+Acquire the zero-wait named lock using the release module's LOCK prefix plus
+the exact schema name on that same physical connection. End the lock-acquisition
+transaction. Named locks are cooperative and survive DDL. Release explicitly
+in finally, verify release, then disconnect and check absence independently.
+
+For a scoped upgrade supply Alembic Config attributes connection, release
+(a Manifest), approval (the independently authorized manifest digest) and
+backup (the verified encrypted artifact Path, or None only for the empty
+experiment). Use the exact revision 0002_audit_ordinal. Compare inventory
+against the independently verified baseline. The schema fingerprint removes
+only volatile table AUTO_INCREMENT counters. Retain the original raw DDL
+hashes and compare counters separately during restore verification. Require
+the 0001_n02 stamp, original 234 domain columns, exact table set, InnoDB,
+strict UTC READ COMMITTED, integrity checks, empty audit history, no checkpoint
+intents or ledger transactions, seed zero, separate UUIDv4 stream reference
+and an authorization window of at most one hour. Never reuse the experiment
+identifier. This UUID labels the external manifest and is not a new C22 field.
+Keep each experiment offline and isolated from any shared checkpoint stream.
+
+The operator must verify the restore and sign off on provenance outside the
+application. A digest alone proves neither operator identity nor external
+history. Development additionally requires an explicit owner declaration of
+no external predecessor or reserved positions and a reviewed immutable pin.
+Do not pin when continuity is unresolved. Starting above historical ranges
+requires a different design because the current allocator checks the local tail.
+There is no operational override switch. Fail closed on mixed DDL and
+rehearse recovery by rebuilding only freshly owned disposable environments.
+
+Integration tests now require CLP_T4_TEST_ENV and CLP_T4_READER_ENV scoped
+to the clean schema with clp_t4_test and clp_t4_reader respectively. They
+never fall back to historical environment files. Both run in test mode.
+Use isolated secrets and remove temporary access after testing. Do not keep
+a permanent replacement. The offline nullable C22 check runs from
+backend/audit_tests with `go test c22_test.go` using the standard library.
+It defines a separate test profile and leaves the N09-A decoder unchanged.
+
 ## Inventory and cutover
 
 | Revision | Domain tables | Domain columns | Including alembic_version |

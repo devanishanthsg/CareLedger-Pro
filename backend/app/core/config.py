@@ -27,8 +27,8 @@ class Settings(BaseSettings):
 
     db_host: Literal["127.0.0.1"] = "127.0.0.1"
     db_port: Literal[3306] = 3306
-    db_name: Literal["careledger_pro", "careledger_pro_test"] = "careledger_pro"
-    db_username: Literal["clp_runtime", "clp_test"] = "clp_runtime"
+    db_name: Literal["careledger_pro", "careledger_pro_test", "careledger_pro_audit_t4"] = "careledger_pro"
+    db_username: Literal["clp_runtime", "clp_test", "clp_t4_test", "clp_t4_reader"] = "clp_runtime"
     db_password: SecretStr | None = Field(default=None, repr=False, exclude=True)
 
     @field_validator("db_port", mode="before")
@@ -38,7 +38,10 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def check_database(self) -> Self:
-        if self.db_name == "careledger_pro_test":
+        if self.db_name == "careledger_pro_audit_t4":
+            if self.app_env != "test" or self.db_username not in ("clp_t4_test", "clp_t4_reader"):
+                raise ValueError("Isolated test identity required")
+        elif self.db_name == "careledger_pro_test":
             if self.app_env != "test" or self.db_username != "clp_test":
                 raise ValueError("Disposable database requires test mode and account")
         elif self.db_username != "clp_runtime":

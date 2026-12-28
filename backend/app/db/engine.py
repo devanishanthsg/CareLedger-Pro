@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings
 from app.db import metadata
+from app.db.audit_release import CLEAN
 
 HEAD = "0002_audit_ordinal"
 DEV = "careledger_pro"
@@ -28,7 +29,8 @@ def database_url(settings: Settings) -> URL:
 
 
 def make_engine(url: URL) -> Engine:
-    allowed = {"clp_runtime": {DEV}, "clp_test": {TEST}, "clp_migrate": {DEV, TEST}}
+    allowed = {"clp_runtime": {DEV}, "clp_test": {TEST}, "clp_migrate": {DEV, TEST},
+               "clp_t4_reader": {CLEAN}, "clp_t4_test": {CLEAN}}
     if (url.drivername != "mysql+pymysql" or url.host != "127.0.0.1"
             or url.port != 3306 or url.database not in allowed.get(url.username, set())
             or not url.password or url.query):
@@ -39,12 +41,18 @@ def make_engine(url: URL) -> Engine:
         echo=False, hide_parameters=True,
         connect_args=dict(charset="utf8mb4", collation="utf8mb4_0900_bin",
                           connect_timeout=3, read_timeout=5, write_timeout=5,
-                          local_infile=False),
+                          local_infile=False,
+                          **({"ssl": {"check_hostname": False, "verify_mode": False}}
+                             if url.database == CLEAN else {})),
     )
 
     @event.listens_for(engine, "connect")
     def configure(connection, _):
         with connection.cursor() as cursor:
+            if url.database == CLEAN:
+                cursor.execute("SHOW SESSION STATUS LIKE 'Ssl_cipher'")
+                if not cursor.fetchone()[1]:
+                    raise RuntimeError("Encrypted test connection required")
             cursor.execute("SET SESSION time_zone = '+00:00', innodb_lock_wait_timeout = 2, lock_wait_timeout = 4")
             cursor.execute("SELECT DATABASE(), CURRENT_USER(), @@sql_mode, @@foreign_key_checks, @@unique_checks")
             schema, account, modes, fk, uq = cursor.fetchone()
