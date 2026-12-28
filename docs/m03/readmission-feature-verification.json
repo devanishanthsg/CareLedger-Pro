@@ -1,0 +1,181 @@
+{
+  "assignment": "74cf0342c949d9ec78611af4f5c475af29d10d2ac9e208e8dd92c8b9af9b7bf5",
+  "eligible": 90702,
+  "excluded": 11064,
+  "patients": 65044,
+  "patient_overlaps": {
+    "training_validation": 0,
+    "training_testing": 0,
+    "validation_testing": 0
+  },
+  "minimal": {
+    "inputs": [
+      "age",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient"
+    ],
+    "source_count": 4,
+    "outputs": [
+      "readmission.age.O.[0-10)",
+      "readmission.age.O.[10-20)",
+      "readmission.age.O.[20-30)",
+      "readmission.age.O.[30-40)",
+      "readmission.age.O.[40-50)",
+      "readmission.age.O.[50-60)",
+      "readmission.age.O.[60-70)",
+      "readmission.age.O.[70-80)",
+      "readmission.age.O.[80-90)",
+      "readmission.age.O.[90-100)",
+      "readmission.number_outpatient.L",
+      "readmission.number_emergency.L",
+      "readmission.number_inpatient.L"
+    ],
+    "dimension": 13,
+    "dtype": "float32",
+    "sha256": "9bd1bffd02b3a75f2a32b4abe1b1a3a0c292ddc0b88d71cf72f7bfe4901116d5",
+    "records": {
+      "training": {
+        "negative": 57605,
+        "positive": 7181,
+        "total": 64786,
+        "patients": 46425
+      },
+      "validation": {
+        "negative": 11521,
+        "positive": 1436,
+        "total": 12957,
+        "patients": 9330
+      },
+      "testing": {
+        "negative": 11522,
+        "positive": 1437,
+        "total": 12959,
+        "patients": 9289
+      }
+    },
+    "total": 90702,
+    "invalid": 0,
+    "nonfinite": 0,
+    "missing_policy": "reject",
+    "unknown_policy": "reject",
+    "overlap": {
+      "unique": {
+        "training": 1802,
+        "validation": 770,
+        "testing": 790
+      },
+      "training_validation": {
+        "shared": 597,
+        "later_hits": 12758,
+        "later_fraction": 0.9846415065215713
+      },
+      "training_testing": {
+        "shared": 613,
+        "later_hits": 12759,
+        "later_fraction": 0.9845667103943205
+      },
+      "validation_testing": {
+        "shared": 422,
+        "later_hits": 12495,
+        "later_fraction": 0.9641947681148236
+      }
+    },
+    "seconds": 24.64161140000033
+  },
+  "expanded": {
+    "inputs": [
+      "age",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "max_glu_serum",
+      "A1Cresult"
+    ],
+    "source_count": 10,
+    "outputs": [
+      "readmission.age.O.[0-10)",
+      "readmission.age.O.[10-20)",
+      "readmission.age.O.[20-30)",
+      "readmission.age.O.[30-40)",
+      "readmission.age.O.[40-50)",
+      "readmission.age.O.[50-60)",
+      "readmission.age.O.[60-70)",
+      "readmission.age.O.[70-80)",
+      "readmission.age.O.[80-90)",
+      "readmission.age.O.[90-100)",
+      "readmission.number_outpatient.L",
+      "readmission.number_emergency.L",
+      "readmission.number_inpatient.L",
+      "readmission.time_in_hospital.L",
+      "readmission.num_lab_procedures.L",
+      "readmission.num_procedures.L",
+      "readmission.num_medications.L",
+      "readmission.max_glu_serum.O.None",
+      "readmission.max_glu_serum.O.Norm",
+      "readmission.max_glu_serum.O.>200",
+      "readmission.max_glu_serum.O.>300",
+      "readmission.A1Cresult.O.None",
+      "readmission.A1Cresult.O.Norm",
+      "readmission.A1Cresult.O.>7",
+      "readmission.A1Cresult.O.>8"
+    ],
+    "dimension": 25,
+    "dtype": "float32",
+    "sha256": "e04c68f163682a9f885e9a59aed2c1db0c2fc4a34ebdd1e8712cd7663551d1de",
+    "records": {
+      "training": {
+        "negative": 57605,
+        "positive": 7181,
+        "total": 64786,
+        "patients": 46425
+      },
+      "validation": {
+        "negative": 11521,
+        "positive": 1436,
+        "total": 12957,
+        "patients": 9330
+      },
+      "testing": {
+        "negative": 11522,
+        "positive": 1437,
+        "total": 12959,
+        "patients": 9289
+      }
+    },
+    "total": 90702,
+    "invalid": 0,
+    "nonfinite": 0,
+    "missing_policy": "reject",
+    "unknown_policy": "reject",
+    "overlap": {
+      "unique": {
+        "training": 62128,
+        "validation": 12837,
+        "testing": 12822
+      },
+      "training_validation": {
+        "shared": 900,
+        "later_hits": 946,
+        "later_fraction": 0.07301072779192715
+      },
+      "training_testing": {
+        "shared": 976,
+        "later_hits": 1025,
+        "later_fraction": 0.07909560922910719
+      },
+      "validation_testing": {
+        "shared": 219,
+        "later_hits": 237,
+        "later_fraction": 0.01828844818273015
+      }
+    },
+    "seconds": 29.157757400000264
+  },
+  "session_seconds": 252.32289120000132,
+  "total_seconds": 306.1268619000002
+}
