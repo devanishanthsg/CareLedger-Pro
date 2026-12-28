@@ -1,0 +1,145 @@
+{
+  "session_seconds": 244.64260400000057,
+  "assignment": "5645d576436014944c95b9a6a8945bbdc4d6753fbc0b5ddb5826956f6f31ca66",
+  "training": {
+    "negative": 152645,
+    "positive": 25246
+  },
+  "validation": {
+    "negative": 30529,
+    "positive": 5050
+  },
+  "testing": {
+    "negative": 30529,
+    "positive": 5050
+  },
+  "minimal": {
+    "inputs": [
+      "BMI",
+      "Age"
+    ],
+    "source_count": 2,
+    "outputs": [
+      "diabetes.BMI.L",
+      "diabetes.Age.O.1",
+      "diabetes.Age.O.2",
+      "diabetes.Age.O.3",
+      "diabetes.Age.O.4",
+      "diabetes.Age.O.5",
+      "diabetes.Age.O.6",
+      "diabetes.Age.O.7",
+      "diabetes.Age.O.8",
+      "diabetes.Age.O.9",
+      "diabetes.Age.O.10",
+      "diabetes.Age.O.11",
+      "diabetes.Age.O.12",
+      "diabetes.Age.O.13"
+    ],
+    "dimension": 14,
+    "dtype": "float32",
+    "sha256": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899",
+    "records": {
+      "training": 177891,
+      "validation": 35579,
+      "testing": 35579
+    },
+    "total": 249049,
+    "invalid": 0,
+    "nonfinite": 0,
+    "missing_policy": "reject",
+    "transform_and_count_seconds": 13.181990999722984,
+    "overlap": {
+      "unique": {
+        "training": 830,
+        "validation": 623,
+        "testing": 641
+      },
+      "training_validation": {
+        "shared": 602,
+        "later_hits": 35557,
+        "later_fraction": 0.9993816577194412
+      },
+      "training_testing": {
+        "shared": 618,
+        "later_hits": 35551,
+        "later_fraction": 0.9992130189156525
+      },
+      "validation_testing": {
+        "shared": 540,
+        "later_hits": 35442,
+        "later_fraction": 0.9961494139801569
+      }
+    }
+  },
+  "expanded": {
+    "inputs": [
+      "BMI",
+      "Age",
+      "Sex",
+      "Smoker",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump"
+    ],
+    "source_count": 8,
+    "outputs": [
+      "diabetes.BMI.L",
+      "diabetes.Age.O.1",
+      "diabetes.Age.O.2",
+      "diabetes.Age.O.3",
+      "diabetes.Age.O.4",
+      "diabetes.Age.O.5",
+      "diabetes.Age.O.6",
+      "diabetes.Age.O.7",
+      "diabetes.Age.O.8",
+      "diabetes.Age.O.9",
+      "diabetes.Age.O.10",
+      "diabetes.Age.O.11",
+      "diabetes.Age.O.12",
+      "diabetes.Age.O.13",
+      "diabetes.Sex.B",
+      "diabetes.Smoker.B",
+      "diabetes.PhysActivity.B",
+      "diabetes.Fruits.B",
+      "diabetes.Veggies.B",
+      "diabetes.HvyAlcoholConsump.B"
+    ],
+    "dimension": 20,
+    "dtype": "float32",
+    "sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+    "records": {
+      "training": 177891,
+      "validation": 35579,
+      "testing": 35579
+    },
+    "total": 249049,
+    "invalid": 0,
+    "nonfinite": 0,
+    "missing_policy": "reject",
+    "transform_and_count_seconds": 19.27984849981658,
+    "overlap": {
+      "unique": {
+        "training": 16438,
+        "validation": 9095,
+        "testing": 9120
+      },
+      "training_validation": {
+        "shared": 8140,
+        "later_hits": 34555,
+        "later_fraction": 0.9712189774867197
+      },
+      "training_testing": {
+        "shared": 8199,
+        "later_hits": 34575,
+        "later_fraction": 0.9717811068326822
+      },
+      "validation_testing": {
+        "shared": 6133,
+        "later_hits": 31450,
+        "later_fraction": 0.8839483965260406
+      }
+    }
+  },
+  "total_seconds": 292.1316612999999
+}
