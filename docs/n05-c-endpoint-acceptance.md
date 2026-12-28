@@ -1,6 +1,6 @@
 # N05-C · Threat assessment and endpoint acceptance
 
-**N05-C-N-R1 · future specifications · joint approval pending.** Future work against
+**N05-C-N-R2 · future specifications · joint approval pending.** Future work against
 [C1](n05-c-authentication-contract-proposal.md) and the
 [frontend handoff](n05-c-frontend-handoff.md). No test in this plan was run
 as part of N05-C. IDs identify scenarios, not a target test count.
@@ -121,8 +121,9 @@ observations, owner, decision and outstanding defects.
 
 ## D12 · future privilege tests
 
-**Not run.** Require separate approval of [D12](n05-c-d12-authentication-audit.md)
-and isolated synthetic testing. Never apply development templates to test.
+**Awaiting explicit test authorization.** R2 read-only preflight and offline
+[fixture checks](n05-c-c22-vectors.json) cannot establish live writer access.
+See [D12](n05-c-d12-authentication-audit.md). Never apply development templates to test.
 Use authorized equivalent disposable identities confined to the isolated
 schema. Existing broad test credentials cannot prove narrow rights. One
 case at a time, at most two coordinated worker sessions for interleavings,
@@ -144,6 +145,30 @@ locks and cleanup. Record sanitized outcomes, counts and versions only.
 | P10 | Exercise lock contention, cancellation, failed release and physical disconnect | Only result 1 proceeds. No lock survives a closed session. Require independent absence evidence before retry. |
 | P11 | Rehearse partial provisioning and teardown of disposable identities | Close sessions, verify exact revocations, account removal, no usable remaining secret and no changes to unrelated accounts. |
 | P12 | Repeat on each approved 8.0.44 and 8.4 LTS target | Record independent outcomes, client authentication, lock semantics, index growth, connection counts, RAM and disk. One engine cannot stand in for the other. |
+
+### R2 test boundaries
+
+- An existing ADMIN requires refusal, including if disabled. Never hide,
+  alter or remove it for P09. In that case leave successful first bootstrap
+  for a separately approved empty environment. A rollback-only column
+  exercise cannot prove successful first-admin provisioning.
+- P04–P08 may use a disposable manifest to supply synthetic ordinals for
+  storage tests. No claim of standalone recovery from current database rows.
+  A future revision must prove durable ordinal allocation under rollback,
+  late commit, contention, exhaustion and restoration. Test anti-join
+  coverage of a lower ID committing after a higher ID. Do not submit batches.
+- Reconstruct with public IDs, verify CJ1 bytes, exact domain and digest,
+  project out checkpoint association, and reject X01–X12. Test the
+  bounded failure sink independently after authorization. Confirm stopping
+  at quota and preserving existing evidence across failures and restarts.
+- P05 requires a stable event UUID, expected target and prior and next
+  versions recorded independently in the test manifest. A later increment
+  alone cannot establish success. The scoped writer cannot read historical
+  audit rows. Stop on conflicting or missing evidence. Never replay on an
+  unknown commit. No extra grants to fill that gap.
+- P11 covers only identities, slots and rows from the test manifest. No
+  reset of the test schema or auto-increment sequences. P12 remains
+  engine-specific. No 8.4 compatibility follows from 8.0 behavior.
 
 ## Release sequence
 

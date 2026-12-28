@@ -1,28 +1,26 @@
-# N05-C-N-R1 · D12 decision proposal
+# N05-C-N-R2 · D12 architecture and C22 correction
 
-**HELD · No account, SQL, migration or endpoint authorization.** This design
-supports [D07 and D11](n05-c-authentication-contract-proposal.md). It records
-no new rights. [N03](../database/docs/n03-integration.md#L41-L56) records
-read-only runtime access. No current grants, live schema, connections or
-routines were inspected. Leave the existing runtime, test and migration
-roles untouched. Keep approval of contract semantics, provisioning, future
-test execution and endpoint work separate.
+**Approach A selected by Nishanth for local synthetic research.** The original
+R1 review milestone is accepted. D12 operational execution is held. Test
+identities and grants require separate confirmation of the exact private plan.
+No public routes, account provisioning, schema change or deployment follows.
+See [the contract](n05-c-authentication-contract-proposal.md) and
+[future proof](n05-c-endpoint-acceptance.md#d12--future-privilege-tests).
 
-## Recommendation and trust boundary
+## Decision and trust boundary
 
-Recommend **A for local synthetic development** only if Nishanth accepts
-that the application and offline operator enforce transaction invariants.
-Require [future proof](n05-c-endpoint-acceptance.md#d12--future-privilege-tests)
-on isolated fixtures before enabling either path. Choose B instead if the
-database must reject a dishonest writer's direct DML. Neither choice lets
-MySQL independently authenticate the bearer. There is no approval for either.
+Nishanth accepts that the application and offline operator must enforce
+row selection, positive progression, mandatory evidence and single initial
+administrator creation. A compromised writer remains a risk. No production
+certification or independent database enforcement of these rules is claimed.
+B remains an alternative if that trust boundary changes.
 
 | Question | A · separate column-limited writers | B · restricted procedures |
 |---|---|---|
 | Security and credentials | Two distinct loopback identities. One long-lived secret confined to logout, one short-lived offline bootstrap secret. A stolen writer can act beyond its intended command. | Separate callers with EXECUTE on only the corresponding procedure. Dedicated least-privilege, noninteractive definers hold underlying DML. Never use an admin definer. Caller secrets and forged arguments remain risks. |
 | Scope and audit | Column grants restrict fields across all rows. A direct writer can reset counters, insert invented events, skip the audit or create multiple users. | A fixed procedure can own locking, increments, validation and paired insertion. To resist fabricated events it must derive fields from locked rows and verify encoding. An untrusted supplied digest is insufficient. |
 | Atomicity | One SQLAlchemy unit owns rollback and commit. Application checks affected rows and audit success. | Use a dedicated clean session with one documented transaction owner and exception rollback. Avoid nested transactions and implicit commits. A procedure alone does not ensure atomicity. |
-| Complexity and migration | Reuse mappings, bound projections and service checks. New isolated connection policies and administrative grants, no table or procedure migration. | Version routine creation, security context, dependencies, deployment and reversal. Review creator privileges and implicit grants. Current migration role has no documented routine-management rights. |
+| Complexity and migration | Reuse mappings, bound projections and service checks. New isolated connection policies and administrative grants, no procedure migration. The C22 ordering gap below affects both approaches. | Version routine creation, security context, dependencies, deployment and reversal. Review creator privileges and implicit grants. Current migration role has no documented routine-management rights. |
 | Testability | Stub the guard and errors, then exercise real restricted accounts and rollback. Explicitly demonstrate the direct-write trust gap. | Also test caller denial of raw DML, bad inputs, uncontrolled internal commits, definer changes, restore and routine drift. |
 | Resources | One writer session at a time, indexed reads and one indexed audit insert. No hashing under locks. | Potentially fewer client round trips. Server validation and canonicalization consume database resources. No measurements or automatic efficiency claim. |
 | MySQL 8.0.44 | Candidate InnoDB features exist. Exact column-grant locking, client authentication and negative rights untested. | Verify definer rights, SQL mode, handler rollback and grants on that engine. No routine exists here. |
@@ -34,12 +32,14 @@ and [stored object security](https://dev.mysql.com/doc/refman/8.0/en/stored-obje
 A failed restricted locking test blocks A. Do not add table-wide UPDATE,
 DELETE or LOCK TABLES as a workaround.
 
-## Six proposed grants checked against source
+## Six proposed grants for testing existing columns
 
 The [DDL](../database/schema.sql#L7-L59), [audit DDL](../database/schema.sql#L292-L319),
 [ORM](../backend/app/db/operations.py#L30-L58) and [identity projection](../backend/app/auth/identity.py#L53-L115)
 support these column names. The owner authorization sheet carries exact
-account-management templates. No general object reads or implicit ORM loads.
+account-management templates. These projections test the current schema only.
+They do not provide durable C22 allocation or ordinal persistence. No general
+object reads or implicit ORM loads.
 
 | Reference | Proposed access | Required behavior and residual risk |
 |---|---|---|
@@ -77,7 +77,13 @@ code must enforce scope, order, exact increments, pairing and response timing.
    18446744073709551615. Match user ID, activation, prior credential time and
    both expected versions in the update. Add one to both versions and set UTC
    updated_at. Require exactly one changed row and one matching event.
-2. **Bootstrap.** During exclusive maintenance, screen locally and hash first.
+2. **Bootstrap.** Nishanth is the designated operator. Exclusive maintenance,
+   hidden input twice, matching full NFC normalization, local screening and
+   the existing Argon2id hash must precede any database write. No registration,
+   default or external credential submission. No approved local common or
+   compromised-password list was identified in the reviewed project sources.
+   Context checks alone cannot establish breach screening. Stop operational
+   provisioning until source, coverage, integrity and offline use are verified.
    One dedicated unpooled session must acquire the cooperative server-wide
    lock `careledger_pro.admin_bootstrap.v1` with zero wait and result 1.
    Start the unit. Check for any ADMIN including disabled and any normalized
@@ -107,69 +113,175 @@ code must enforce scope, order, exact increments, pairing and response timing.
    deliberate authorized action. Never compensate by lowering a version,
    erasing an admin or deleting audit history.
 
-## Minimum C22 candidate · unapproved
+## C22 direction and evidence limits
 
-The supplied **G03-N §28** is a design brief. It requests authentication
-success and failure categories, evidence after rollback, retention,
-redaction and checkpoint distinctions. The [registry](../contracts/contract-registry.md#L30)
-does not contain a ratified byte format, codebook or numeric retention term.
-[N02](../database/docs/transactions.md#L118-L120) requires an allowlisted,
-versioned event, digest excluding itself and preserved inputs. The following
-narrow proposal requires owner and C22 review. No N13 implementation.
+The local G03-N planning brief §28 asks for a design. The detailed G03
+§§6.4, 6.8 and 21 were not found in the supplied earlier material or local
+project history. Use the owner's R2 excerpts as proposed requirements.
+N09-A §12 and the [pinned prototype mapping](https://github.com/devanishanthsg/CareLedger-Pro/blob/ba2a992de87d47f9797ccf9ed2c54172757af700/blockchain/docs/protocol-mapping.md#cj1-and-signatures)
+corroborate the labels and encoding direction. Its two ledger schemas exclude
+null. The supplied N09-A rules permit explicitly nullable fields. The
+C22 nullable profile below needs independent agreement and Python/Go vectors.
+No shared ratification, N13 implementation or checkpoint confirmation.
 
-| event_type | outcome_code | reason_code | Actor, site and resource |
-|---|---|---|---|
-| AUTH_LOGOUT_ALL | SUCCESS | USER_REQUEST | Verified ADMIN, HOSPITAL_USER or HOSPITAL_SERVICE and internal user FK. Hospital FK for hospital roles only. USER and affected public user UUID. |
-| AUTH_ADMIN_BOOTSTRAP | SUCCESS | INITIAL_SETUP | SYSTEM and NULL actor and site. USER and new administrator public UUID. |
+| R1 candidate superseded for review | R2 proposal |
+|---|---|
+| Positional array with no event ordinal | Versioned CJ1 evidence object with a durable positive event_ordinal |
+| Plain digest over the array | SHA-256 over UTF-8 label, one zero byte and canonical evidence bytes |
+| Six-digit UTC event text | Exactly three fractional digits and Z. Keep microsecond credential cutoff precision unchanged. |
+| AUTH_LOGOUT_ALL | AUTH_LOGOUT with controlled account scope. AUTH_ADMIN_BOOTSTRAP remains a proposed addition. |
+| Only outcome counters at login | Limited individual success evidence and bounded post-failure policy below |
 
-One row per committed change. Use [N02 types](../backend/app/db/base.py#L17-L61).
-Propose schema_version 1 only after checking registry collisions. Public
-UUIDs are lowercase hyphenated UUIDv4 in text and network-order BINARY(16)
-in SQL. Generate a fresh server request UUID or internal operator correlation
-UUID and a separate unique event UUID. UTC occurred_at uses DATETIME(6).
+Do not reinterpret or overwrite any historical bytes or digests. Preserve
+legacy records separately by provenance. An existing version number alone
+does not prove C22 encoding. Approve version allocation, any migration and
+legacy coverage rules separately before writing operational evidence.
 
-**Candidate exact encoding.** Encode a single fixed-order JSON array as UTF-8
-without BOM, whitespace or trailing newline. Only the defined ASCII labels,
-digits, UUIDs, timestamps and JSON null are allowed. No escaping variants.
-Version is the integer 1. Render UTC as `YYYY-MM-DDTHH:mm:ss.ffffffZ`.
-Use immutable public IDs resolved from locked FK parents, never database
-sequence numbers. Preserve those mappings for the full evidence lifetime.
+## Candidate immutable evidence projection
 
-```text
-[schema_version,public_id,event_type,actor_kind,actor_public_uuid_or_null,hospital_public_uuid_or_null,resource_kind,resource_uuid,outcome_code,reason_code,occurred_at,request_id,metadata]
-```
+Use exactly the first 14 logical keys below, including required nulls.
+Exclude only event_digest and checkpoint_id from the 16-field logical record.
+Validate the full schema before projecting. Reject unknown keys anywhere.
+Generate UUIDv4 in the service. Text is canonical lowercase hyphenated,
+SQL BINARY(16) uses network byte order. No client-supplied authority.
 
-The notation lists positions. Quote strings as JSON. Metadata is the literal
-empty object `{}`, stored as exactly two bytes 7B 7D in metadata_bytes and
-embedded as an object. Reject other keys and representations. No attempted
-username, password, hash, JWT, patient data, private key or raw errors. Link
-operator approval through the correlation UUID in separate protected records.
-Compute SHA-256 using a maintained library over exactly that array and store
-32 raw bytes in event_digest. Exclude id, digest and later checkpoint links.
-Require reviewed golden vectors and reconstruction from retained rows first.
-A local digest is uncheckpointed evidence. Checkpoint membership belongs in
-the existing batch links. Only independently confirmed ledger evidence can
-support a commitment claim.
+| Logical field | [Physical mapping](../database/schema.sql#L292-L343) and constraints |
+|---|---|
+| audit_event_id | audit_events.public_id, unique and stable across reconciliation |
+| audit_schema_version | schema_version, candidate integer 1 for fixtures only pending registry check |
+| event_ordinal | Missing dedicated column. Positive integer through 9007199254740991. Allocation below. |
+| event_type | event_type, exact registry value |
+| actor_type | actor_kind, live ADMIN, HOSPITAL_USER, HOSPITAL_SERVICE or SYSTEM |
+| actor_id | Resolve actor_id FK to users.public_id. JSON null only for SYSTEM. |
+| hospital_id | Resolve hospital_id FK to hospitals.public_id for an authorized hospital role. Null for ADMIN or SYSTEM. |
+| resource_type | resource_kind, USER for the successful state changes |
+| resource_id | resource_uuid, affected public user ID. Resource pair null only on approved unauthenticated failures. |
+| outcome | outcome_code, SUCCESS for committed changes |
+| occurred_at | UTC DATETIME(6). Producer converts an aware instant to UTC and truncates to milliseconds before storage and formatting as YYYY-MM-DDTHH:mm:ss.sssZ. Require zero last three stored digits for new records. Reject imprecise or offset wire text. |
+| request_id | request_id, server UUIDv4 or internal operator correlation UUID. No uniqueness assumption. |
+| reason_code | reason_code, required controlled string in this profile |
+| metadata | metadata_bytes, exact CJ1 object bytes, maximum 1,024 bytes. Embed the object, never a JSON string. |
+| event_digest | event_digest, raw BINARY(32), lowercase 64 hex digits for interchange |
+| checkpoint_id | Null until linked. Resolve audit_checkpoint_entries.audit_id through checkpoint_id to audit_checkpoints.public_id. A link does not prove ledger confirmation. |
 
-**Open audit policy.** Register proposed categories AUTH_LOGIN_SUCCESS,
-AUTH_LOGIN_FAILURE and AUTH_CHANGE_REJECTED separately from these two
-successful changes. No additional durable authentication event has a settled
-write contract. C1 proposes bounded non-identifying counters for login and
-current-user outcomes. Counters cannot satisfy individual failure retention.
-N02 calls for separate controlled evidence after rollback. Do not insert
-failure rows in a failed unit or misclassify uncertain commits. Require an
-explicit decision on covered denials, unverified SYSTEM attribution, separate
-post-rollback sink, limits, outage behavior and retention before release.
-No extra login, rejection or current-user INSERT is included in G1–G6.
+Preserve immutable public ID mappings and controlled event-time role in
+retained evidence. Never substitute a later role. Never expose internal
+sequence IDs, secrets, plaintext, usernames attempted, patient data or
+diagnostic text. Reject historical reconstruction if a mapping is missing.
 
-**Capacity and retention.** Preserve restricted immutable rows and mappings
-through experiment and audit retention per the [dictionary](../database/docs/data-dictionary.md#L297-L317).
-No automatic purge. Numeric duration, final disposal, independent recovery
-access and hard storage allocation remain open. Budget one row per successful
-change plus clustered data, unique public ID and four secondary indexes,
-transaction logs and backup growth. Measure the data and index delta per
-bounded synthetic batch before setting a quota. The two-byte metadata is
-not a row-size estimate. Recheck the 3,000 MB preferred project allocation
-and 1,000 MB disk and RAM reserves. Stop before a reserve breach or if
-mandatory evidence cannot be stored. The 4,000 MB ceiling requires separate
-conditions. No unbounded event-per-attempt sink.
+### Bytes and examples
+
+CJ1 uses strict UTF-8, no BOM, redundant whitespace, trailing newline or
+extra bytes. Sort keys recursively by ascending ASCII bytes. Names match
+`[a-z][a-z0-9_]*`. Printable ASCII values only, standard quote and backslash
+escapes, literal solidus and HTML characters. Reject duplicates before
+binding, unknown fields, coercions, negative zero, leading zeros, fractions
+and exponents. Preserve array order in CJ1 generally. These two events permit
+no arrays. Bound this proposed profile to 4,096 bytes and two object levels.
+Compare received bytes with strict canonical re-encoding. Normalize producer
+inputs only. Reject noncanonical incoming bytes.
+
+- AUTH_LOGOUT · verified actor targets self, SUCCESS, USER_REQUEST,
+  metadata `{"initiator":"SELF","scope":"ACCOUNT"}`. Covers all devices.
+- AUTH_ADMIN_BOOTSTRAP · SYSTEM, actor_id and hospital_id null, new USER,
+  SUCCESS, INITIAL_SETUP, metadata `{}`. Registry addition awaits review.
+- Compute `SHA256(UTF8("CLP/AUDIT/1") || 0x00 || CJ1(evidence))` with a
+  maintained library. Reserve `CLP/AUDIT-BATCH/1` for a separate approved
+  ordered batch document using the same framing. No batch format inferred.
+
+[Exact synthetic bytes and digests](n05-c-c22-vectors.json) include the
+complete preimage in hex. V04–V06 reproduce V01 after producer time conversion,
+metadata sorting and checkpoint projection. Each X case mutates the original
+V01 CJ1 bytes once at the zero-based offset, removes delete_bytes bytes
+and inserts the bytes decoded from insert_hex. Reject before digest delivery.
+
+| Fixture | CJ1 bytes | SHA-256 including the domain prefix |
+|---|---:|---|
+| V01 · hospital logout | 528 | `87667729b5b6b544318c0df7994f5ede85d3e1a03d7491a80f3ae39295c94386` |
+| V02 · SYSTEM bootstrap | 427 | `6a4f19ca5f1c367914fd992cd4f95603b536675709ad0472b2859162cb687057` |
+| V03 · admin logout, null hospital | 486 | `50cf94010127dd39833e733b1a1dc33bfc8a7cb258de7524d8b4da2dbc7eb4f1` |
+
+## Ordering and checkpoint safety · operational blocker
+
+[Current DDL](../database/schema.sql#L292-L343) has an AUTO_INCREMENT
+internal id and a batch-local ordinal_no. Neither supplies the durable
+event_ordinal required **before** hashing and inserting. The six grants
+cannot fill this gap. If transaction A reserves 41, B commits 42 first
+and a worker advances its cursor to 42, A can later commit unseen.
+A rollback can leave a permanent gap. Never rely on MAX(id), wall clock,
+LAST_INSERT_ID after the evidence write or a watermark-only scan.
+See [InnoDB allocation](https://dev.mysql.com/doc/refman/8.0/en/innodb-auto-increment-handling.html).
+
+**Proposed migration, not authorized.** Add a unique durable event_ordinal
+with a positive CJ1-safe range for new evidence and a dedicated transactional
+sequence row. Define the legacy boundary without redigesting earlier rows.
+After actor and resource locks, all producers must acquire the same allocator
+row FOR UPDATE in a reviewed global order, advance by one, compute the bytes,
+insert the ordinal and event, and hold the lock through commit. Rollback
+undoes the allocation. Fail on exhaustion, missing row or allocator drift.
+This serializes the short final section. It needs a new revision, mapping,
+projection, allocator rights and concurrency tests. No such privileges
+are included here. Synthetic vector ordinals are external fixture inputs
+and cannot establish durable database reconstruction.
+
+Future T17 must repeatedly select **all eligible uncovered rows** by indexed
+anti-join, in bounded ascending event_ordinal batches of 1–256, including
+lower ordinals behind any optimization cursor. Recheck membership under
+locks and freeze a unique audit_id with contiguous batch ordinal_no from
+zero. Reconcile legacy gaps explicitly. If global contiguous coverage is
+required, pause at any unexplained gap until allocation or rollback is
+resolved. Advancing the head cannot certify earlier coverage. Reconcile
+ordered membership, count and batch digest independently. Track pending,
+linked and confirmed evidence separately. No checkpoint submission here.
+
+## Bounded evidence policy · proposed
+
+No operational evidence writer is authorized. A required change and its
+event must commit together. On known failure roll back first. A successful
+rollback cannot also preserve an insert inside the failed unit. Uncertain
+commit is its own state, never a definitive rejection.
+
+| Outcome | Candidate evidence and behavior |
+|---|---|
+| Successful login | One AUTH_LOGIN_SUCCEEDED, SUCCESS, VERIFIED, verified actor and site, USER self, empty metadata. Separate bounded transaction before releasing the token. If mandatory evidence cannot commit, discard token and return generic 503. The event records verified issuance, never confirmed client receipt. |
+| Wrong, unknown, disabled or changed identity | Generic 400 as D08. AUTH_LOGIN_FAILED, FAILURE, INVALID_CREDENTIALS, SYSTEM, null actor, site and resource pair. No per-name records. Use the bounded rule below. |
+| Throttled login | 429 with Retry-After. Count RATE_LIMITED in memory only. No durable row per rejected request or lookup. |
+| Rejected protected operation | Preserve the existing 400 or challenged 401. After rollback, candidate AUTH_OPERATION_REJECTED, FAILURE, REQUEST_REJECTED, SYSTEM with null identity and resource pair. Same bounded rule. Authenticated permission denial remains N06. |
+| Database or capacity unavailable | Increment DB_UNAVAILABLE or CAPACITY_LIMIT locally, suppress recursion. Deny mandatory work safely with 503. No claim of durable capture during outage. |
+
+For each of the two sampled failure classes, retain only the first eligible
+individual event per UTC minute, with its actual correlation and empty
+metadata. Propose at most one nonwaiting write attempt per class per minute,
+one short transaction, no queue or retries. Use monotonic cooldown plus UTC
+minute guard. On restart suppress that partial minute. Count suppressed,
+lost, rate-limited and unavailable outcomes in fixed saturating uint32
+counters for the current and previous minute, then discard those counters.
+No source, identity, body, error detail or per-attempt history survives
+that aggregation. Preserve generic replies. Test that the bounded recording
+path does not reveal account existence. This is incomplete individual
+coverage by design. Require separate approval for this loss policy,
+additional event codes, one isolated evidence writer and allocation access.
+Never expand logout rights for login or rejection evidence.
+
+## Retention and capacity
+
+Nishanth requires committed research evidence throughout development,
+experimentation and evaluation. No automatic purge, overwrite, archival or
+deletion. Require separate authorization for future disposal or archival.
+Production retention remains deferred. Synthetic disposable fixtures are
+separately controlled and never authorize removal of retained evidence.
+
+Propose a configurable **32,000,000-byte** local ceiling, warning at 24,000,000
+and reserving the last 4,000,000 for mandatory revocation and operator
+evidence. This is about 1.07% of the preferred project allocation. Count
+the whole shared audit table and indexes conservatively if attribution
+is unavailable. Include the allocator and mapping overhead. Measure
+data and index growth on isolated controlled samples, including page slack.
+Reserve transaction and backup headroom independently. Metadata statistics
+can lag. Require a safe measured reservation under serialization before
+writes. Block if usage is uncertain, capacity is exhausted or the 1,000 MB
+RAM or disk reserve would be breached. At 28 MB suspend sampled durable
+writes and new mandatory login issuance. At the ceiling stop any operation
+requiring unrecordable evidence. Local clearing never confirms global logout.
+Keep the project under 3,000 MB unless separately approved. No automatic
+extension to 4,000 MB. Reassess the quota after real allocation measurements.

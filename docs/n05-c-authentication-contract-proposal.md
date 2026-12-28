@@ -1,6 +1,6 @@
 # N05-C · Authentication contract proposal
 
-**C1 with N05-C-N-R1 owner decisions · joint approval pending.** Review against
+**C1 with R1 owner decisions and the R2 audit correction · joint approval pending.** Review against
 [develop 40177aa](https://github.com/devanishanthsg/CareLedger-Pro/tree/40177aaa2e34bfd990e3da976b5aa333746462b8).
 See the [owner register](n05-c-frontend-handoff.md) for conditions. The three
 operations below are absent from the application. No account, grant, migration,
@@ -122,7 +122,7 @@ state before issue. Unknown, disabled, missing or invalid membership and
 malformed verifier take the dummy path. Match the current cost and avoid
 short-circuiting based on account existence. Compare account, version,
 credential and site snapshots. A mismatch denies this attempt. No transaction
-spans hashing. No last-login or rehash write. Each successful exchange can
+spans hashing. No last-login or rehash write. D12 separately addresses evidence. Each successful exchange can
 issue a new token. Do not retry transparently or cache login responses.
 
 ### M · Verify current identity
@@ -332,11 +332,11 @@ and require tests before choosing thresholds. No external limiter required.
 
 [Sanitized N03 privilege table](../database/docs/n03-integration.md#L49-L56)
 and [integration evidence](n05-b-integration.md) document SELECT-only runtime,
-and SELECT, INSERT and UPDATE in the isolated test schema. Current grants
-**NOT VERIFIED** in C1. No database authentication requested. Read R below
+and SELECT, INSERT and UPDATE in the isolated test schema. The R2 inspection
+was read-only. Live evidence stays outside Git. Read R below
 means documented runtime SELECT. Test grants confer no runtime authority.
 Use [N02 tables](../database/schema.sql), [identity mapping](../backend/app/db/identity.py)
-and [revision 0001_n02](../backend/alembic/versions/0001_n02.py). No migration proposed.
+and [revision 0001_n02](../backend/alembic/versions/0001_n02.py). D12 identifies a proposed ordering migration. None is authorized.
 
 | Operation and tables | Reads and purpose | Writes and minimum privilege | Evidence, additional access and status |
 |---|---|---|---|
@@ -352,16 +352,15 @@ and [revision 0001_n02](../backend/alembic/versions/0001_n02.py). No migration p
 revocation writer or constrained reviewed procedure over general table UPDATE.
 Verify exact column privileges, locking reads and negative permissions on the
 target engine before enabling O. See [MySQL locking reads](https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html).
-Never substitute test, migration or DBA credentials. C1 proposes no durable
-L/M writes and bounded non-identifying outcome counters. If C22 requires
-durable login events, reapprove INSERT, capacity and failure policy before
-exposure. Require event schema, digest, actor, request UUID, UTC time, outcome,
+Never substitute test, migration or DBA credentials. R2 proposes a separate
+login evidence transaction before releasing the token. Current-user reads
+remain read-only. No additional evidence or allocation rights are approved.
+Review [D12](n05-c-d12-authentication-audit.md) before exposure. Require event schema, digest, actor, request UUID, UTC time, outcome,
 minimal reason and retention agreement with N13. No token, password, verifier,
 attempted username or patient information. O uses a verified actor. Bootstrap
 uses SYSTEM with null actor_id. Mandatory event failure rolls back the change.
 
-**PROPOSED bootstrap, separate authorization.** Nishanth or a designated
-operator runs a single-use local command during exclusive maintenance with
+**D11 · architecture approved, execution withheld.** Nishanth alone runs a single-use local command during exclusive maintenance with
 other writers quiesced. Require the intended environment and schema, normalized
 login, operator change reference and hidden password entry twice. Require
 approved password screening, no known/common or context-derived choice.
@@ -377,7 +376,8 @@ zero wait, fail closed if unavailable. Confirm exclusive provisioning and
 lock semantics independently. In one transaction recheck for any ADMIN
 including disabled, or a colliding normalized name. Refuse duplicates and
 never overwrite or reset. Generate UUIDv4, set ADMIN, active, both versions
-1 and UTC microsecond timestamps. No membership. Insert audit atomically.
+1 and UTC microsecond account timestamps. No membership. Insert millisecond
+C22 audit evidence atomically.
 On error roll back, release the lock in finally and close the dedicated
 connection. After uncertain commit inspect state and audit through an
 authorized operator before retry. Repeat observes existing state and refuses

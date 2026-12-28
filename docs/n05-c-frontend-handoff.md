@@ -1,6 +1,6 @@
 # N05-C · Frontend review and joint decision register
 
-**C1 · N05-C-N-R1 owner decisions recorded · joint approval pending.**
+**C1 · R1 owner decisions with the R2 D11 and D12 update · joint approval pending.**
 [Wire contract](n05-c-authentication-contract-proposal.md) · [Future checks](n05-c-endpoint-acceptance.md).
 Nishanth owns backend behavior. Monish owns React and hospital-local ML.
 No implementation or partner sign-off follows from this handoff.
@@ -95,7 +95,8 @@ decisions in N05-C-N-R1 on 2026-12-28 against C1
 approval with the listed conditions. No row is jointly approved. Independent
 human review remains deferred. Record Monish's actual decision, reviewed
 revision, evidence, date and conditions before [adoption](../contracts/README.md).
-New D12 details remain proposals. No operational or implementation permission.
+Nishanth accepted the R1 review in N05-C-N-R2 and selected Approach A
+for local synthetic development. This does not approve live writes or routes.
 
 | ID | Topic | Nishanth | Scope and remaining conditions | Monish |
 |---|---|---|---|---|
@@ -109,26 +110,39 @@ New D12 details remain proposals. No operational or implementation permission.
 | D08 | C02 errors | Approved | Generic 400 on rejected login. Challenged 401 for missing, malformed, expired or revoked credentials. Authenticated denial 403. Confirm framing distinction below. | Pending |
 | D09 | Login admission | Provisional | One process, burst 30/10/5 and refill 2/6/180 seconds respectively. Bounded maps and usability tests required. | Pending |
 | D10 | Work limits | Conditional | One admitted login and one 64 MiB, three-pass, single-lane hash. Zero waiters. Hold both reservations through cancellation until work ends. | Pending |
-| D11 | First administrator | Conditional | Local exclusive bootstrap. Screen privately, audit atomically and verify temporary access removal. Operator and privileges undecided. | Pending |
-| D12 | Database and audit | Held | [Design review](n05-c-d12-authentication-audit.md) only. No accounts, grants, writes or audit format approved. | Pending |
+| D11 | First administrator | Conditional | Local exclusive bootstrap. Screen privately, audit atomically and verify temporary access removal. Nishanth is the operator. Screening source, privileges and execution pending. | Pending |
+| D12 | Database and audit | A selected, execution held | [C22 correction](n05-c-d12-authentication-audit.md) proposed. Test operations require confirmation. No operational accounts, grants or migration authorized. | Pending |
 | D13 | CORS | Conditional | Explicit origins only. Policy approved. Actual browser origin, minimal methods and headers require confirmation. No cookies. | Pending |
 | D14 | Live client | Conditional | Strict validation, mandatory M, isolated demo, cancellation, error and expiry transitions, no automatic mutation retries. F1–F5 pending. | Pending |
 | D15 | Cross-laptop access | Architecture approved | Private HTTPS to FastAPI only. Deployment deferred, including certificates, routing, binds and firewall. | Pending |
 
 **REQUIRES NISHANTH APPROVAL** for backend scope, key management, bootstrap
-operator and separate privilege authorization. **REQUIRES MONISH APPROVAL**
+execution and separate privileges. **REQUIRES MONISH APPROVAL**
 for frontend assumptions, development origin and usability. Both must also
 approve shared behavior. D15 can agree to defer deployment without enabling it.
+
+## R2 frontend scope
+
+The proposed audit encoding has no extra browser fields. If mandatory
+login evidence cannot be saved, the existing generic 503 applies. Discard
+the failed attempt, with no navigation or automatic retry. Only a committed
+204 confirms all-device logout. Reuse prior evidence where available.
+Confirm only outstanding items for the actual origin, login and current-user
+parsing, all-device label, memory-only storage, reload and tab rules, errors,
+throttling usability and live/demo separation. No private SQL review required.
 
 ## Copy-paste prompt for Monish
 
 ```text
-CareLedger-Pro N05-C-N-R1 · C1 review for Monish
+CareLedger-Pro N05-C-N-R2 · targeted C1 follow-up for Monish
 Review baseline 3dea73ef933d3078a85ce9bbe4cf1039a8cedfed plus the owner
 decisions below. You need no local proposal branch or private files.
 Nishanth approved D02, D05, D06 and D08. D01, D03, D04, D07, D10, D11,
 D13 and D14 carry conditions. D09 is provisional for one local process.
-D12 is held. D15 architecture is approved with deployment deferred.
+D12 architecture selected for local research. Execution remains held.
+No new browser fields. Treat required audit failure as the existing generic
+503. No session on failed login and no global logout claim without 204.
+D15 architecture is approved with deployment deferred.
 Every row awaits your actual review. No joint approval exists.
 
 I am Monish, responsible for React and hospital-local ML. Perform a read-only
@@ -150,7 +164,9 @@ Inspect LoginPage, DemoWorkspaceContext, DemoRouteGuard, AppRoutes, routeConfig,
 DashboardTopbar, error views, Vite config, environment conventions, adapters
 and integration docs. Identify actual persistence, storage, exit, guards, client
 and session behavior. Keep the demo visibly separate. No mock fallback on
-live failure. Review each decision D01–D15.
+live failure. Reuse any review already returned. Confirm outstanding origin,
+login and /me parsing, all-device label, memory storage, reload, errors,
+throttling usability and demo separation only.
 
 D01 POST /api/v1/auth/login, no bearer, strict UTF-8 application/json
 {"username":"hospital_demo","password":"<synthetic-input-only>"}
@@ -221,7 +237,7 @@ approved origins and addresses. Only authenticated, authorized FastAPI access. N
 Raw data stays local. No networking changes. No DB or credential review.
 
 Return one recommendation from APPROVED, APPROVED WITH CONDITIONS, CHANGES REQUIRED
-or BLOCKED. Supply a row for D01–D15 with evidence and decision. For each
+or BLOCKED. Cite existing decisions and cover open frontend items only. For each
 disagreement state the exact proposed requirement, existing frontend behavior,
 compatibility problem, suggested correction, reason and affected files with
 line references. Include actual origin evidence, missing sources, acceptance
