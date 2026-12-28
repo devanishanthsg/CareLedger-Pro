@@ -1,0 +1,132 @@
+{
+  "synthetic": true,
+  "version": 1,
+  "seed": 7101,
+  "cases": [
+    {
+      "scenario": "iid-proxy",
+      "accepted": true,
+      "sha256": "68bfc1c2b2c554066538d7de2c91e10694f53b3d06a1cd10ac7c6bd063b98b8e",
+      "sites": [
+        {
+          "site": "sim-a",
+          "groups": 100,
+          "observations": 399,
+          "negative": 199,
+          "positive": 200,
+          "share": "133/400",
+          "prevalence": "200/399",
+          "share_gap": "1/1200",
+          "prevalence_gap": "1/798"
+        },
+        {
+          "site": "sim-b",
+          "groups": 100,
+          "observations": 401,
+          "negative": 200,
+          "positive": 201,
+          "share": "401/1200",
+          "prevalence": "201/401",
+          "share_gap": "1/1200",
+          "prevalence_gap": "1/802"
+        },
+        {
+          "site": "sim-c",
+          "groups": 100,
+          "observations": 400,
+          "negative": 201,
+          "positive": 199,
+          "share": "1/3",
+          "prevalence": "199/400",
+          "share_gap": "0",
+          "prevalence_gap": "1/400"
+        }
+      ]
+    },
+    {
+      "scenario": "quantity-skew",
+      "accepted": true,
+      "sha256": "9b75de51ad93ced1316493a14abb386006bb293e35d2a16ff1548998a730c285",
+      "sites": [
+        {
+          "site": "sim-a",
+          "groups": 150,
+          "observations": 600,
+          "negative": 300,
+          "positive": 300,
+          "share": "1/2",
+          "prevalence": "1/2",
+          "share_gap": "0",
+          "prevalence_gap": "0"
+        },
+        {
+          "site": "sim-b",
+          "groups": 90,
+          "observations": 360,
+          "negative": 180,
+          "positive": 180,
+          "share": "3/10",
+          "prevalence": "1/2",
+          "share_gap": "0",
+          "prevalence_gap": "0"
+        },
+        {
+          "site": "sim-c",
+          "groups": 60,
+          "observations": 240,
+          "negative": 120,
+          "positive": 120,
+          "share": "1/5",
+          "prevalence": "1/2",
+          "share_gap": "0",
+          "prevalence_gap": "0"
+        }
+      ]
+    }
+  ],
+  "scale": {
+    "scenario": "quantity-skew",
+    "accepted": true,
+    "groups": 30000,
+    "observations": 90000,
+    "wall_seconds": 1.0950981999994838,
+    "cpu_seconds": 1.09375,
+    "peak_process_working_set_bytes": 38948864,
+    "sites": [
+      {
+        "site": "sim-a",
+        "groups": 15000,
+        "observations": 45000,
+        "negative": 30000,
+        "positive": 15000,
+        "share": "1/2",
+        "prevalence": "1/3",
+        "share_gap": "0",
+        "prevalence_gap": "0"
+      },
+      {
+        "site": "sim-b",
+        "groups": 9000,
+        "observations": 27000,
+        "negative": 18000,
+        "positive": 9000,
+        "share": "3/10",
+        "prevalence": "1/3",
+        "share_gap": "0",
+        "prevalence_gap": "0"
+      },
+      {
+        "site": "sim-c",
+        "groups": 6000,
+        "observations": 18000,
+        "negative": 12000,
+        "positive": 6000,
+        "share": "1/5",
+        "prevalence": "1/3",
+        "share_gap": "0",
+        "prevalence_gap": "0"
+      }
+    ],
+    "sha256": "cf64c75125832b0407cc9aa0660d98ce8218e7d311424f97126becac4b821fc4"
+  }
+}

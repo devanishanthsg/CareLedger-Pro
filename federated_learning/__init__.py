@@ -1,0 +1,1 @@
+"""Internal hospital simulation primitives."""
