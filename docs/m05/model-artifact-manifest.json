@@ -1,0 +1,292 @@
+{
+  "dataset": "UCI Cleveland Heart Disease",
+  "frozen": {
+    "eligibility": "M02-04.1",
+    "split_seed": 42,
+    "partition": "M02-05.1",
+    "assignment_sha256": "0fdd849c01877e1cbd9607a91939065457df738860737a826660e1deeed32abd",
+    "specifications": [
+      {
+        "id": "heart-minimal-v1",
+        "sha256": "f5204aefc0c6c75943e2c5d9798df4fcb20e31b64a0f0db7196c8c34be4a834b",
+        "inputs": [
+          "age",
+          "cp",
+          "trestbps"
+        ],
+        "outputs": [
+          "heart.age.L",
+          "heart.cp.O.1",
+          "heart.cp.O.2",
+          "heart.cp.O.3",
+          "heart.cp.O.4",
+          "heart.trestbps.L"
+        ],
+        "dimension": 6,
+        "dtype": "float32",
+        "classes": [
+          0,
+          1
+        ],
+        "context": "intake",
+        "parameters": 7,
+        "raw_bytes": 56
+      },
+      {
+        "id": "heart-expanded-v2",
+        "sha256": "9da9c93c594ea14da65bfb34d83d4578ffe40a72afc655fe6b20653db6eec9d7",
+        "inputs": [
+          "age",
+          "cp",
+          "trestbps",
+          "sex",
+          "chol",
+          "fbs",
+          "restecg",
+          "thalach",
+          "exang",
+          "oldpeak",
+          "slope"
+        ],
+        "outputs": [
+          "heart.age.L",
+          "heart.cp.O.1",
+          "heart.cp.O.2",
+          "heart.cp.O.3",
+          "heart.cp.O.4",
+          "heart.trestbps.L",
+          "heart.sex.B",
+          "heart.chol.L",
+          "heart.fbs.B",
+          "heart.restecg.O.0",
+          "heart.restecg.O.1",
+          "heart.restecg.O.2",
+          "heart.thalach.L",
+          "heart.exang.B",
+          "heart.oldpeak.I",
+          "heart.slope.O.1",
+          "heart.slope.O.2",
+          "heart.slope.O.3"
+        ],
+        "dimension": 18,
+        "dtype": "float32",
+        "classes": [
+          0,
+          1
+        ],
+        "context": "later workup, provisional",
+        "parameters": 19,
+        "raw_bytes": 152
+      }
+    ],
+    "source_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "counts": {
+      "training": {
+        "records": 216,
+        "groups": 216,
+        "negative": 117,
+        "positive": 99,
+        "percent": 71.287129,
+        "positive_percent": 45.833333
+      },
+      "validation": {
+        "records": 43,
+        "groups": 43,
+        "negative": 23,
+        "positive": 20,
+        "percent": 14.191419,
+        "positive_percent": 46.511628
+      },
+      "testing": {
+        "records": 44,
+        "groups": 44,
+        "negative": 24,
+        "positive": 20,
+        "percent": 14.521452,
+        "positive_percent": 45.454545
+      }
+    },
+    "base": "de890e3df1e3ef6a71993f15657964f4eee4ccdb",
+    "manifest_sha256": "A3A783A92FB94E72C8BD1AF98F1153CDBA263D24767765CFCDA15F6CD53DDD0A"
+  },
+  "base": "afdb0a7bd10d52396814c2d10b3938adb347744c",
+  "lock_sha256": "9138b2fe936150a015804dcfd304e86cf7dcbbdf440b80c7fdf11e6b467de45d",
+  "cv_sha256": "737a39658fbb6b07ec61e3e0b94fa9a00195f6e15f44307ac584281bde5d0f7d",
+  "grid": "C08",
+  "config": {
+    "seed": 42,
+    "epochs": 50,
+    "eta0": 0.01,
+    "alpha": 0.001,
+    "threshold": 0.5
+  },
+  "settings": {
+    "loss": "log_loss",
+    "penalty": "l2",
+    "learning_rate": "constant",
+    "eta0": 0.01,
+    "alpha": 0.001,
+    "fit_intercept": true,
+    "average": false,
+    "warm_start": false,
+    "early_stopping": false,
+    "shuffle": false,
+    "class_weight": null,
+    "n_jobs": 1,
+    "random_state": 42,
+    "max_iter": 1,
+    "tol": null
+  },
+  "artifact_seed": 42,
+  "schema_revision": 1,
+  "synthetic": "np.eye(3, dimension, dtype=float32), SHA-256 of C-order little-endian float64 probability pairs",
+  "environment": {
+    "python": "3.14.6",
+    "sklearn": "1.8.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3"
+  },
+  "source_sha256": {
+    "machine_learning/experiments/heart_selection.py": "97b3efc0aa6bed0bf1513f35fced33b26148ef5191d65fa85dc73ccf6976aca2",
+    "machine_learning/models/config.py": "3b23c98f46c39d9fa3187334ef26e30dff964d0f071506e6863cc52ab7d49bba",
+    "machine_learning/models/state.py": "82f09512b36669bee841dfb4523532aaf6cdcdf9b9e9bdf2b7fbf8bca74f4543",
+    "machine_learning/models/logistic.py": "1d9331c6216e846023a1a08d82abbadbe3f5568a8619c3bd865cbd8a1992c279",
+    "machine_learning/evaluation/binary_metrics.py": "d0adce416176d542250b1d5a3ec4d8e6740623cd6851e98c7615f9fc38f88c9c",
+    "machine_learning/feature_engineering/heart.py": "6fc81b0439593315d2de1d59edb50c80a6666d05bde0994a90b05ce0278814f0",
+    "machine_learning/feature_engineering/transformations.py": "68dd34ca711b72a4307941b953626f7abad96b6e3f51bad13cda18429522b4aa",
+    "machine_learning/feature_engineering/compatibility.py": "c4b8fe859d4a62915c4305fa3c33e3d3e2d3d95b9bc1ed019c65fc3a01bb8dfe",
+    "machine_learning/preprocessing/boundaries.py": "08efb514602d6cc988cb2b58ef080e97cae22e26627c56028765b34d76c49713",
+    "machine_learning/preprocessing/eligibility.py": "e1d8dc44c517ee0a2a9b6d5c3bf0807b0a52fddc7f8c040e828c7a8252d0ed2e",
+    "machine_learning/preprocessing/partitioning.py": "377366b1b98d89537eb3df91c1784740a4dc212aeaf21dc0f988235f2c4ebdb0",
+    "docs/m05/model-training-plan.json": "74e261d4a0922f8aec01430ff1fbd6410c238be2f2d71f9c76ac92fbde64efa6",
+    "docs/m03/feature-registry.json": "90ae301a67ac0629318377ba37f8d18c34ffff2c1a43a9f27e6ca716978016e7",
+    "machine_learning/experiments/heart_artifact.py": "bf15ac794e1cb5af66510d6c2f1c035993dd0f075b3fa531034aefacc36a92ef",
+    "machine_learning/models/serialization.py": "27603d3910970cfc34f675c7f852deeb39e37078836f5d9eb4557df2217332a6",
+    "tests/test_heart_artifact.py": "5483dc73f24c5fa4d5bf8ceb65304ed997dc7acc61041428825557d0e3177767"
+  },
+  "artifacts": [
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "heart",
+        "feature_id": "heart-minimal-v1",
+        "feature_revision": "1",
+        "feature_sha256": "f5204aefc0c6c75943e2c5d9798df4fcb20e31b64a0f0db7196c8c34be4a834b",
+        "dimension": 6,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "path": "artifacts/heart-disease/minimal-v1/configuration-c08-seed42.model.json",
+      "bytes": 524,
+      "sha256": "29cb5796bb41e4b24e25d9a27ef5a0a0b7688c85e1bfa198f52e558238527510",
+      "synthetic_sha256": "43277a252e2a632c97264e3b348e3453699b8670a172d630a04023dee9573ff3",
+      "shapes": [
+        [
+          1,
+          6
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 56,
+      "validation": {
+        "accuracy": 0.7441860465116279,
+        "precision": 0.7368421052631579,
+        "recall": 0.7,
+        "specificity": 0.782608695652174,
+        "f1": 0.717948717948718,
+        "brier": 0.19767609831888078,
+        "balanced_accuracy": 0.741304347826087,
+        "roc_auc": 0.7391304347826086,
+        "average_precision": 0.6678433532742943,
+        "trapezoidal_pr_auc": 0.6358962180626155
+      },
+      "confusion": [
+        [
+          18,
+          5
+        ],
+        [
+          6,
+          14
+        ]
+      ]
+    },
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "heart",
+        "feature_id": "heart-expanded-v2",
+        "feature_revision": "2",
+        "feature_sha256": "9da9c93c594ea14da65bfb34d83d4578ffe40a72afc655fe6b20653db6eec9d7",
+        "dimension": 18,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "path": "artifacts/heart-disease/expanded-v2/configuration-c08-seed42.model.json",
+      "bytes": 754,
+      "sha256": "ca41c43bcfdca0fbc27c911383a25e580e35793c6f5d185e91a6a063d81f1e4c",
+      "synthetic_sha256": "5adee380bd7cb6141fbe8da2bf69058c778f6bf356cd4638c577986d71e7afc8",
+      "shapes": [
+        [
+          1,
+          18
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 152,
+      "validation": {
+        "accuracy": 0.813953488372093,
+        "precision": 0.9285714285714286,
+        "recall": 0.65,
+        "specificity": 0.9565217391304348,
+        "f1": 0.7647058823529411,
+        "brier": 0.14169797822285332,
+        "balanced_accuracy": 0.8032608695652175,
+        "roc_auc": 0.8608695652173913,
+        "average_precision": 0.8776054714868009,
+        "trapezoidal_pr_auc": 0.8746521106552754
+      },
+      "confusion": [
+        [
+          22,
+          1
+        ],
+        [
+          7,
+          13
+        ]
+      ]
+    }
+  ],
+  "reproduction": [
+    {
+      "context": "heart-minimal-v1",
+      "fit_seconds": 0.1274279999997816,
+      "replica_sha256": "29cb5796bb41e4b24e25d9a27ef5a0a0b7688c85e1bfa198f52e558238527510",
+      "identical_parameters": true,
+      "identical_bytes": true,
+      "synthetic_match": true
+    },
+    {
+      "context": "heart-expanded-v2",
+      "fit_seconds": 0.14746509999895352,
+      "replica_sha256": "ca41c43bcfdca0fbc27c911383a25e580e35793c6f5d185e91a6a063d81f1e4c",
+      "identical_parameters": true,
+      "identical_bytes": true,
+      "synthetic_match": true
+    }
+  ],
+  "status": "research only, scientific review pending"
+}

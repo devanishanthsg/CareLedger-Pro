@@ -1,0 +1,35 @@
+{
+  "reproductions": [
+    {
+      "context": "heart-minimal-v1",
+      "fit_seconds": 0.1274279999997816,
+      "replica_sha256": "29cb5796bb41e4b24e25d9a27ef5a0a0b7688c85e1bfa198f52e558238527510",
+      "identical_parameters": true,
+      "identical_bytes": true,
+      "synthetic_match": true
+    },
+    {
+      "context": "heart-expanded-v2",
+      "fit_seconds": 0.14746509999895352,
+      "replica_sha256": "ca41c43bcfdca0fbc27c911383a25e580e35793c6f5d185e91a6a063d81f1e4c",
+      "identical_parameters": true,
+      "identical_bytes": true,
+      "synthetic_match": true
+    }
+  ],
+  "verified": {
+    "heart-minimal-v1": "43277a252e2a632c97264e3b348e3453699b8670a172d630a04023dee9573ff3",
+    "heart-expanded-v2": "5adee380bd7cb6141fbe8da2bf69058c778f6bf356cd4638c577986d71e7afc8"
+  },
+  "reserved_evaluated": false,
+  "seconds": {
+    "verification": 148.55571229999987,
+    "extraction": 0.19467250000161584,
+    "experiment": 1.2849822999996832,
+    "total": 150.09201269999903
+  },
+  "process": {
+    "WorkingSet64": 156680192,
+    "PeakWorkingSet64": 205918208
+  }
+}
