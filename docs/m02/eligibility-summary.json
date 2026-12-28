@@ -1,0 +1,206 @@
+{
+  "cohorts": {
+    "diabetes": {
+      "binary": {
+        "0": 213703,
+        "1": 35346
+      },
+      "excluded": 4631,
+      "included": 249049,
+      "original": {
+        "0.0": 213703,
+        "1.0": 4631,
+        "2.0": 35346
+      },
+      "reasons": {
+        "prediabetes": 4631
+      },
+      "retained_original": {
+        "0.0": 213703,
+        "1.0": 0,
+        "2.0": 35346
+      },
+      "source": 253680
+    },
+    "heart": {
+      "binary": {
+        "0": 164,
+        "1": 139
+      },
+      "excluded": 0,
+      "included": 303,
+      "original": {
+        "0": 164,
+        "1": 55,
+        "2": 36,
+        "3": 35,
+        "4": 13
+      },
+      "reasons": {},
+      "retained_original": {
+        "0": 164,
+        "1": 55,
+        "2": 36,
+        "3": 35,
+        "4": 13
+      },
+      "source": 303
+    },
+    "readmission": {
+      "binary": {
+        "0": 80648,
+        "1": 10054
+      },
+      "dispositions": {
+        "1": {
+          "count": 60234,
+          "reason": null
+        },
+        "2": {
+          "count": 2128,
+          "reason": "acute_transfer"
+        },
+        "3": {
+          "count": 13954,
+          "reason": null
+        },
+        "4": {
+          "count": 815,
+          "reason": null
+        },
+        "5": {
+          "count": 1184,
+          "reason": "unresolved"
+        },
+        "6": {
+          "count": 12902,
+          "reason": null
+        },
+        "7": {
+          "count": 623,
+          "reason": null
+        },
+        "8": {
+          "count": 108,
+          "reason": null
+        },
+        "9": {
+          "count": 21,
+          "reason": "unresolved"
+        },
+        "10": {
+          "count": 6,
+          "reason": "unresolved"
+        },
+        "11": {
+          "count": 1642,
+          "reason": "death"
+        },
+        "12": {
+          "count": 3,
+          "reason": "unresolved"
+        },
+        "13": {
+          "count": 399,
+          "reason": "hospice"
+        },
+        "14": {
+          "count": 372,
+          "reason": "hospice"
+        },
+        "15": {
+          "count": 63,
+          "reason": "unresolved"
+        },
+        "16": {
+          "count": 11,
+          "reason": null
+        },
+        "17": {
+          "count": 14,
+          "reason": null
+        },
+        "18": {
+          "count": 3691,
+          "reason": "unknown"
+        },
+        "19": {
+          "count": 8,
+          "reason": "death"
+        },
+        "20": {
+          "count": 2,
+          "reason": "death"
+        },
+        "21": {
+          "count": 0,
+          "reason": "death"
+        },
+        "22": {
+          "count": 1993,
+          "reason": null
+        },
+        "23": {
+          "count": 412,
+          "reason": "unresolved"
+        },
+        "24": {
+          "count": 48,
+          "reason": null
+        },
+        "25": {
+          "count": 989,
+          "reason": "unknown"
+        },
+        "26": {
+          "count": 0,
+          "reason": "unknown"
+        },
+        "27": {
+          "count": 5,
+          "reason": "unresolved"
+        },
+        "28": {
+          "count": 139,
+          "reason": "unresolved"
+        },
+        "29": {
+          "count": 0,
+          "reason": "acute_transfer"
+        },
+        "30": {
+          "count": 0,
+          "reason": "unresolved"
+        }
+      },
+      "excluded": 11064,
+      "included": 90702,
+      "original": {
+        "<30": 11357,
+        ">30": 35545,
+        "NO": 54864
+      },
+      "reasons": {
+        "acute_transfer": 2128,
+        "death": 1652,
+        "hospice": 771,
+        "unknown": 4680,
+        "unresolved": 1833
+      },
+      "retained_original": {
+        "<30": 10054,
+        ">30": 32878,
+        "NO": 47770
+      },
+      "source": 101766
+    }
+  },
+  "policy": "M02-04.1",
+  "review": "pending",
+  "sha256": {
+    "diabetes": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+    "heart": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "mapping": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e",
+    "readmission": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97"
+  }
+}
