@@ -1,0 +1,149 @@
+{
+  "task": "M05-05",
+  "revisions": {
+    "diabetes": "283061911affac7c3c4224dd1cf14ba0acf5dff0",
+    "compatibility": "f6dbf60c6d4a34b97fdbd6591dfdfd35b18d0e6d",
+    "selection": "afdb0a7bd10d52396814c2d10b3938adb347744c",
+    "confirmation": "3ce1ec06d3249f05251ad78ac180416d4688349e"
+  },
+  "matched_sources": [
+    10,
+    8,
+    13,
+    16
+  ],
+  "published_sha256": {
+    "heart-selection-lock.json": "9138b2fe936150a015804dcfd304e86cf7dcbbdf440b80c7fdf11e6b467de45d",
+    "heart-cross-validation-results.json": "737a39658fbb6b07ec61e3e0b94fa9a00195f6e15f44307ac584281bde5d0f7d",
+    "heart-validation-results.json": "d9423ce65812439953dca94e1e092f2e9e5b28a64d924917d3b7968dadec6f3c",
+    "model-artifact-manifest.json": "a8d1e2978dbc3fef94473ecb7696fcf2c0952eaa179a438205f716c691c58003",
+    "artifact-reproducibility-verification.json": "75c98207385aad6ee22f827068899f539d18c7e1796f83e74c156ad73aa19b1f",
+    "heart-model-card.md": "dd59bb34e59ef2908790e11cd20a96cc46aadf791f4d6d3fc86a0cf22bc1aa73",
+    "task-04-implementation-report.md": "4c94b54b66397556f8f128f354489e454e5ab703281c3bb42948b5173ccb330c"
+  },
+  "source_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+  "manifest_sha256": "a3a783a92fb94e72c8bd1af98f1153cdba263d24767765cfcda15f6cd53ddd0a",
+  "assignment_recorded": "0fdd849c01877e1cbd9607a91939065457df738860737a826660e1deeed32abd",
+  "assignments_regenerated": false,
+  "heart": [
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "heart",
+        "feature_id": "heart-minimal-v1",
+        "feature_revision": "1",
+        "feature_sha256": "f5204aefc0c6c75943e2c5d9798df4fcb20e31b64a0f0db7196c8c34be4a834b",
+        "dimension": 6,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "bytes": 524,
+      "sha256": "29cb5796bb41e4b24e25d9a27ef5a0a0b7688c85e1bfa198f52e558238527510",
+      "synthetic_sha256": "43277a252e2a632c97264e3b348e3453699b8670a172d630a04023dee9573ff3",
+      "shapes": [
+        [
+          1,
+          6
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 56,
+      "confusion": [
+        [
+          18,
+          5
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "validation": {
+        "accuracy": 0.7441860465116279,
+        "precision": 0.7368421052631579,
+        "recall": 0.7,
+        "specificity": 0.782608695652174,
+        "f1": 0.717948717948718,
+        "brier": 0.19767609831888078,
+        "balanced_accuracy": 0.741304347826087,
+        "roc_auc": 0.7391304347826086,
+        "average_precision": 0.6678433532742943,
+        "trapezoidal_pr_auc": 0.6358962180626155
+      }
+    },
+    {
+      "identity": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "heart",
+        "feature_id": "heart-expanded-v2",
+        "feature_revision": "2",
+        "feature_sha256": "9da9c93c594ea14da65bfb34d83d4578ffe40a72afc655fe6b20653db6eec9d7",
+        "dimension": 18,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "bytes": 754,
+      "sha256": "ca41c43bcfdca0fbc27c911383a25e580e35793c6f5d185e91a6a063d81f1e4c",
+      "synthetic_sha256": "5adee380bd7cb6141fbe8da2bf69058c778f6bf356cd4638c577986d71e7afc8",
+      "shapes": [
+        [
+          1,
+          18
+        ],
+        [
+          1
+        ]
+      ],
+      "raw_bytes": 152,
+      "confusion": [
+        [
+          22,
+          1
+        ],
+        [
+          7,
+          13
+        ]
+      ],
+      "validation": {
+        "accuracy": 0.813953488372093,
+        "precision": 0.9285714285714286,
+        "recall": 0.65,
+        "specificity": 0.9565217391304348,
+        "f1": 0.7647058823529411,
+        "brier": 0.14169797822285332,
+        "balanced_accuracy": 0.8032608695652175,
+        "roc_auc": 0.8608695652173913,
+        "average_precision": 0.8776054714868009,
+        "trapezoidal_pr_auc": 0.8746521106552754
+      }
+    }
+  ],
+  "diabetes": {
+    "bytes": 798,
+    "sha256": "2831f38ca526eb603948a463f95a6e0e6c1328daba5cd3f0cd824d053d6f0abb",
+    "synthetic_sha256": "e042a4c85f2b936ee8454eee18613e5e24e1b4f70ff3995575f229006f94b4c8"
+  },
+  "historical": {
+    "logistic": 88,
+    "dummy": 12,
+    "passes": 2800
+  },
+  "additional_real_data": {
+    "fits": 0,
+    "passes": 0,
+    "validation": 0,
+    "testing": 0
+  },
+  "method": "Git blob comparisons, aggregate reconciliation and fresh process synthetic verification only"
+}
