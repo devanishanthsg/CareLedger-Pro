@@ -1,0 +1,83 @@
+{
+  "module": "M08",
+  "task": "02",
+  "synthetic": true,
+  "base": "c4c6ef1c33d63d959acf3ad9bd1065e43c91d9e3",
+  "policy_version": 1,
+  "serialization_revision": 1,
+  "experiment_seed": 42,
+  "local_epoch_budget": 1,
+  "contexts_verified": 5,
+  "zero_states": 5,
+  "nonzero_parents": 5,
+  "local_states": 15,
+  "parents_preserved": 5,
+  "seed_fields": [
+    "task",
+    "scenario",
+    "hospital",
+    "round",
+    "epoch",
+    "order",
+    "estimator"
+  ],
+  "known_answers": [
+    [
+      "diabetes",
+      "iid-proxy",
+      "sim-a",
+      0,
+      0,
+      2063060434,
+      2540250897
+    ],
+    [
+      "heart",
+      "quantity-skew",
+      "sim-b",
+      7,
+      0,
+      1682691535,
+      1584576286
+    ],
+    [
+      "readmission",
+      "iid-proxy",
+      "sim-c",
+      12,
+      0,
+      3015185040,
+      2076233182
+    ]
+  ],
+  "python_hash_seeds": [
+    7,
+    111
+  ],
+  "tests": {
+    "baseline": {
+      "passed": 378,
+      "seconds": 33.025
+    },
+    "focused": {
+      "passed": 8,
+      "seconds": 19.259
+    },
+    "final": {
+      "passed": 386,
+      "seconds": 50.446
+    },
+    "errors": 0,
+    "failures": 0,
+    "skips": 0
+  },
+  "historical_checks": {
+    "source_entries": 113,
+    "m07_publication_files": 21,
+    "m07_package_files": 6,
+    "m08_planning_files": 6
+  },
+  "new_fits": 0,
+  "new_model_artifacts": 0,
+  "peer_review": "pending"
+}

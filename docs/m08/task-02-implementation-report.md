@@ -1,0 +1,11 @@
+# M08 Task 02 | Synthetic engineering verification
+
+Monish · peer review by Nishanth pending. [Configuration and trust boundary](federated-execution-configuration.md) · [Evidence](global-restoration-verification.json)
+
+The clean feature/ml-m08-local-training-engine branch matched origin at c4c6ef1c33d63d959acf3ad9bd1065e43c91d9e3. Verified historical M04–M07 tips and ancestry. Git object checks took 7.025 s. Compared 113 SHA-256 entries against their seven original revisions, 21 M07 publication files against the [M07 audit](../m07/integrated-verification-evidence.json), six M07 package fingerprints and all six M08 planning documents against their publication. No historical validators, serialization or scope changes.
+
+[Configuration tests](../../tests/test_federated_training_config.py) covered the five reference policies, historical bounds, rejected fields, immutable policy, invalid identities, paired feature seeds and fixed vectors, including two subprocess hash seeds. [Restoration tests](../../tests/test_global_state_restoration.py) created five zero states and five synthetic nonzero parents. All 15 independent local copies matched their parent bytes, coefficient ordering and intercepts. Extracted arrays were modified without changing any state or parent digest. Tests rejected wrong operation, incompatible contexts, wrong carrier config, altered bytes, invalid expected hashes, duplicate or missing fields, unknown schema, wrong revision, shape, dtype, size and non-finite values. Some invalid fixtures intentionally used matching test digests to exercise the parser.
+
+Python in .venv-ml with -B -m unittest discover -s tests passed 378 tests before edits in 33.025 s and 386 afterward in 50.446 s. Focused modules tests.test_federated_training_config and tests.test_global_state_restoration passed 8 tests in 19.259 s. No failures, errors or skips. Existing fixture behavior only. No new optimization, clinical access, private evidence access, inference, holdout evaluation, model files or dependencies.
+
+The approved choices apply only to synthetic restoration. A trusted operation must be supplied independently. Future local fitting requires an explicit adapter and separate budget. The [decision register](local-training-security-and-decisions.md) remains subject to scientific, privacy and G03 review. No Task 03 work performed.
