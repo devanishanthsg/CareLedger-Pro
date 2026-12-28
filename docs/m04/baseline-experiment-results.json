@@ -1,0 +1,932 @@
+{
+  "task": "M04-03",
+  "engine_base": "8f37c08035a1a6147bb3cfa552e361a3ba75f0cb",
+  "runner_sha256": "455668e24775f8888bbb89a11bf4e968c19a481d08b752d531d544dd692948cc",
+  "metrics_sha256": "d0adce416176d542250b1d5a3ec4d8e6740623cd6851e98c7615f9fc38f88c9c",
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "sklearn": "1.8.0"
+  },
+  "source_sha256": "a971809d0786d2d7d7f6070f83dfe8af9d860ea33a79e0e2701c8a49f78f9861",
+  "assignment_sha256": "5645d576436014944c95b9a6a8945bbdc4d6753fbc0b5ddb5826956f6f31ca66",
+  "manifest_sha256": "A3A783A92FB94E72C8BD1AF98F1153CDBA263D24767765CFCDA15F6CD53DDD0A",
+  "split_seed": 42,
+  "partition": "M02-05.1",
+  "eligibility": "M02-04.1",
+  "partitions": [
+    "training",
+    "validation"
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "threshold": 0.5,
+  "shuffle": "PCG64 SeedSequence([seed, 0, 0, epoch])",
+  "threads": 1,
+  "initialization": "fresh zeros",
+  "session_seconds": 237.8651596000018,
+  "conditions": [
+    {
+      "feature": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "diabetes",
+        "feature_id": "diabetes-minimal-v1",
+        "feature_revision": "1",
+        "feature_sha256": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899",
+        "dimension": 14,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "extraction_seconds": {
+        "training": 23.13304050000079,
+        "validation": 13.983489300000656
+      },
+      "runs": [
+        {
+          "id": "diabetes-minimal-v1-most_frequent",
+          "feature_id": "diabetes-minimal-v1",
+          "feature_sha256": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899",
+          "strategy": "most_frequent",
+          "seed": null,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": null,
+          "serialized_bytes": null,
+          "state_sha256": null,
+          "family": "DummyClassifier",
+          "config": {
+            "strategy": "most_frequent"
+          },
+          "constant_probabilities": [
+            1,
+            0
+          ],
+          "metrics": {
+            "accuracy": 0.8580623401444673,
+            "precision": null,
+            "recall": 0,
+            "specificity": 1,
+            "f1": 0,
+            "brier": 0.14193765985553275,
+            "balanced_accuracy": 0.5,
+            "roc_auc": 0.5,
+            "average_precision": 0.14193765985553275,
+            "trapezoidal_pr_auc": 0.5709688299277664
+          },
+          "undefined": {
+            "precision": "no predicted positives"
+          },
+          "confusion": [
+            [
+              30529,
+              0
+            ],
+            [
+              5050,
+              0
+            ]
+          ],
+          "predicted_counts": [
+            35579,
+            0
+          ],
+          "seconds": {
+            "training": 0.016379000000597443,
+            "inference": 0.0003006000006280374,
+            "evaluation": 0.02897369999845978
+          }
+        },
+        {
+          "id": "diabetes-minimal-v1-prior",
+          "feature_id": "diabetes-minimal-v1",
+          "feature_sha256": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899",
+          "strategy": "prior",
+          "seed": null,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": null,
+          "serialized_bytes": null,
+          "state_sha256": null,
+          "family": "DummyClassifier",
+          "config": {
+            "strategy": "prior"
+          },
+          "constant_probabilities": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "metrics": {
+            "accuracy": 0.8580623401444673,
+            "precision": null,
+            "recall": 0,
+            "specificity": 1,
+            "f1": 0,
+            "brier": 0.1217913609425307,
+            "balanced_accuracy": 0.5,
+            "roc_auc": 0.5,
+            "average_precision": 0.14193765985553275,
+            "trapezoidal_pr_auc": 0.5709688299277664
+          },
+          "undefined": {
+            "precision": "no predicted positives"
+          },
+          "confusion": [
+            [
+              30529,
+              0
+            ],
+            [
+              5050,
+              0
+            ]
+          ],
+          "predicted_counts": [
+            35579,
+            0
+          ],
+          "seconds": {
+            "training": 0.016352200000255834,
+            "inference": 0.0010829000020748936,
+            "evaluation": 0.027535499997611623
+          }
+        },
+        {
+          "id": "diabetes-minimal-v1-42",
+          "feature_id": "diabetes-minimal-v1",
+          "feature_sha256": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899",
+          "strategy": null,
+          "seed": 42,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": 120,
+          "serialized_bytes": 683,
+          "state_sha256": "844822697f1fd74e25a222371c8957bf5fae85589442f6d033a7a3ee30b64509",
+          "family": "SGDClassifier",
+          "config": {
+            "seed": 42,
+            "epochs": 10,
+            "eta0": 0.001,
+            "alpha": 0.0001,
+            "threshold": 0.5,
+            "loss": "log_loss",
+            "penalty": "l2",
+            "learning_rate": "constant",
+            "fit_intercept": true,
+            "average": false,
+            "warm_start": false,
+            "early_stopping": false,
+            "shuffle": false,
+            "class_weight": null,
+            "n_jobs": 1,
+            "random_state": 42,
+            "max_iter": 1,
+            "tol": null
+          },
+          "metrics": {
+            "accuracy": 0.8576688496022935,
+            "precision": 0.25,
+            "recall": 0.001386138613861386,
+            "specificity": 0.9993121294506863,
+            "f1": 0.0027569909413154787,
+            "brier": 0.11226450826949344,
+            "balanced_accuracy": 0.5003491340322738,
+            "roc_auc": 0.7323668811573089,
+            "average_precision": 0.30265534491606827,
+            "trapezoidal_pr_auc": 0.3034577582936261
+          },
+          "undefined": {},
+          "confusion": [
+            [
+              30508,
+              21
+            ],
+            [
+              5043,
+              7
+            ]
+          ],
+          "predicted_counts": [
+            35551,
+            28
+          ],
+          "seconds": {
+            "training": 1.3093336999991152,
+            "inference": 0.0051860999992641155,
+            "evaluation": 0.03897540000252775
+          }
+        },
+        {
+          "id": "diabetes-minimal-v1-123",
+          "feature_id": "diabetes-minimal-v1",
+          "feature_sha256": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899",
+          "strategy": null,
+          "seed": 123,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": 120,
+          "serialized_bytes": 684,
+          "state_sha256": "a74342bbc4162ba928f0fdad89b9ad822a8b62efd2211f95fe2475c03c0357d1",
+          "family": "SGDClassifier",
+          "config": {
+            "seed": 123,
+            "epochs": 10,
+            "eta0": 0.001,
+            "alpha": 0.0001,
+            "threshold": 0.5,
+            "loss": "log_loss",
+            "penalty": "l2",
+            "learning_rate": "constant",
+            "fit_intercept": true,
+            "average": false,
+            "warm_start": false,
+            "early_stopping": false,
+            "shuffle": false,
+            "class_weight": null,
+            "n_jobs": 1,
+            "random_state": 123,
+            "max_iter": 1,
+            "tol": null
+          },
+          "metrics": {
+            "accuracy": 0.8576969560695916,
+            "precision": 0.21739130434782608,
+            "recall": 0.0009900990099009901,
+            "specificity": 0.9994103966720168,
+            "f1": 0.001971220185294697,
+            "brier": 0.11234032050629666,
+            "balanced_accuracy": 0.5002002478409588,
+            "roc_auc": 0.7322261093088247,
+            "average_precision": 0.30190959615434637,
+            "trapezoidal_pr_auc": 0.3027125977455542
+          },
+          "undefined": {},
+          "confusion": [
+            [
+              30511,
+              18
+            ],
+            [
+              5045,
+              5
+            ]
+          ],
+          "predicted_counts": [
+            35556,
+            23
+          ],
+          "seconds": {
+            "training": 1.2959444000007352,
+            "inference": 0.004933700001856778,
+            "evaluation": 0.044229600000107894
+          }
+        },
+        {
+          "id": "diabetes-minimal-v1-2026",
+          "feature_id": "diabetes-minimal-v1",
+          "feature_sha256": "b38a4091ee008c81723a784045f61bad671c4bfbf176f6289cafa0be08a1c899",
+          "strategy": null,
+          "seed": 2026,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": 120,
+          "serialized_bytes": 685,
+          "state_sha256": "16b332fc7a60afefdaf1c65b80547ad2a4ea241f26f8cbd0ebd0fb4fcb99bcb3",
+          "family": "SGDClassifier",
+          "config": {
+            "seed": 2026,
+            "epochs": 10,
+            "eta0": 0.001,
+            "alpha": 0.0001,
+            "threshold": 0.5,
+            "loss": "log_loss",
+            "penalty": "l2",
+            "learning_rate": "constant",
+            "fit_intercept": true,
+            "average": false,
+            "warm_start": false,
+            "early_stopping": false,
+            "shuffle": false,
+            "class_weight": null,
+            "n_jobs": 1,
+            "random_state": 2026,
+            "max_iter": 1,
+            "tol": null
+          },
+          "metrics": {
+            "accuracy": 0.8576688496022935,
+            "precision": 0.25,
+            "recall": 0.001386138613861386,
+            "specificity": 0.9993121294506863,
+            "f1": 0.0027569909413154787,
+            "brier": 0.1122774595338067,
+            "balanced_accuracy": 0.5003491340322738,
+            "roc_auc": 0.7328118403245218,
+            "average_precision": 0.30254780066199305,
+            "trapezoidal_pr_auc": 0.3033386776249031
+          },
+          "undefined": {},
+          "confusion": [
+            [
+              30508,
+              21
+            ],
+            [
+              5043,
+              7
+            ]
+          ],
+          "predicted_counts": [
+            35551,
+            28
+          ],
+          "seconds": {
+            "training": 1.2583964000004926,
+            "inference": 0.0052834000016446225,
+            "evaluation": 0.03920749999815598
+          }
+        }
+      ],
+      "seed_summary": {
+        "accuracy": {
+          "mean": 0.8576782184247262,
+          "sample_sd": 0.000016227276460537167,
+          "minimum": 0.8576688496022935,
+          "maximum": 0.8576969560695916
+        },
+        "precision": {
+          "mean": 0.2391304347826087,
+          "sample_sd": 0.018826639212705193,
+          "minimum": 0.21739130434782608,
+          "maximum": 0.25
+        },
+        "recall": {
+          "mean": 0.001254125412541254,
+          "sample_sd": 0.0002286535719562874,
+          "minimum": 0.0009900990099009901,
+          "maximum": 0.001386138613861386
+        },
+        "specificity": {
+          "mean": 0.9993448851911297,
+          "sample_sd": 0.0000567346066877097,
+          "minimum": 0.9993121294506863,
+          "maximum": 0.9994103966720168
+        },
+        "f1": {
+          "mean": 0.002495067355975218,
+          "sample_sd": 0.0004536649575099339,
+          "minimum": 0.001971220185294697,
+          "maximum": 0.0027569909413154787
+        },
+        "brier": {
+          "mean": 0.11229409610319893,
+          "sample_sd": 0.00004055188519827378,
+          "minimum": 0.11226450826949344,
+          "maximum": 0.11234032050629666
+        },
+        "balanced_accuracy": {
+          "mean": 0.5002995053018354,
+          "sample_sd": 0.00008595948263428896,
+          "minimum": 0.5002002478409588,
+          "maximum": 0.5003491340322738
+        },
+        "roc_auc": {
+          "mean": 0.7324682769302184,
+          "sample_sd": 0.0003057466807021051,
+          "minimum": 0.7322261093088247,
+          "maximum": 0.7328118403245218
+        },
+        "average_precision": {
+          "mean": 0.30237091391080256,
+          "sample_sd": 0.00040311536309408974,
+          "minimum": 0.30190959615434637,
+          "maximum": 0.30265534491606827
+        },
+        "trapezoidal_pr_auc": {
+          "mean": 0.3031696778880278,
+          "sample_sd": 0.00040029582048609514,
+          "minimum": 0.3027125977455542,
+          "maximum": 0.3034577582936261
+        }
+      }
+    },
+    {
+      "feature": {
+        "architecture": "binary-logistic",
+        "revision": 1,
+        "task": "diabetes",
+        "feature_id": "diabetes-expanded-v2",
+        "feature_revision": "2",
+        "feature_sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+        "dimension": 20,
+        "classes": [
+          0,
+          1
+        ],
+        "dtype": "float64"
+      },
+      "extraction_seconds": {
+        "training": 28.401542499999778,
+        "validation": 15.204322100002173
+      },
+      "runs": [
+        {
+          "id": "diabetes-expanded-v2-most_frequent",
+          "feature_id": "diabetes-expanded-v2",
+          "feature_sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+          "strategy": "most_frequent",
+          "seed": null,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": null,
+          "serialized_bytes": null,
+          "state_sha256": null,
+          "family": "DummyClassifier",
+          "config": {
+            "strategy": "most_frequent"
+          },
+          "constant_probabilities": [
+            1,
+            0
+          ],
+          "metrics": {
+            "accuracy": 0.8580623401444673,
+            "precision": null,
+            "recall": 0,
+            "specificity": 1,
+            "f1": 0,
+            "brier": 0.14193765985553275,
+            "balanced_accuracy": 0.5,
+            "roc_auc": 0.5,
+            "average_precision": 0.14193765985553275,
+            "trapezoidal_pr_auc": 0.5709688299277664
+          },
+          "undefined": {
+            "precision": "no predicted positives"
+          },
+          "confusion": [
+            [
+              30529,
+              0
+            ],
+            [
+              5050,
+              0
+            ]
+          ],
+          "predicted_counts": [
+            35579,
+            0
+          ],
+          "seconds": {
+            "training": 0.016231800000241492,
+            "inference": 0.00031429999944521114,
+            "evaluation": 0.028275300002860604
+          }
+        },
+        {
+          "id": "diabetes-expanded-v2-prior",
+          "feature_id": "diabetes-expanded-v2",
+          "feature_sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+          "strategy": "prior",
+          "seed": null,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": null,
+          "serialized_bytes": null,
+          "state_sha256": null,
+          "family": "DummyClassifier",
+          "config": {
+            "strategy": "prior"
+          },
+          "constant_probabilities": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "metrics": {
+            "accuracy": 0.8580623401444673,
+            "precision": null,
+            "recall": 0,
+            "specificity": 1,
+            "f1": 0,
+            "brier": 0.1217913609425307,
+            "balanced_accuracy": 0.5,
+            "roc_auc": 0.5,
+            "average_precision": 0.14193765985553275,
+            "trapezoidal_pr_auc": 0.5709688299277664
+          },
+          "undefined": {
+            "precision": "no predicted positives"
+          },
+          "confusion": [
+            [
+              30529,
+              0
+            ],
+            [
+              5050,
+              0
+            ]
+          ],
+          "predicted_counts": [
+            35579,
+            0
+          ],
+          "seconds": {
+            "training": 0.013946300001407508,
+            "inference": 0.0010435999975015875,
+            "evaluation": 0.026284100000339095
+          }
+        },
+        {
+          "id": "diabetes-expanded-v2-42",
+          "feature_id": "diabetes-expanded-v2",
+          "feature_sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+          "strategy": null,
+          "seed": 42,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": 168,
+          "serialized_bytes": 798,
+          "state_sha256": "4310472e100014cbf2b29970d149d7ec0ac50a169d865ed49cea0c8e44b9b92a",
+          "family": "SGDClassifier",
+          "config": {
+            "seed": 42,
+            "epochs": 10,
+            "eta0": 0.001,
+            "alpha": 0.0001,
+            "threshold": 0.5,
+            "loss": "log_loss",
+            "penalty": "l2",
+            "learning_rate": "constant",
+            "fit_intercept": true,
+            "average": false,
+            "warm_start": false,
+            "early_stopping": false,
+            "shuffle": false,
+            "class_weight": null,
+            "n_jobs": 1,
+            "random_state": 42,
+            "max_iter": 1,
+            "tol": null
+          },
+          "metrics": {
+            "accuracy": 0.8581747660136597,
+            "precision": 0.5185185185185185,
+            "recall": 0.011089108910891089,
+            "specificity": 0.9982967014969374,
+            "f1": 0.021713842574641335,
+            "brier": 0.11104946908665603,
+            "balanced_accuracy": 0.5046929052039142,
+            "roc_auc": 0.738746359977804,
+            "average_precision": 0.3042187688840888,
+            "trapezoidal_pr_auc": 0.30407719706788205
+          },
+          "undefined": {},
+          "confusion": [
+            [
+              30477,
+              52
+            ],
+            [
+              4994,
+              56
+            ]
+          ],
+          "predicted_counts": [
+            35471,
+            108
+          ],
+          "seconds": {
+            "training": 1.3782288000002154,
+            "inference": 0.006235400000150548,
+            "evaluation": 0.04927540000062436
+          }
+        },
+        {
+          "id": "diabetes-expanded-v2-123",
+          "feature_id": "diabetes-expanded-v2",
+          "feature_sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+          "strategy": null,
+          "seed": 123,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": 168,
+          "serialized_bytes": 799,
+          "state_sha256": "d4f97656ce91be2373cc86bef3790bf557e9fdb39738ac1e7a42418242004d28",
+          "family": "SGDClassifier",
+          "config": {
+            "seed": 123,
+            "epochs": 10,
+            "eta0": 0.001,
+            "alpha": 0.0001,
+            "threshold": 0.5,
+            "loss": "log_loss",
+            "penalty": "l2",
+            "learning_rate": "constant",
+            "fit_intercept": true,
+            "average": false,
+            "warm_start": false,
+            "early_stopping": false,
+            "shuffle": false,
+            "class_weight": null,
+            "n_jobs": 1,
+            "random_state": 123,
+            "max_iter": 1,
+            "tol": null
+          },
+          "metrics": {
+            "accuracy": 0.8580904466117654,
+            "precision": 0.5070422535211268,
+            "recall": 0.007128712871287129,
+            "specificity": 0.9988535490844771,
+            "f1": 0.014059753954305799,
+            "brier": 0.1110809319906496,
+            "balanced_accuracy": 0.5029911309778821,
+            "roc_auc": 0.7376443076847237,
+            "average_precision": 0.30176502632211066,
+            "trapezoidal_pr_auc": 0.3015905534195701
+          },
+          "undefined": {},
+          "confusion": [
+            [
+              30494,
+              35
+            ],
+            [
+              5014,
+              36
+            ]
+          ],
+          "predicted_counts": [
+            35508,
+            71
+          ],
+          "seconds": {
+            "training": 1.397495600002003,
+            "inference": 0.006678200003079837,
+            "evaluation": 0.04252309999719728
+          }
+        },
+        {
+          "id": "diabetes-expanded-v2-2026",
+          "feature_id": "diabetes-expanded-v2",
+          "feature_sha256": "153ceca8b0ec2aa7922debfb67a74567d15b63e37fc47a3b11bcfc4255c1c8bb",
+          "strategy": null,
+          "seed": 2026,
+          "training": 177891,
+          "validation": 35579,
+          "training_counts": [
+            152645,
+            25246
+          ],
+          "training_prior": [
+            0.8580816342591812,
+            0.1419183657408188
+          ],
+          "validation_counts": [
+            30529,
+            5050
+          ],
+          "parameter_bytes": 168,
+          "serialized_bytes": 800,
+          "state_sha256": "a237d8a5b4232e463117a5151764cb30518e43259cc903d3556b3714c9c57190",
+          "family": "SGDClassifier",
+          "config": {
+            "seed": 2026,
+            "epochs": 10,
+            "eta0": 0.001,
+            "alpha": 0.0001,
+            "threshold": 0.5,
+            "loss": "log_loss",
+            "penalty": "l2",
+            "learning_rate": "constant",
+            "fit_intercept": true,
+            "average": false,
+            "warm_start": false,
+            "early_stopping": false,
+            "shuffle": false,
+            "class_weight": null,
+            "n_jobs": 1,
+            "random_state": 2026,
+            "max_iter": 1,
+            "tol": null
+          },
+          "metrics": {
+            "accuracy": 0.8580904466117654,
+            "precision": 0.5052631578947369,
+            "recall": 0.009504950495049505,
+            "specificity": 0.9984604801991549,
+            "f1": 0.018658892128279883,
+            "brier": 0.11102393894881753,
+            "balanced_accuracy": 0.5039827153471022,
+            "roc_auc": 0.7387642621250562,
+            "average_precision": 0.30371732145901426,
+            "trapezoidal_pr_auc": 0.3035252700306528
+          },
+          "undefined": {},
+          "confusion": [
+            [
+              30482,
+              47
+            ],
+            [
+              5002,
+              48
+            ]
+          ],
+          "predicted_counts": [
+            35484,
+            95
+          ],
+          "seconds": {
+            "training": 1.3987126000029093,
+            "inference": 0.007042299999739043,
+            "evaluation": 0.04375120000258903
+          }
+        }
+      ],
+      "seed_summary": {
+        "accuracy": {
+          "mean": 0.8581185530790635,
+          "sample_sd": 0.0000486818293816115,
+          "minimum": 0.8580904466117654,
+          "maximum": 0.8581747660136597
+        },
+        "precision": {
+          "mean": 0.5102746433114607,
+          "sample_sd": 0.007194609380231598,
+          "minimum": 0.5052631578947369,
+          "maximum": 0.5185185185185185
+        },
+        "recall": {
+          "mean": 0.009240924092409241,
+          "sample_sd": 0.001993355626474125,
+          "minimum": 0.007128712871287129,
+          "maximum": 0.011089108910891089
+        },
+        "specificity": {
+          "mean": 0.9985369102601898,
+          "sample_sd": 0.00028618346320070183,
+          "minimum": 0.9982967014969374,
+          "maximum": 0.9988535490844771
+        },
+        "f1": {
+          "mean": 0.01814416288574234,
+          "sample_sd": 0.003852918088518097,
+          "minimum": 0.014059753954305799,
+          "maximum": 0.021713842574641335
+        },
+        "brier": {
+          "mean": 0.11105144667537438,
+          "sample_sd": 0.00002854793945580435,
+          "minimum": 0.11102393894881753,
+          "maximum": 0.1110809319906496
+        },
+        "balanced_accuracy": {
+          "mean": 0.5038889171762995,
+          "sample_sd": 0.0008547557848480804,
+          "minimum": 0.5029911309778821,
+          "maximum": 0.5046929052039142
+        },
+        "roc_auc": {
+          "mean": 0.7383849765958613,
+          "sample_sd": 0.0006415005445542578,
+          "minimum": 0.7376443076847237,
+          "maximum": 0.7387642621250562
+        },
+        "average_precision": {
+          "mean": 0.30323370555507123,
+          "sample_sd": 0.0012963897550604519,
+          "minimum": 0.30176502632211066,
+          "maximum": 0.3042187688840888
+        },
+        "trapezoidal_pr_auc": {
+          "mean": 0.3030643401727017,
+          "sample_sd": 0.0013058297779135427,
+          "minimum": 0.3015905534195701,
+          "maximum": 0.30407719706788205
+        }
+      }
+    }
+  ],
+  "total_seconds": 327.2195343000021,
+  "process": {
+    "WorkingSet64": 157356032,
+    "PeakWorkingSet64": 244137984
+  }
+}
