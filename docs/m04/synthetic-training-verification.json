@@ -1,0 +1,319 @@
+{
+  "synthetic_only": true,
+  "rows": 4,
+  "seed": 42,
+  "absolute_tolerance": 2e-15,
+  "runs": {
+    "minimal": [
+      {
+        "nonzero": false,
+        "epochs": 1,
+        "seconds": 0.13297140000031504,
+        "analytic_max_abs": [
+          4.336808689942018e-19,
+          0
+        ],
+        "uninterrupted_max_abs": [
+          0,
+          0
+        ],
+        "probability_max_abs": 0,
+        "classes": [
+          0,
+          1
+        ],
+        "shapes": [
+          [
+            1,
+            14
+          ],
+          [
+            1
+          ]
+        ],
+        "array_bytes": [
+          112,
+          8
+        ],
+        "uninterrupted_t": 5,
+        "uninterrupted_iterations": 1,
+        "exact_roundtrip": true,
+        "serialized_bytes": 682,
+        "exact_repeat": true
+      },
+      {
+        "nonzero": false,
+        "epochs": 3,
+        "seconds": 0.03390349999972386,
+        "analytic_max_abs": [
+          2.6020852139652106e-18,
+          3.2526065174565133e-19
+        ],
+        "uninterrupted_max_abs": [
+          8.673617379884035e-19,
+          0
+        ],
+        "probability_max_abs": 0,
+        "classes": [
+          0,
+          1
+        ],
+        "shapes": [
+          [
+            1,
+            14
+          ],
+          [
+            1
+          ]
+        ],
+        "array_bytes": [
+          112,
+          8
+        ],
+        "uninterrupted_t": 13,
+        "uninterrupted_iterations": 1,
+        "exact_roundtrip": true,
+        "serialized_bytes": 682,
+        "exact_repeat": true
+      },
+      {
+        "nonzero": true,
+        "epochs": 1,
+        "seconds": 0.026440700001330697,
+        "analytic_max_abs": [
+          1.3877787807814457e-17,
+          0
+        ],
+        "uninterrupted_max_abs": [
+          0,
+          0
+        ],
+        "probability_max_abs": 0,
+        "classes": [
+          0,
+          1
+        ],
+        "shapes": [
+          [
+            1,
+            14
+          ],
+          [
+            1
+          ]
+        ],
+        "array_bytes": [
+          112,
+          8
+        ],
+        "uninterrupted_t": 5,
+        "uninterrupted_iterations": 1,
+        "exact_roundtrip": true,
+        "serialized_bytes": 682,
+        "exact_repeat": true
+      },
+      {
+        "nonzero": true,
+        "epochs": 3,
+        "seconds": 0.03689149999991059,
+        "analytic_max_abs": [
+          4.163336342344337e-17,
+          0
+        ],
+        "uninterrupted_max_abs": [
+          5.551115123125783e-17,
+          0
+        ],
+        "probability_max_abs": 0,
+        "classes": [
+          0,
+          1
+        ],
+        "shapes": [
+          [
+            1,
+            14
+          ],
+          [
+            1
+          ]
+        ],
+        "array_bytes": [
+          112,
+          8
+        ],
+        "uninterrupted_t": 13,
+        "uninterrupted_iterations": 1,
+        "exact_roundtrip": true,
+        "serialized_bytes": 682,
+        "exact_repeat": true
+      }
+    ],
+    "expanded": [
+      {
+        "nonzero": false,
+        "epochs": 1,
+        "seconds": 0.03369589999965683,
+        "analytic_max_abs": [
+          4.336808689942018e-19,
+          0
+        ],
+        "uninterrupted_max_abs": [
+          0,
+          0
+        ],
+        "probability_max_abs": 0,
+        "classes": [
+          0,
+          1
+        ],
+        "shapes": [
+          [
+            1,
+            20
+          ],
+          [
+            1
+          ]
+        ],
+        "array_bytes": [
+          160,
+          8
+        ],
+        "uninterrupted_t": 5,
+        "uninterrupted_iterations": 1,
+        "exact_roundtrip": true,
+        "serialized_bytes": 797,
+        "exact_repeat": true
+      },
+      {
+        "nonzero": false,
+        "epochs": 3,
+        "seconds": 0.03772269999899436,
+        "analytic_max_abs": [
+          2.6020852139652106e-18,
+          3.2526065174565133e-19
+        ],
+        "uninterrupted_max_abs": [
+          8.673617379884035e-19,
+          0
+        ],
+        "probability_max_abs": 0,
+        "classes": [
+          0,
+          1
+        ],
+        "shapes": [
+          [
+            1,
+            20
+          ],
+          [
+            1
+          ]
+        ],
+        "array_bytes": [
+          160,
+          8
+        ],
+        "uninterrupted_t": 13,
+        "uninterrupted_iterations": 1,
+        "exact_roundtrip": true,
+        "serialized_bytes": 797,
+        "exact_repeat": true
+      },
+      {
+        "nonzero": true,
+        "epochs": 1,
+        "seconds": 0.026683300000513555,
+        "analytic_max_abs": [
+          1.3877787807814457e-17,
+          0
+        ],
+        "uninterrupted_max_abs": [
+          0,
+          0
+        ],
+        "probability_max_abs": 0,
+        "classes": [
+          0,
+          1
+        ],
+        "shapes": [
+          [
+            1,
+            20
+          ],
+          [
+            1
+          ]
+        ],
+        "array_bytes": [
+          160,
+          8
+        ],
+        "uninterrupted_t": 5,
+        "uninterrupted_iterations": 1,
+        "exact_roundtrip": true,
+        "serialized_bytes": 797,
+        "exact_repeat": true
+      },
+      {
+        "nonzero": true,
+        "epochs": 3,
+        "seconds": 0.03396429999884276,
+        "analytic_max_abs": [
+          4.163336342344337e-17,
+          0
+        ],
+        "uninterrupted_max_abs": [
+          5.551115123125783e-17,
+          0
+        ],
+        "probability_max_abs": 0,
+        "classes": [
+          0,
+          1
+        ],
+        "shapes": [
+          [
+            1,
+            20
+          ],
+          [
+            1
+          ]
+        ],
+        "array_bytes": [
+          160,
+          8
+        ],
+        "uninterrupted_t": 13,
+        "uninterrupted_iterations": 1,
+        "exact_roundtrip": true,
+        "serialized_bytes": 797,
+        "exact_repeat": true
+      }
+    ]
+  },
+  "duration_seconds": 0.9436950999988767,
+  "process": {
+    "WorkingSet64": 153296896,
+    "PeakWorkingSet64": 153296896
+  },
+  "engine_counter_check": {
+    "source": "Optimization.test_counters_and_shapes",
+    "rows_per_epoch": 4,
+    "n_iter": [
+      1,
+      1,
+      1
+    ],
+    "t": [
+      5,
+      5,
+      5
+    ]
+  }
+}
