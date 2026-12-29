@@ -80,6 +80,13 @@ class Lifecycle:
         self.__records = (verify_initial(initial, expected=expected),)
         self.__lock = Lock()
 
+    @classmethod
+    def _from_verified_history(cls, records, *, expected):
+        """Registry-only bridge after independent reconstruction of every link."""
+        instance = cls(records[0], expected=expected)
+        instance.__records += deepcopy(tuple(records[1:]))
+        return instance
+
     @property
     def head(self):
         with self.__lock:
