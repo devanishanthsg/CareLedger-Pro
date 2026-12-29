@@ -1,0 +1,73 @@
+{
+  "baseline_sha256": {
+    "docs/m08/federated-execution-configuration.md": "6bc9f595a11894905e45b0cc48dbf78ff698acec7ab64790fea64d0997bc790b",
+    "docs/m08/global-restoration-verification.json": "e74365ae5aa9cbc1c5a2580c09e346488203657fdad9c06380fb6bd5bf0b1db6",
+    "docs/m08/global-state-and-optimizer-policy.md": "9ffec0f6a8aa2639b6877d5345d062ac495b7240dafe1e1b4c81b7a89f4ff33e",
+    "docs/m08/implementation-roadmap.md": "5b9ad7cda210ca68b70cd18dab43a88cf358aa02d3ddb1f50b744ee5128ebb47",
+    "docs/m08/local-training-architecture.md": "7e857a6dd516553bd24c9caa655608d5c8ba90dff55641f22f00ac6bdfca98d1",
+    "docs/m08/local-training-engine.md": "6e0a5deacd409a09d7cc8b1b0b3d2f4a0447ca79d4871f3cca8a400a3e0e492d",
+    "docs/m08/local-training-security-and-decisions.md": "991ec8deb7334ab86da3c40737c6809e8299e81610690176968045efddf02f10",
+    "docs/m08/scientific-experiment-protocol.md": "f92e1ec1adb80851f60cf77a55dda617cce69104851715549f0ef69ea155591e",
+    "docs/m08/synthetic-training-verification.json": "ff0bd36b2c1eb7dd4bfe888642b74dd5dc96298f2d35a73741ed2c9d29920f02",
+    "docs/m08/task-01-planning-report.md": "9424af9907270ce0a87a51e2ecd343cdc83ebd233a8aa25d3d64c5f8807fe81f",
+    "docs/m08/task-02-implementation-report.md": "fbf021ec5a2c39acaa9c1320e33546f047c002fef16e7d7289da274ab5bb5c5e",
+    "docs/m08/task-03-implementation-report.md": "d19010a274627d970155c8c737cbb2564ae9cec6763763da8ead6d276b0bf749",
+    "docs/m08/task-04-implementation-report.md": "55c262766996bae4df4780adf528457b0c3cc37516d6fc87766908d92e7797c0",
+    "federated_learning/global_state.py": "25faf9fb98af976e3a1687e5fa469a733ddebd5dc207293448f2eea7b611f4ca",
+    "federated_learning/heart_smoke.py": "c338ce121315875e60f69706e0d55321a458b5d6b8466cfcb74fea3486c57602",
+    "federated_learning/local_training.py": "efaedfa0c0a7f72b3b4236b8b21a63e93e09ae151ab383e75cf240502f233a61",
+    "federated_learning/local_training_config.py": "f556b7b6ff48b3139f2c87e472a38049017b3b5a91935591a27c2eee3eac4fe3",
+    "federated_learning/training_identity.py": "0d478512773929b558ccdb1bab926d3677ce79bc470648b6278ce2080b7d485e",
+    "tests/test_federated_training_config.py": "d25e5ea5a45ddd379adf31d83f75bbeaa1db7594acb48aeff5d9303ed5cfbf2a",
+    "tests/test_global_state_restoration.py": "0fd11a3113a0a75ffd18b348b3054050c51b95dda888b9db692579842c0f0f7d",
+    "tests/test_heart_smoke.py": "8a575e8936e3635d9e5375a60e97934bc71167f4f721f0a51f3c3f895e209bf7",
+    "tests/test_local_training.py": "6b1d6f2cbdcf0a8683b7338b31be1681052096ff0f02c9cbe81f8f681eff75a1"
+  },
+  "delivery_sha256": {
+    "docs/m08/m09-handover.md": "2f8f0009e73f7733f498eda741fe907e4a785713503ca64d8d5e3d2b0974f578",
+    "docs/m08/module-closure-report.md": "3a1d6a2f06694f1e3dfbc7cf55751e46bb1f14a3011e56c854f9fd1ae082ff59",
+    "docs/m08/task-05-implementation-report.md": "184b834d2881912dbb376624a510152f356a279dc36886a80e82d30edccff213",
+    "tests/test_m08_closure.py": "c208abcafd8978d514f34f9eb96c6327d116908bbb38b22c6a795301f1158e18"
+  },
+  "historical": {
+    "aggregate_receipt_checked": true,
+    "genuine_authorization": "consumed",
+    "matching_pairs": 30,
+    "synthetic_fits": 60,
+    "synthetic_visits": 1200
+  },
+  "historical_revisions": [
+    "c4c6ef1c33d63d959acf3ad9bd1065e43c91d9e3",
+    "b5dfb673de0aef4bfa94c894744cf7c47da33249",
+    "228e06f87f99d222d7f2524f381393f37db4eaea",
+    "56fd3d743020e27f959375d4841ebd9b5afee3e5"
+  ],
+  "limitations": [
+    "Single genuine scope only",
+    "No clinical performance evidence",
+    "Trusted local execution",
+    "G03 and independent review pending"
+  ],
+  "module": "M08",
+  "regression": {
+    "discovered": 399,
+    "errors": 0,
+    "failed": 0,
+    "legacy_synthetic_tests": true,
+    "passed": 398,
+    "seconds": 53.77,
+    "skip": "NumericalMatrix.test_matrix_once",
+    "skipped": 1
+  },
+  "task": "05",
+  "task03_original_sha256": {
+    "federated_learning/local_training.py": "c5e6f353b8b77cc620d394f42b2e13a5011d552142190a9787fbb4a1fb59c362",
+    "tests/test_local_training.py": "6b1d6f2cbdcf0a8683b7338b31be1681052096ff0f02c9cbe81f8f681eff75a1"
+  },
+  "task05": {
+    "aggregation": false,
+    "evaluations": 0,
+    "genuine_access": false,
+    "new_m08_fits": 0
+  }
+}
