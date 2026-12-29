@@ -1,5 +1,7 @@
 # N09-A · single-validator feasibility
 
+For the separate [N09-B four-validator experiment](docs/four-validator.md), follow its offline build and startup instructions. Leave the single-validator home untouched.
+
 The executable embeds a real CometBFT validator and a deterministic Go ABCI 2.0 application. A Python parent owns the process and signs synthetic commitments. No backend, SQL, clinical records, model training or external peers are required. This is a local research experiment. See [evidence](docs/feasibility.md), [protocol](docs/protocol-mapping.md) and [resource report](docs/resource-report.md).
 
 ## Windows x64 setup

@@ -29,10 +29,15 @@ func snapshot(s State) []byte {
 	return append([]byte(Hash(b)), b...)
 }
 func Open(store db.DB, key string, create bool) (*App, error) {
-	if rawKey(key, 32) == nil {
+	return OpenNetwork(store, key, Chain, create)
+}
+
+// Bind replay, application hashes and validation to the deployment's pinned chain.
+func OpenNetwork(store db.DB, key, network string, create bool) (*App, error) {
+	if rawKey(key, 32) == nil || network == "" {
 		return nil, bad
 	}
-	a := &App{store: store, current: State{Key: key, Events: []Object{}}}
+	a := &App{store: store, current: State{network: network, Key: key, Events: []Object{}}}
 	raw, err := store.Get(stateKey)
 	if err != nil {
 		return nil, err
@@ -80,12 +85,12 @@ func (a *App) read() State { a.mu.Lock(); defer a.mu.Unlock(); return a.current 
 
 func (a *App) Info(context.Context, *abci.RequestInfo) (*abci.ResponseInfo, error) {
 	s := a.read()
-	return &abci.ResponseInfo{Data: "careledger-dev", Version: "1", AppVersion: 1, LastBlockHeight: s.Height, LastBlockAppHash: s.AppHash()}, nil
+	return &abci.ResponseInfo{Data: s.chainID(), Version: "1", AppVersion: 1, LastBlockHeight: s.Height, LastBlockAppHash: s.AppHash()}, nil
 }
 func (a *App) InitChain(_ context.Context, r *abci.RequestInitChain) (*abci.ResponseInitChain, error) {
 	s := a.read()
 	var g Object
-	if s.Height != 0 || r.ChainId != Chain || json.Unmarshal(r.AppStateBytes, &g) != nil || !fields(g, "public_key signer_id") || str(g, "public_key") != s.Key || str(g, "signer_id") != Signer {
+	if s.Height != 0 || r.ChainId != s.chainID() || json.Unmarshal(r.AppStateBytes, &g) != nil || !fields(g, "public_key signer_id") || str(g, "public_key") != s.Key || str(g, "signer_id") != Signer {
 		return nil, bad
 	}
 	return &abci.ResponseInitChain{AppHash: s.AppHash()}, nil
