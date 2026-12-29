@@ -1,0 +1,130 @@
+{
+  "committed_root": "4ee4f1dbec080f34c8bf1e1ae2febccbc3f28d14edfc95d4dc340e1da5ffe0ee",
+  "context_cj1": "{\"base_model_hash\":\"ba383bb4e1a34fff16086df50570a3f609735077e434a63ab6bf5d3d246b5804\",\"feature_contract_hash\":\"d230b84c3a1f44f18554b2608cab675b7c05a832e56367e8ded2fd5ae330abe4\",\"manifest_version\":1,\"round_id\":\"40000000-0000-4000-8000-000000000001\",\"round_number\":1,\"session_id\":\"30000000-0000-4000-8000-000000000001\",\"submission_count\":3,\"training_config_hash\":\"c7375948cc05269ff8643754615d605a6a54c7f5a0ef83c118a8f3adb7245e0a\"}",
+  "enrolled": [
+    "00000000-0000-4000-8000-000000000001",
+    "00000000-0000-4000-8000-000000000002",
+    "00000000-0000-4000-8000-000000000003"
+  ],
+  "entry_cj1": [
+    "{\"artifact_hash\":\"697560f6a0b82bffb8c393b792144de4eaa1ee4304a5669344133032d3cdba6b\",\"hospital_id\":\"00000000-0000-4000-8000-000000000001\",\"sample_count\":10,\"submission_id\":\"20000000-0000-4000-8000-000000000001\",\"update_id\":\"10000000-0000-4000-8000-000000000001\"}",
+    "{\"artifact_hash\":\"284891586cffcc1bb6b115a2d443088fa92aac7e23b8b9045037b9f17ed0e592\",\"hospital_id\":\"00000000-0000-4000-8000-000000000002\",\"sample_count\":20,\"submission_id\":\"20000000-0000-4000-8000-000000000002\",\"update_id\":\"10000000-0000-4000-8000-000000000002\"}",
+    "{\"artifact_hash\":\"12302fcee5320a7c301c70d2ea9dc6be10defbae557226b3b7fe85ea7c9d17a1\",\"hospital_id\":\"00000000-0000-4000-8000-000000000003\",\"sample_count\":30,\"submission_id\":\"20000000-0000-4000-8000-000000000003\",\"update_id\":\"10000000-0000-4000-8000-000000000003\"}"
+  ],
+  "leaves": [
+    "11ae65ba97a9ea2a02428fee6b5c53fd1357f51ad83d3f5f52e497fd4254a335",
+    "4272261d26b03ad78faecad2649d947191aded2bc73c8828363b393435e5f3bf",
+    "202cb298fa68050fcabb4c45fea69c27e0c872aad9e1ba673af4cd759076cb7b"
+  ],
+  "manifest_cj1": "{\"base_model_hash\":\"ba383bb4e1a34fff16086df50570a3f609735077e434a63ab6bf5d3d246b5804\",\"entries\":[{\"artifact_hash\":\"697560f6a0b82bffb8c393b792144de4eaa1ee4304a5669344133032d3cdba6b\",\"hospital_id\":\"00000000-0000-4000-8000-000000000001\",\"sample_count\":10,\"submission_id\":\"20000000-0000-4000-8000-000000000001\",\"update_id\":\"10000000-0000-4000-8000-000000000001\"},{\"artifact_hash\":\"284891586cffcc1bb6b115a2d443088fa92aac7e23b8b9045037b9f17ed0e592\",\"hospital_id\":\"00000000-0000-4000-8000-000000000002\",\"sample_count\":20,\"submission_id\":\"20000000-0000-4000-8000-000000000002\",\"update_id\":\"10000000-0000-4000-8000-000000000002\"},{\"artifact_hash\":\"12302fcee5320a7c301c70d2ea9dc6be10defbae557226b3b7fe85ea7c9d17a1\",\"hospital_id\":\"00000000-0000-4000-8000-000000000003\",\"sample_count\":30,\"submission_id\":\"20000000-0000-4000-8000-000000000003\",\"update_id\":\"10000000-0000-4000-8000-000000000003\"}],\"feature_contract_hash\":\"d230b84c3a1f44f18554b2608cab675b7c05a832e56367e8ded2fd5ae330abe4\",\"manifest_version\":1,\"round_id\":\"40000000-0000-4000-8000-000000000001\",\"round_number\":1,\"session_id\":\"30000000-0000-4000-8000-000000000001\",\"submission_count\":3,\"training_config_hash\":\"c7375948cc05269ff8643754615d605a6a54c7f5a0ef83c118a8f3adb7245e0a\"}",
+  "manifest_digest": "ca15197a8f5c8175cf9b9a283653a9a23cd07a567dfe8490b5d309d9dfffdb38",
+  "p12": "dd22fd523fbede482fad98aca9d64a99097b185178c41c5b3e30d33ec3481c76",
+  "p33": "c605542540d4a2e0a428197c1a26a3a8bb047b775ab9885e0d6d7213d6f77ed5",
+  "proofs": [
+    {
+      "committed_root": "4ee4f1dbec080f34c8bf1e1ae2febccbc3f28d14edfc95d4dc340e1da5ffe0ee",
+      "context": {
+        "base_model_hash": "ba383bb4e1a34fff16086df50570a3f609735077e434a63ab6bf5d3d246b5804",
+        "feature_contract_hash": "d230b84c3a1f44f18554b2608cab675b7c05a832e56367e8ded2fd5ae330abe4",
+        "manifest_version": 1,
+        "round_id": "40000000-0000-4000-8000-000000000001",
+        "round_number": 1,
+        "session_id": "30000000-0000-4000-8000-000000000001",
+        "submission_count": 3,
+        "training_config_hash": "c7375948cc05269ff8643754615d605a6a54c7f5a0ef83c118a8f3adb7245e0a"
+      },
+      "leaf": {
+        "artifact_hash": "697560f6a0b82bffb8c393b792144de4eaa1ee4304a5669344133032d3cdba6b",
+        "hospital_id": "00000000-0000-4000-8000-000000000001",
+        "sample_count": 10,
+        "submission_id": "20000000-0000-4000-8000-000000000001",
+        "update_id": "10000000-0000-4000-8000-000000000001"
+      },
+      "leaf_index": 0,
+      "proof_version": 1,
+      "siblings": [
+        {
+          "hash": "4272261d26b03ad78faecad2649d947191aded2bc73c8828363b393435e5f3bf",
+          "position": "RIGHT"
+        },
+        {
+          "hash": "c605542540d4a2e0a428197c1a26a3a8bb047b775ab9885e0d6d7213d6f77ed5",
+          "position": "RIGHT"
+        }
+      ],
+      "tree_root": "e6143092b50cac208c3591f5dc5639d1d90906666af0727459cc95461fa7fb11",
+      "update_id": "10000000-0000-4000-8000-000000000001"
+    },
+    {
+      "committed_root": "4ee4f1dbec080f34c8bf1e1ae2febccbc3f28d14edfc95d4dc340e1da5ffe0ee",
+      "context": {
+        "base_model_hash": "ba383bb4e1a34fff16086df50570a3f609735077e434a63ab6bf5d3d246b5804",
+        "feature_contract_hash": "d230b84c3a1f44f18554b2608cab675b7c05a832e56367e8ded2fd5ae330abe4",
+        "manifest_version": 1,
+        "round_id": "40000000-0000-4000-8000-000000000001",
+        "round_number": 1,
+        "session_id": "30000000-0000-4000-8000-000000000001",
+        "submission_count": 3,
+        "training_config_hash": "c7375948cc05269ff8643754615d605a6a54c7f5a0ef83c118a8f3adb7245e0a"
+      },
+      "leaf": {
+        "artifact_hash": "284891586cffcc1bb6b115a2d443088fa92aac7e23b8b9045037b9f17ed0e592",
+        "hospital_id": "00000000-0000-4000-8000-000000000002",
+        "sample_count": 20,
+        "submission_id": "20000000-0000-4000-8000-000000000002",
+        "update_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "leaf_index": 1,
+      "proof_version": 1,
+      "siblings": [
+        {
+          "hash": "11ae65ba97a9ea2a02428fee6b5c53fd1357f51ad83d3f5f52e497fd4254a335",
+          "position": "LEFT"
+        },
+        {
+          "hash": "c605542540d4a2e0a428197c1a26a3a8bb047b775ab9885e0d6d7213d6f77ed5",
+          "position": "RIGHT"
+        }
+      ],
+      "tree_root": "e6143092b50cac208c3591f5dc5639d1d90906666af0727459cc95461fa7fb11",
+      "update_id": "10000000-0000-4000-8000-000000000002"
+    },
+    {
+      "committed_root": "4ee4f1dbec080f34c8bf1e1ae2febccbc3f28d14edfc95d4dc340e1da5ffe0ee",
+      "context": {
+        "base_model_hash": "ba383bb4e1a34fff16086df50570a3f609735077e434a63ab6bf5d3d246b5804",
+        "feature_contract_hash": "d230b84c3a1f44f18554b2608cab675b7c05a832e56367e8ded2fd5ae330abe4",
+        "manifest_version": 1,
+        "round_id": "40000000-0000-4000-8000-000000000001",
+        "round_number": 1,
+        "session_id": "30000000-0000-4000-8000-000000000001",
+        "submission_count": 3,
+        "training_config_hash": "c7375948cc05269ff8643754615d605a6a54c7f5a0ef83c118a8f3adb7245e0a"
+      },
+      "leaf": {
+        "artifact_hash": "12302fcee5320a7c301c70d2ea9dc6be10defbae557226b3b7fe85ea7c9d17a1",
+        "hospital_id": "00000000-0000-4000-8000-000000000003",
+        "sample_count": 30,
+        "submission_id": "20000000-0000-4000-8000-000000000003",
+        "update_id": "10000000-0000-4000-8000-000000000003"
+      },
+      "leaf_index": 2,
+      "proof_version": 1,
+      "siblings": [
+        {
+          "hash": "202cb298fa68050fcabb4c45fea69c27e0c872aad9e1ba673af4cd759076cb7b",
+          "position": "RIGHT"
+        },
+        {
+          "hash": "dd22fd523fbede482fad98aca9d64a99097b185178c41c5b3e30d33ec3481c76",
+          "position": "LEFT"
+        }
+      ],
+      "tree_root": "e6143092b50cac208c3591f5dc5639d1d90906666af0727459cc95461fa7fb11",
+      "update_id": "10000000-0000-4000-8000-000000000003"
+    }
+  ],
+  "sample_limit": 100,
+  "synthetic": true,
+  "tree_root": "e6143092b50cac208c3591f5dc5639d1d90906666af0727459cc95461fa7fb11"
+}
