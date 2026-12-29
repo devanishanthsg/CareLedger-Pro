@@ -5,7 +5,7 @@ from time import monotonic, process_time
 
 from threadpoolctl import threadpool_limits
 
-from experiments.comparative_runner import (_operation, admission, aggregation,
+from experiments.comparative_runner import (admission, aggregation,
                                            verify_candidate, build_manifest, wire)
 from experiments.synthetic_integration import _peak
 from ..experiment_authorization import PROFILE, SITES, require
@@ -20,22 +20,26 @@ from .storage import authorize, _acl
 def _publish(ticket, registry, parent, results, counts):
     step = ticket.claim("publish", ("federated",))
     expected = tuple(admission.Expected(
-        _operation(replace(step, site=site), parent.artifact.payload), n)
+        ticket.book.operation(replace(step, site=site), parent.artifact.payload), n)
         for site, n in zip(SITES, counts, strict=True))
     ctx = admission.Context(expected, partial=False, quorum=3)
     rows = tuple(admission.Contribution(r, "completed", "full", 1, r.visits) for r in results)
     snapshot = admission.admit(ctx, rows)
-    require(snapshot.total == 216)
+    require(snapshot.total == ticket.book.training)
     ticket.charge("primary")
     model = aggregation.aggregate(ctx, rows, snapshot=snapshot)
+    ticket.done()
     ticket.charge("verify")
     require(verify_candidate(model, ctx, rows, snapshot=snapshot) is True)
+    ticket.done()
     ticket.charge("manifest")
     manifest = build_manifest(model, ctx, rows, lineage=parent.lineage)
+    ticket.done()
     ticket.charge("accept")
     ticket.book.access.check(131072)
     result = registry.publish("round-" + str(step.round), model, ctx, rows, manifest=manifest)
     require(result.version == step.round and result.parent_sha256 == parent.fingerprint)
+    ticket.done()
     return result
 
 
@@ -46,7 +50,9 @@ def _reuse(provider, initial):
 
 def _execute(provider, book, counts):
     access = book.access
-    initial = initial_record(Lineage("m11-reference", "iid-proxy", PROFILE)).artifact
+    feature = book.policy.feature if book.policy else PROFILE
+    seed = book.policy.expanded_seed if book.policy else None
+    initial = initial_record(Lineage(book.prefix+"reference", "iid-proxy", feature, seed)).artifact
     common = _reuse(provider, initial)
     pooled = initial.state()
     local, scores, stores, updates = {}, {}, {}, []
@@ -77,16 +83,16 @@ def _execute(provider, book, counts):
             elif s.action == "zero":
                 ticket.claim("zero", ("federated",))
                 access.check(131072)
-                line = Lineage("m11-federated-" + s.scenario, s.scenario, PROFILE)
+                line = Lineage(book.prefix+"federated-"+s.scenario, s.scenario, feature, seed)
                 root = access.root / s.scenario
                 root.mkdir()
                 _acl(root)
                 registry = stores[s.scenario] = Registry(root, line)
                 parent = registry.initialize(initial_record(line))
             elif s.action == "fit":
-                parent = registry.get(lineage_id=line.lineage_id, feature=PROFILE)
+                parent = registry.get(lineage_id=line.lineage_id, feature=feature)
                 payload = parent.artifact.payload
-                op = _operation(s, payload)
+                op = book.operation(s, payload)
                 require(wire.dumps(registry.distribute(op, trusted=replace(op))) == payload)
                 result = provider.hospital(ticket, payload)
                 updates.append(result)

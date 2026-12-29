@@ -144,6 +144,8 @@ def verify_manifest(actual, expected):
 
 
 def replay(root):
+    from .ingestion import observe_access
+    observe_access("replay")
     frozen = json.loads(FROZEN.read_text(encoding="utf-8"))
     actual, assignments, durations = generate(root)
     verify_manifest(actual, frozen)

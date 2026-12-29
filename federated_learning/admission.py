@@ -75,7 +75,7 @@ def _operation(op):
     _require(type(op) is Operation and type(op.policy) is Policy, "invalid operation")
     # Re-run strict constructors before equality (True == 1 in Python).
     policy = replace(op.policy)
-    _require(policy == Policy.reference(policy.feature), "unsupported policy")
+    _require(policy == Policy.resolve(policy.feature, policy.expanded_seed), "unsupported policy")
     return replace(op, policy=policy)
 
 
@@ -94,6 +94,10 @@ def _context(ctx):
         _require(op == replace(template, site=op.site), "inconsistent round context")
         _count(item.observations)
         expected[op.site] = Expected(op, item.observations)
+    if template.policy.version == 11:
+        _require(not ctx.partial and ctx.quorum == len(expected) == 3 and
+                 1 <= template.round_number <= 3 and template.parent_version == template.round_number - 1,
+                 "expanded round requires full roster and matching parent")
     ordered = tuple(expected[s] for s in SITES if s in expected)
     return Context(ordered, ctx.partial, ctx.quorum), expected
 

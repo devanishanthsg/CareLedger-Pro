@@ -58,6 +58,8 @@ def _allocation(labels, history):
 
 
 class HeartProvider:
+    spec = heart.MINIMAL
+
     def __init__(self, access):
         require(type(access) is Access)
         self.access = access
@@ -110,12 +112,12 @@ class HeartProvider:
         self._check(ticket)
         s = ticket.step
         require(s.arm in ("local", "federated") and s.action == "fit")
-        op = _operation(s, payload)
+        op = ticket.book.operation(s, payload)
         rows = self._ranges[s.scenario, s.site]
         client = HospitalClient(s.site)
         try:
             x, y = self._train
-            scope = client._prepare(s.scenario, heart.MINIMAL, s.visits, x[rows], y[rows],
+            scope = client._prepare(s.scenario, self.spec, s.visits, x[rows], y[rows],
                                     population="verified-training")
             permit = PilotPermit(ticket, client, scope, op)
             result = local_training.train_local(client, scope, payload, replace(op), trusted=op,
@@ -129,19 +131,19 @@ class HeartProvider:
         self._check(ticket)
         s = ticket.claim("fit", ("central",))
         x, y = self._train
-        require(s.scenario == "shared" and len(y) == s.visits == 216)
+        require(s.scenario == "shared" and len(y) == s.visits == ticket.book.training)
         order = epoch_order(parent.config, s.round - 1, len(y))
         model = SGDClassifier(**parent.config.settings())
         w, b = parent.extract()
         self._check(ticket)
         model.fit(x[order].astype(np.float64), y[order], coef_init=w, intercept_init=b)
-        require(model.n_iter_ == 1 and model.t_ == 217 and np.array_equal(model.classes_, [0, 1]))
-        return State(heart.MINIMAL, parent.config, model.coef_, model.intercept_)
+        require(model.n_iter_ == 1 and model.t_ == len(y)+1 and np.array_equal(model.classes_, [0, 1]))
+        return State(self.spec, parent.config, model.coef_, model.intercept_)
 
     def score(self, ticket, state, *, partition="validation"):
         require(partition == "validation")
         self._check(ticket)
         ticket.claim("score", ("central", "local", "federated"))
         x, y = self._validation
-        require(len(y) == 43)
-        return evaluate(y, probabilities(heart.MINIMAL, state, x)[:, 1], 0.5)
+        require(len(y) == ticket.book.validation)
+        return evaluate(y, probabilities(self.spec, state, x)[:, 1], 0.5)

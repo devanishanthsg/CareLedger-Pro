@@ -60,6 +60,8 @@ def inspect_row(schema, row, tables):
 
 def validated_rows(path, schema, tables=None):
     """Local-only access. Use on fingerprinted inputs and consume to EOF."""
+    from .ingestion import observe_access
+    observe_access(schema.name)
     for row in rows(path, schema):
         for key, status in inspect_row(schema, row, tables or {}):
             if status == "unexpected":

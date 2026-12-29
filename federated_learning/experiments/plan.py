@@ -20,7 +20,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def proposal():
+def proposal(*, historical_sources=None):
     frozen, names = _metadata()
     study = frozen["studies"]["heart"]
     release = json.loads((PROJECT / "docs/m01/heart-disease-acquisition-manifest.json").read_bytes())
@@ -57,7 +57,7 @@ def proposal():
         resources=dict(seconds=1800, threads=1, peak=2**30, temporary=10000000,
                        retained=2**20, target=3000000000, hard=4000000000, free=2**30),
         retention="private 6 local + 1 pooled + two federated histories v0-3, plan, receipt, ledger, aggregate metrics, resources and provenance until M12 review",
-        disclosure="no public results without review", implementation_sha256=sources))
+        disclosure="no public results without review", implementation_sha256=historical_sources if historical_sources is not None else sources))
 
 
 def verified_plan():

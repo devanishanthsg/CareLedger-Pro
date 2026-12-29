@@ -36,7 +36,10 @@ class Controls(TestCase):
                              rev + ":federated_learning/local_training.py"], cwd=plan.PROJECT)
         self.assertEqual(sha256(data).hexdigest(),
                          "efaedfa0c0a7f72b3b4236b8b21a63e93e09ae151ab383e75cf240502f233a61")
-        self.assertEqual(sha256(plan.verified_plan()).hexdigest(), plan.digest(plan.proposal()))
+        from federated_learning.experiments.matrix import historical, PILOT
+        self.assertEqual(sha256(historical()).hexdigest(), PILOT)
+        with self.assertRaises(PermissionError):
+            plan.verified_plan()  # current code is not the frozen pilot
         with patch.object(plan, "proposal", return_value=b"altered"), self.assertRaises(PermissionError):
             plan.verified_plan()
 

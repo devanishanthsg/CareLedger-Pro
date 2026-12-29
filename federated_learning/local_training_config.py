@@ -1,5 +1,5 @@
-"""Closed synthetic execution policy, separate from revision 1 state metadata."""
-from dataclasses import asdict, dataclass
+"""Closed reference and M11 expanded execution policies, separate from revision 1 state metadata."""
+from dataclasses import replace, asdict, dataclass
 from hashlib import sha256
 import json
 
@@ -43,6 +43,18 @@ class Policy:
         return cls(task=spec.task, feature=feature, revision=spec.version,
                    feature_sha256=identity(spec)["feature_sha256"], eta0=eta, alpha=alpha)
 
+    @classmethod
+    def expanded(cls, feature, seed):
+        return replace(cls.reference(feature), version=11, experiment_seed=seed)
+
+    @classmethod
+    def resolve(cls, feature, seed):
+        return cls.reference(feature) if seed is None else cls.expanded(feature, seed)
+
+    @property
+    def expanded_seed(self):
+        return None if self.version == 1 else self.experiment_seed
+
     def __post_init__(self):
         spec, _, eta, alpha = _reference(self.feature)
         info = identity(spec)
@@ -51,7 +63,12 @@ class Policy:
         require((self.task, self.feature, self.revision, self.feature_sha256) ==
                 (info["task"], info["feature_id"], info["feature_revision"], info["feature_sha256"]))
         require(all(type(v) is int for v in (self.version, self.local_epochs, self.experiment_seed)))
-        require((self.version, self.local_epochs, self.experiment_seed) == (1, 1, 42))
+        require(self.local_epochs == 1)
+        if self.version == 11:
+            require(self.experiment_seed in (42, 123, 2026) and self.feature in
+                    ("diabetes-expanded-v2", "heart-minimal-v1", "readmission-minimal-v1"))
+        else:
+            require((self.version, self.experiment_seed) == (1, 42))
         require(type(self.eta0) is float and type(self.alpha) is float)
         require((self.eta0, self.alpha) == (eta, alpha))
         require(self.weighting == "unweighted" and self.lifecycle == "fresh-per-epoch")
@@ -65,5 +82,5 @@ class Policy:
 def carrier(policy):
     require(type(policy) is Policy)
     spec, epochs, eta, alpha = _reference(policy.feature)
-    require(policy == Policy.reference(policy.feature))
-    return spec, config_type(spec)(seed=42, epochs=epochs, eta0=eta, alpha=alpha, threshold=0.5)
+    require(replace(policy) == Policy.resolve(policy.feature, policy.expanded_seed))
+    return spec, config_type(spec)(seed=policy.experiment_seed, epochs=epochs, eta0=eta, alpha=alpha, threshold=0.5)

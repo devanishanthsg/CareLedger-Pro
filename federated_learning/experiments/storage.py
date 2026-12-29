@@ -7,7 +7,7 @@ import subprocess
 from time import monotonic, time
 
 from experiments.synthetic_integration import _peak
-from ..model_registry import _root, _read, _stage
+from ..model_registry import _root, _read, _stage, disk_event
 from ..model_artifacts import _canonical
 from ..experiment_authorization import require
 from .plan import PROJECT, verified_plan, digest
@@ -105,6 +105,7 @@ class Access:
         else:
             require(not os.path.lexists(target))
         os.replace(_stage(self.root, data), target)
+        disk_event(self.root, "replace" if replace else "install")
         require(_read(target) == data)
         self.check()
 

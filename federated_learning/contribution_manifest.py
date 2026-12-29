@@ -20,7 +20,7 @@ def _encode(batch, candidate, lineage):
     ctx = batch.context
     op = batch.entries[0].operation
     p = op.policy
-    if Lineage(op.session, op.scenario, p.feature) != lineage:
+    if Lineage(op.session, op.scenario, p.feature, p.expanded_seed) != lineage:
         raise ValueError
     contributors = []
     for entry in batch.entries:

@@ -1,5 +1,7 @@
 """Single-writer, trusted local filesystem registry. No network or optimizer."""
 from functools import wraps
+from contextvars import ContextVar
+
 from hashlib import sha256
 import json
 import os
@@ -14,12 +16,20 @@ from types import SimpleNamespace
 from .admission import MAX_TOTAL, SITES, _operation
 from .contribution_manifest import Manifest
 from .global_state import restore
-from .local_training_config import Policy
 from .model_artifacts import Lineage, _canonical, initial_record, verify_initial
 from .model_lifecycle import Lifecycle, _successor
 
 _LOCK = Lock()
 _LIMIT = 16384
+
+
+disk_observer = ContextVar("registry_disk", default=None)
+
+
+def disk_event(path, event, extra=0):
+    observer = disk_observer.get()
+    if observer is not None:
+        observer(path, event, extra)
 
 
 class Unconfirmed(RuntimeError):
@@ -91,12 +101,14 @@ def _blob(root, kind, key):
 
 
 def _stage(root, data):
+    disk_event(root, "reserve", len(data))
     _check(shutil.disk_usage(root).free >= 2**30 + len(data) + 65536)
     with tempfile.NamedTemporaryFile(dir=root, prefix="stage-", delete=False) as stream:
         stream.write(data)
         stream.flush()
         os.fsync(stream.fileno())
         path = Path(stream.name)
+    disk_event(root, "create")
     _check(_read(path) == data)
     return path
 
@@ -113,6 +125,7 @@ def _install(root, kind, data):
         else:
             os.link(staged, path)
             staged.unlink()
+        disk_event(root, "install")
     _check(_blob(root, kind, key) == data)
     return key
 
@@ -155,7 +168,7 @@ def _roster(rows, accepted=False):
 
 def _recover_link(root, parent, doc):
     line = parent.lineage
-    p = Policy.reference(line.feature)
+    p = line.policy
     raw = _blob(root, "manifest-", doc["manifest"])
     m = _object(raw)
     expected = _roster(m["expected"])
@@ -175,6 +188,9 @@ def _recover_link(root, parent, doc):
         aggregation_policy=policy, candidate_sha256=doc["artifact"], total=total,
         contributors=m["contributors"], quorum=m["quorum"], participation=m["participation"],
         expected=m["expected"])))
+    if p.version == 11:
+        _check(list(accepted) == list(SITES) and m["participation"] == "full"
+               and m["quorum"] == 3 and number == parent.version + 1 <= 3)
     request = doc["request_id"]
     _check(type(request) is str and re.fullmatch("[A-Za-z0-9_.-]{1,64}", request))
     # Rebuild record identity from stored metadata only. No candidate verification claim.
@@ -230,6 +246,7 @@ def _commit(root, line, old, record):
         _check(_read(target) == old)
     try:
         os.replace(staged, target)
+        disk_event(root, "replace")
         _check(_history(root, line, _read(target))[-1] == record)
     except Exception:
         raise Unconfirmed("reopen and reconcile publication") from None
@@ -285,7 +302,8 @@ class Registry:
         op, authority = _operation(operation), _operation(trusted)
         _check(op == authority and op.session == self._line.session
                and op.scenario == self._line.scenario
-               and op.policy == Policy.reference(self._line.feature)
+               and op.policy == self._line.policy
+               and (op.policy.version == 1 or op.round_number == record.version + 1 <= 3)
                and op.parent_version == record.version and op.parent_sha256 == record.fingerprint
                and (record.version == 0 or op.round_number > record.producing_round))
         return restore(record.artifact.payload, op, trusted=authority)

@@ -95,6 +95,8 @@ class VerifiedPartitions:
 
     def supervised(self, binding, partition, inputs):
         """Stream (selected predictor tuple, binary label) in verified source order."""
+        from .ingestion import observe_access
+        observe_access(partition)
         number = partition_number(partition)
         self._check(binding)
         require(type(inputs) is tuple and inputs and all(type(k) is str for k in inputs))
@@ -106,6 +108,9 @@ class VerifiedPartitions:
     @contextmanager
     def grouped_training(self, binding, inputs):
         """Consume one verified readmission training stream before using any rows."""
+        from .ingestion import observe_access
+        observe_access("grouped")
+        observe_access("training")
         self._check(binding)
         require(binding.study == "readmission")
         require(type(inputs) is tuple and all(type(k) is str for k in inputs))

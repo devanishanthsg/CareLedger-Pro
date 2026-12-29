@@ -15,28 +15,35 @@ NESTED = ("primary", "verify", "manifest", "accept")
 _LOCK = Lock()
 
 
-def schedule(counts):
+def schedule(counts, training=216, validation=43, seed=42):
+    require(type(seed) is int and seed in (42, 123, 2026))
     require(set(counts) == set(SCENARIOS))
     for row in counts.values():
-        require(len(row) == 3 and all(type(n) is int and n > 0 for n in row) and sum(row) == 216)
-    steps = tuple(replace(s, visits=216 if s.arm == "central" else
+        require(len(row) == 3 and all(type(n) is int and n > 0 for n in row) and sum(row) == training)
+    steps = tuple(replace(s, seed=seed, visits=training if s.arm == "central" else
                           counts[s.scenario][SITES.index(s.site)]) if s.action == "fit"
-                  else s for s in STEPS)
+                  else replace(s, seed=seed) for s in STEPS)
     total = Counter()
     for step in steps:
         total.update(step.cost())
         if step.action == "score":
-            total["prediction_visits"] += 43
-    require(total == Counter(CAPS) and len(steps) == 60)
+            total["prediction_visits"] += validation
+    require(total == Counter(dict(CAPS, visits=training*15, prediction_visits=validation*13)) and len(steps) == 60)
     return steps
 
 
 class Journal:
     def __init__(self, access, counts):
-        require(type(access) is Access)
+        from .batch import SeedAccess
+        require(type(access) in (Access, SeedAccess))
+        self.policy = access.policy if type(access) is SeedAccess else None
+        self.training, self.validation = access.sizes if self.policy else (216, 43)
+        self.prefix = access.prefix if self.policy else "m11-"
         access.check()
         self.access = access
-        self.steps = schedule(counts)
+        self.steps = schedule(counts, self.training, self.validation,
+                              self.policy.experiment_seed if self.policy else 42)
+        self.completed_nested = 0
         self.index = self.nested = 0
         self.active = None
         self.state = "ready"
@@ -44,17 +51,28 @@ class Journal:
         self.access.save("ledger", self._bytes())
 
     def _bytes(self):
-        remaining = Counter(CAPS)
+        remaining = Counter(dict(CAPS, visits=15*self.training, prediction_visits=13*self.validation))
         for s in self.steps[:self.index]:
             remaining.subtract(s.cost())
             if s.action == "score":
-                remaining["prediction_visits"] -= 43
+                remaining["prediction_visits"] -= self.validation
         body = dict(schema="m11-heart-account-v1", plan=self.access.plan_id,
                     schedule=self.binding, index=self.index, state=self.state,
                     remaining=dict(remaining), nested=self.nested,
                     charges={k: self.nested // 4 + int(i < self.nested % 4)
                              for i, k in enumerate(NESTED)})
+        if self.policy:
+            body.update(schema="m11-seed-v1", policy=self.policy.fingerprint,
+                        attempted=self.index, completed=self.index-int(self.state in ("reserved","failed")),
+                        nested_completed=self.completed_nested)
         return _canonical(dict(body, checksum=digest(_canonical(body))))
+
+    def operation(self, step, payload):
+        from experiments.comparative_runner import _operation
+        op = _operation(step, payload)
+        if self.policy:
+            op = replace(op, policy=self.policy, session=self.prefix+step.arm+"-"+step.scenario)
+        return op
 
     def verify(self):
         self.access.check()
@@ -76,7 +94,9 @@ class Journal:
         try:
             yield ticket
             self.verify()
-            require(ticket.used and (step.action != "publish" or ticket.cursor == 4))
+            require(ticket.used)
+            if step.action == "publish":
+                require(ticket.cursor == 4 and (not self.policy or self.completed_nested == self.nested))
         except BaseException:
             self.active = None
             self.verify()
@@ -106,9 +126,17 @@ class Ticket:
             self.used = True
             return self.step
 
+    def done(self):
+        if self.book.policy:
+            self.check()
+            require(self.book.completed_nested + 1 == self.book.nested)
+            self.book.completed_nested += 1
+            self.book._persist()
+
     def charge(self, name):
         with _LOCK:
             self.check()
+            require(not self.book.policy or self.book.completed_nested == self.book.nested)
             require(self.used and self.step.action == "publish" and self.cursor < 4
                     and NESTED[self.cursor] == name and self.book.nested < 24)
             self.cursor += 1
@@ -119,8 +147,9 @@ class Ticket:
 class PilotPermit:
     """One live M08 client and operation. Recheck durable reservation at fit."""
     def __init__(self, ticket, client, scope, op):
+        from .batch import SeedAccess
         require(type(ticket) is Ticket and type(ticket.book) is Journal
-                and type(ticket.book.access) is Access)
+                and type(ticket.book.access) in (Access, SeedAccess))
         self.ticket, self.client, self.scope, self.op = ticket, client, scope, op
         self.completed = self.visits = 0
 
@@ -136,8 +165,8 @@ class PilotPermit:
                 and operation == self.op and operation.site == s.site
                 and operation.scenario == s.scenario and operation.round_number == s.round
                 and operation.parent_version == s.round - 1
-                and operation.session == "m11-" + s.arm + "-" + s.scenario
-                and operation.policy == Policy.reference(PROFILE)
+                and operation.session == self.ticket.book.prefix + s.arm + "-" + s.scenario
+                and operation.policy == (self.ticket.book.policy or Policy.reference(PROFILE))
                 and s.action == "fit" and s.arm in ("local", "federated"))
 
     def _reserve(self, operation, n):
