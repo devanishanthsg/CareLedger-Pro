@@ -1,0 +1,121 @@
+{
+  "dependencies_sha256": {
+    "docs/m08/module-verification-manifest.json": "d840a4533cdc05d72c39dfca07384cd9f403c209a7e80eaf3a2da52c58ed83dd",
+    "docs/m09/module-verification-manifest.json": "18109a6ebe0dfbf673ff7cc495d9c1f8e6d6cf03819e4e57199b723e5286abfa"
+  },
+  "exclusions": "Manifest excludes itself and its containing commit. Historical hashes use original Git blob bytes.",
+  "m09_commit": "a053b754d27b1a69498ee376b1efd0e13fc511d2",
+  "publications": {
+    "1": {
+      "commit": "e737e3b8ae427c1af75debe86aed6acd2f163217",
+      "files": {
+        "docs/m10/architecture.md": {
+          "blob": "e973e4723b70c5d282e2c12648c133293d26ad67",
+          "sha256": "e5402753089934a91d2ed8638f5f2074e0afb088d1e6c3b2a367778b9ff5bfbe"
+        },
+        "docs/m10/artifact-and-integrity-specification.md": {
+          "blob": "3dc8d437e3d7935cb2566d0b7247d9ea96181a1b",
+          "sha256": "42361e7f8e7033eb16b44ef8cde766fca6e30a86c678cbd459e099669a954fe2"
+        },
+        "docs/m10/model-lifecycle-specification.md": {
+          "blob": "6e6471b9cc499e9686f368b61718f6e1b3ddad6e",
+          "sha256": "a3bc864c98803cdb451275ed2ecfa3eea97d5707e8983636064724d04e3bd667"
+        },
+        "docs/m10/task-01-implementation-report.md": {
+          "blob": "732dcdbaf9bf08c46090e52c67ba6a32f3a28b4d",
+          "sha256": "85d7d2fb37421f96a4b1626a8bbf19daf8baf30e838c262b2be0c4afdb05e5b9"
+        },
+        "docs/m10/verification-plan.md": {
+          "blob": "e05c43a00a9efcfd894a427e11860067a28757bd",
+          "sha256": "fb8c6757e9edc0c45ed24a80f9bb5fc6d0ef576b4090ece404d1f830094332a7"
+        }
+      }
+    },
+    "2": {
+      "commit": "ef91a3457e7ec20e054c9d0eed90c271e7eb8700",
+      "files": {
+        "docs/m10/model-initialization.md": {
+          "blob": "d67bc908ac46a895f622678f8765a4538650203d",
+          "sha256": "94f679cfedab9ad03cbc04bfbe2a2435eb014558bd48c34a847808a92d5811bd"
+        },
+        "docs/m10/task-02-implementation-report.md": {
+          "blob": "503bf92e4e7cb43fd4946fa7a5d69cb50a89de31",
+          "sha256": "cec78b642c79fa3d311c64a3379603fa63fa32aab3ccc3fd0b420ce83318af5b"
+        },
+        "federated_learning/model_artifacts.py": {
+          "blob": "56c99ab69e51162c1be655e828664f52a951e81c",
+          "sha256": "7a98d3fa2abf10f979edc17ec167162ee21ded7436f92d95afc257b3ffc97932"
+        },
+        "tests/test_model_artifacts.py": {
+          "blob": "1bebcb3d802310d0854b346dca5999c62bfeeafa",
+          "sha256": "d6e4cf3246624bd17a83f56fce24ef5f401774e73f2d80a9be8a262600de11d9"
+        }
+      }
+    },
+    "3": {
+      "commit": "72ae5589b5a966b23df3046f2ea4a815acbab979",
+      "files": {
+        "docs/m10/contribution-provenance.md": {
+          "blob": "cd58d13d58f8f91e533e4aaee025f5f96ffa4836",
+          "sha256": "6c38ac067d56387dcabad432d9b980d4a359045cb53b11a0cb260468e75c8539"
+        },
+        "docs/m10/successor-lifecycle.md": {
+          "blob": "0b3f0b50ec19bb845f8c93c4a01c5ecc91db2d5d",
+          "sha256": "d45f4e7593b134ad0754e18aabbb8fc352f29a9cfcbc4e74c755506598cb841c"
+        },
+        "docs/m10/task-03-implementation-report.md": {
+          "blob": "a19c92f22dbcffe070986852ecf5352ec152ad7a",
+          "sha256": "e0058480541e0ed45e6715145b6a176b5e43a3130cc665ab1ae617cf61758934"
+        },
+        "federated_learning/contribution_manifest.py": {
+          "blob": "076f3f7f56d3933beb67a46f9cbd9ff1d75199fa",
+          "sha256": "bf6b2c71e5b3e4429d36549d4ce3366e4c60114f686c2eb8b9d9d0093f3353e8"
+        },
+        "federated_learning/model_lifecycle.py": {
+          "blob": "0578aaf2ae6e060eb73ea701ad7548e021f723e7",
+          "sha256": "e453d721bcfe9be02c9f9928ad4cf9296a7486a6dfe2b5b4bb06ac6a12bbb14c"
+        },
+        "tests/test_model_lifecycle.py": {
+          "blob": "244df99c5b7653ee643e869ac04d5cd2d6b18929",
+          "sha256": "28dd487a2ef1fd5504753de1209a463b6959b7108737c12e19d0f1f75ae960b1"
+        }
+      }
+    },
+    "4": {
+      "commit": "64a09f02671de18904667cf5476527cfc7f32779",
+      "files": {
+        "docs/m10/distribution-and-recovery.md": {
+          "blob": "b54fb4e907a97dec73177620d9d913963bdbbc76",
+          "sha256": "91390ced53a21fa5b8000059d69634d776fdf7d3a50cd5585e3aa23a8373214b"
+        },
+        "docs/m10/local-model-registry.md": {
+          "blob": "89ea177aae87d5648033b61ad089f047ad6e1ba8",
+          "sha256": "2b91b0d0359ebdba771f5dc0c536752eaeea815a1607a7daf2212bc3555d2b2a"
+        },
+        "docs/m10/task-04-implementation-report.md": {
+          "blob": "a09377109131e70fcee3588a192d74b04a3dd0a5",
+          "sha256": "0c36c6dc5e92dd611cc77d2c1aee0d50860df8e7e97fd2c173daf1b0c7026762"
+        },
+        "federated_learning/model_lifecycle.py": {
+          "blob": "1aeb80407fba6d90cbdc6f639007d817afec410b",
+          "sha256": "a32f2ce22fea497eaf329a425f962676b08c610f2570ff6681d24d60c83a4ead"
+        },
+        "federated_learning/model_registry.py": {
+          "blob": "806fc4fc3c92576f2efba8be18c1d72875d837a3",
+          "sha256": "d88d1bde9b57761715179cc5d7ebe54326b92bb6fe5f93dfeab7610bf0182bad"
+        },
+        "tests/test_model_registry.py": {
+          "blob": "7f159a6104245f07c5f945d42c5ff18fd2ed174c",
+          "sha256": "b4101313d78b91f6717b006d0d8b84edf4d80c4661670360b050996c872e0bc0"
+        }
+      }
+    }
+  },
+  "schema": "careledger-m10-verification-v1",
+  "task05_files_sha256": {
+    "docs/m10/m11-handover.md": "c99630358153ad28491c6d43a42af72b7e12a13fb2cefa45ec738f1836a5fdf3",
+    "docs/m10/module-closure-report.md": "a7bda953675d4fea903f0ab87e224ba35a9c67205885b19f30bfab3fb15afa48",
+    "docs/m10/task-05-implementation-report.md": "73735aa7afb54c635445d7da13a490c877fd6345faf5541c6d1d15da14b1298d",
+    "tests/test_m10_closure.py": "2ea4a11781b8a6f170c8b4c263941bc41e93adc8786247571e5cb996eb7d713c"
+  }
+}
