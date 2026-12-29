@@ -1,4 +1,4 @@
-"""Sequential synthetic-only local SGD. No dataset loader or public transport."""
+"""Sequential scoped local SGD. No dataset loader or public transport."""
 from dataclasses import dataclass, field
 from math import isfinite
 from time import monotonic
@@ -57,13 +57,18 @@ def _guard(deadline, cancelled):
 
 
 def _scope(client, scope, op, width):
+    _context(client, scope, op, width)
+    require(scope.population == "synthetic" and 0 < scope.count <= 60)
+
+
+def _context(client, scope, op, width):
     require(type(client) is HospitalClient and type(scope) is Scope and client.state == "ready")
     policy = op.policy
-    require(scope.population == "synthetic" and scope.site == op.site and scope.scenario == op.scenario)
+    require(scope.site == op.site and scope.scenario == op.scenario)
     require((scope.task, scope.feature, scope.revision, scope.feature_sha256, scope.width) ==
             (policy.task, policy.feature, policy.revision, policy.feature_sha256, width))
     require(scope.eligibility == "M02-04.1" and scope.split == "M02-05.1")
-    require(type(scope.count) is int and 0 < scope.count <= 60)
+    require(type(scope.count) is int)
     require(client.metadata() == dict(site=op.site, state="ready", task=policy.task,
                                       feature=policy.feature, revision=policy.revision,
                                       scenario=op.scenario))
@@ -73,9 +78,13 @@ def train_local(client, scope, payload, operation, *, trusted, budget, synthetic
                 deadline=None, cancelled=None):
     """Return a validated complete update or raise. The issuer owns client closure."""
     start = monotonic()
-    if synthetic is not True:
-        raise PermissionError("synthetic authorization required")
-    require(type(budget) is Budget and type(operation) is Operation and type(trusted) is Operation)
+    if synthetic is True:
+        require(type(budget) is Budget)
+    else:
+        from .heart_smoke import _Permit
+        if synthetic is not False or type(budget) is not _Permit:
+            raise PermissionError("local authorization required")
+    require(type(operation) is Operation and type(trusted) is Operation)
     require(operation == trusted)
     if deadline is None:
         deadline = start + 900
@@ -84,7 +93,11 @@ def train_local(client, scope, payload, operation, *, trusted, budget, synthetic
     _guard(deadline, cancelled)
     policy = trusted.policy
     spec, config = carrier(policy)
-    _scope(client, scope, trusted, spec.dimension)
+    if synthetic:
+        _scope(client, scope, trusted, spec.dimension)
+    else:
+        _context(client, scope, trusted, spec.dimension)
+        budget.authorize(client, scope, trusted)
     parent = restore(payload, operation, trusted=trusted)
     x, y = client.dataset(scope, partition="training")
     n = scope.count
@@ -99,6 +112,7 @@ def train_local(client, scope, payload, operation, *, trusted, budget, synthetic
     with threadpool_limits(limits=1):
         _guard(deadline, cancelled)
         budget._reserve(trusted, n)
+        _guard(deadline, cancelled)
         try:
             model.fit(features, labels, coef_init=w, intercept_init=b)
         except Exception:
