@@ -82,7 +82,11 @@ def train_local(client, scope, payload, operation, *, trusted, budget, synthetic
         require(type(budget) is Budget)
     else:
         from .heart_smoke import _Permit
-        if synthetic is not False or type(budget) is not _Permit:
+        if type(budget) is not _Permit:
+            from .experiments.accounting import PilotPermit
+            if type(budget) is not PilotPermit:
+                raise PermissionError("local authorization required")
+        if synthetic is not False:
             raise PermissionError("local authorization required")
     require(type(operation) is Operation and type(trusted) is Operation)
     require(operation == trusted)
