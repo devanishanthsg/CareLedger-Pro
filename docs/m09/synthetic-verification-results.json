@@ -1,0 +1,790 @@
+{
+  "scope": "M09 Task 04 synthetic only, sequential local CPU",
+  "policy": "m09-full-sample-v1",
+  "order": "ascending then descending",
+  "participation": "A/B full, C/D explicit partial, quorum two",
+  "primary_calls": 40,
+  "verification_calls": 40,
+  "recomputations": 40,
+  "reference_batches": 20,
+  "reproducible_pairs": 20,
+  "primary_s": 2.2775120999995124,
+  "verification_s": 4.248918400004186,
+  "verification_to_primary": 1.8655964111036316,
+  "reference_s": 0.006824599995525205,
+  "matrix_s": 7.828634900000907,
+  "cpu_s": 7.671875,
+  "windows_process_peak_working_set_bytes": 155021312,
+  "records": [
+    {
+      "profile": "diabetes-expanded-v2",
+      "case": "A",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        20,
+        20,
+        20
+      ],
+      "accepted_counts": [
+        20,
+        20,
+        20
+      ],
+      "total": 60,
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "payload_bytes": 798,
+      "synthetic_state_sha256": "b6659b8b937093881bf3f9c106f79bfd3a96984fcf24f43e8256d0a8908d6696",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.07163670000045386,
+        0.06450030000087281
+      ],
+      "verification_s": [
+        0.13288740000098187,
+        0.14437850000103936
+      ],
+      "reference_s": 0.00045929999942018185
+    },
+    {
+      "profile": "diabetes-expanded-v2",
+      "case": "B",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        50,
+        30,
+        20
+      ],
+      "accepted_counts": [
+        50,
+        30,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "payload_bytes": 798,
+      "synthetic_state_sha256": "d8ee15e0de337704de5e4f4787f91cb071bd847b84b4aad826c3a56c9f5c89c3",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.0776064999990922,
+        0.07877870000083931
+      ],
+      "verification_s": [
+        0.15047709999998915,
+        0.12684210000043095
+      ],
+      "reference_s": 0.0003997999992861878
+    },
+    {
+      "profile": "diabetes-expanded-v2",
+      "case": "C",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        25,
+        10,
+        25
+      ],
+      "accepted_counts": [
+        25,
+        25
+      ],
+      "total": 50,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "payload_bytes": 798,
+      "synthetic_state_sha256": "e5f595dc011c12de27de51a1118e516b340afd3ad1710ba2289587626e11bcf2",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.05278050000015355,
+        0.055593600000065635
+      ],
+      "verification_s": [
+        0.09324879999985569,
+        0.09719100000074832
+      ],
+      "reference_s": 0.0006898999999975786
+    },
+    {
+      "profile": "diabetes-expanded-v2",
+      "case": "D",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        80,
+        10,
+        20
+      ],
+      "accepted_counts": [
+        80,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.8,
+        0.2
+      ],
+      "payload_bytes": 798,
+      "synthetic_state_sha256": "b3bcca71ce584aea60894f1b3ca021886191d611eb2da676166a098633e63843",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.04841830000077607,
+        0.05759880000005069
+      ],
+      "verification_s": [
+        0.09368309999990743,
+        0.09531390000120155
+      ],
+      "reference_s": 0.000323799999023322
+    },
+    {
+      "profile": "heart-minimal-v1",
+      "case": "A",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        20,
+        20,
+        20
+      ],
+      "accepted_counts": [
+        20,
+        20,
+        20
+      ],
+      "total": 60,
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "payload_bytes": 524,
+      "synthetic_state_sha256": "cf76962d961db9aeb896241fed5f8304ec32ed6e2c74db578251b6fb273fa715",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.05171709999922314,
+        0.05288710000058927
+      ],
+      "verification_s": [
+        0.09276879999924859,
+        0.09071439999934228
+      ],
+      "reference_s": 0.00021080000078654848
+    },
+    {
+      "profile": "heart-minimal-v1",
+      "case": "B",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        50,
+        30,
+        20
+      ],
+      "accepted_counts": [
+        50,
+        30,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "payload_bytes": 524,
+      "synthetic_state_sha256": "7ae033930367e3703214721ceea1245bb1d89c77b0394c3d7da7dff9bb48aea4",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.047391799998877104,
+        0.0509159000012005
+      ],
+      "verification_s": [
+        0.09689939999952912,
+        0.11829450000004726
+      ],
+      "reference_s": 0.00019249999968451448
+    },
+    {
+      "profile": "heart-minimal-v1",
+      "case": "C",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        25,
+        10,
+        25
+      ],
+      "accepted_counts": [
+        25,
+        25
+      ],
+      "total": 50,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "payload_bytes": 524,
+      "synthetic_state_sha256": "bd8c8a21cba07e0fd6e4cbe46ba075fddf0adfe7307ebe46b25ca46647822b26",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.0369790999993711,
+        0.0421595999996498
+      ],
+      "verification_s": [
+        0.06805420000091544,
+        0.06914359999973385
+      ],
+      "reference_s": 0.00016400000095018186
+    },
+    {
+      "profile": "heart-minimal-v1",
+      "case": "D",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        80,
+        10,
+        20
+      ],
+      "accepted_counts": [
+        80,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.8,
+        0.2
+      ],
+      "payload_bytes": 524,
+      "synthetic_state_sha256": "f8115afed6726234896447e00bc89aeff1b8414e1a89a4505af60c500ceedf33",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.04040299999905983,
+        0.03802210000139894
+      ],
+      "verification_s": [
+        0.0702461000000767,
+        0.07151479999993171
+      ],
+      "reference_s": 0.00015419999908772297
+    },
+    {
+      "profile": "heart-expanded-v2",
+      "case": "A",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        20,
+        20,
+        20
+      ],
+      "accepted_counts": [
+        20,
+        20,
+        20
+      ],
+      "total": 60,
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "payload_bytes": 754,
+      "synthetic_state_sha256": "a30d25db2bbb02ef8f01115d3041503c083ff1779b9020e1c0f914f8eed8f987",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.07442949999858683,
+        0.07329649999883259
+      ],
+      "verification_s": [
+        0.12819239999953425,
+        0.13732270000036806
+      ],
+      "reference_s": 0.00036130000080447644
+    },
+    {
+      "profile": "heart-expanded-v2",
+      "case": "B",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        50,
+        30,
+        20
+      ],
+      "accepted_counts": [
+        50,
+        30,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "payload_bytes": 754,
+      "synthetic_state_sha256": "123ff6dc42a2aef4a926aef9dbe5e5b2c594f3d40772e041f9669096658c1bd9",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.07417290000012144,
+        0.07198969999990368
+      ],
+      "verification_s": [
+        0.1349265999997442,
+        0.13212960000055318
+      ],
+      "reference_s": 0.0003817999986495124
+    },
+    {
+      "profile": "heart-expanded-v2",
+      "case": "C",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        25,
+        10,
+        25
+      ],
+      "accepted_counts": [
+        25,
+        25
+      ],
+      "total": 50,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "payload_bytes": 754,
+      "synthetic_state_sha256": "9f91794bc4b17cffe09335e2bb31bb2c22210688c1107bd97a3af2c3324df7b9",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.054270399999950314,
+        0.05392260000007809
+      ],
+      "verification_s": [
+        0.11027709999871149,
+        0.10848079999959737
+      ],
+      "reference_s": 0.0002932999996119179
+    },
+    {
+      "profile": "heart-expanded-v2",
+      "case": "D",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        80,
+        10,
+        20
+      ],
+      "accepted_counts": [
+        80,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.8,
+        0.2
+      ],
+      "payload_bytes": 754,
+      "synthetic_state_sha256": "6721ad3dcb8d2d61ddca5e6ec9aae06dfafe32230b2383d6f2bcc7d6e1e693a3",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.05374609999853419,
+        0.05359119999957329
+      ],
+      "verification_s": [
+        0.09859350000078848,
+        0.10196390000055544
+      ],
+      "reference_s": 0.0002860999993572477
+    },
+    {
+      "profile": "readmission-minimal-v1",
+      "case": "A",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        20,
+        20,
+        20
+      ],
+      "accepted_counts": [
+        20,
+        20,
+        20
+      ],
+      "total": 60,
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "payload_bytes": 670,
+      "synthetic_state_sha256": "e8ecdcfbd00702f59899682a6a4f845159974ca6c9d986b8061c5f06edd627bb",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.05666969999947469,
+        0.05489339999985532
+      ],
+      "verification_s": [
+        0.11715930000173103,
+        0.10145659999943746
+      ],
+      "reference_s": 0.0003223999992769677
+    },
+    {
+      "profile": "readmission-minimal-v1",
+      "case": "B",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        50,
+        30,
+        20
+      ],
+      "accepted_counts": [
+        50,
+        30,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "payload_bytes": 670,
+      "synthetic_state_sha256": "13a084f90e8c070393fcf14c4ddfdcb8dac34f4250c3567937f59f15551d1aed",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.07697949999965203,
+        0.05583690000094066
+      ],
+      "verification_s": [
+        0.09970029999931285,
+        0.09322830000019167
+      ],
+      "reference_s": 0.0002977999993163394
+    },
+    {
+      "profile": "readmission-minimal-v1",
+      "case": "C",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        25,
+        10,
+        25
+      ],
+      "accepted_counts": [
+        25,
+        25
+      ],
+      "total": 50,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "payload_bytes": 670,
+      "synthetic_state_sha256": "149f985293bd9c1029ffe0fea50488208ca3fd3ecc6207dd55479011e32d4c11",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.04090410000026168,
+        0.03941149999991467
+      ],
+      "verification_s": [
+        0.07414239999889105,
+        0.08238530000016908
+      ],
+      "reference_s": 0.0003772999989450909
+    },
+    {
+      "profile": "readmission-minimal-v1",
+      "case": "D",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        80,
+        10,
+        20
+      ],
+      "accepted_counts": [
+        80,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.8,
+        0.2
+      ],
+      "payload_bytes": 670,
+      "synthetic_state_sha256": "8646b7d8f493104c575b78320392f7c014c108abb85f03155dc8998ef82462d2",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.03961350000099628,
+        0.043370200000936165
+      ],
+      "verification_s": [
+        0.07252320000043255,
+        0.07395340000039141
+      ],
+      "reference_s": 0.00023409999994328246
+    },
+    {
+      "profile": "readmission-expanded-v2",
+      "case": "A",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        20,
+        20,
+        20
+      ],
+      "accepted_counts": [
+        20,
+        20,
+        20
+      ],
+      "total": 60,
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "payload_bytes": 899,
+      "synthetic_state_sha256": "feca5df07bd59870572e0127e4f663c3f61eabd4196f24e4989c051d9f296686",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.07029159999910917,
+        0.06942800000069838
+      ],
+      "verification_s": [
+        0.16111500000079104,
+        0.12813590000041586
+      ],
+      "reference_s": 0.00046150000162015203
+    },
+    {
+      "profile": "readmission-expanded-v2",
+      "case": "B",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-b",
+        "sim-c"
+      ],
+      "expected_counts": [
+        50,
+        30,
+        20
+      ],
+      "accepted_counts": [
+        50,
+        30,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "payload_bytes": 899,
+      "synthetic_state_sha256": "f27896178a711e793f610559d216c645ee49ce4f04b6ba49141adb1f5ff921fe",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.07337229999939154,
+        0.07190600000103586
+      ],
+      "verification_s": [
+        0.14894060000005993,
+        0.13038760000017646
+      ],
+      "reference_s": 0.00046930000098655
+    },
+    {
+      "profile": "readmission-expanded-v2",
+      "case": "C",
+      "scenario": "iid-proxy",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        25,
+        10,
+        25
+      ],
+      "accepted_counts": [
+        25,
+        25
+      ],
+      "total": 50,
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "payload_bytes": 899,
+      "synthetic_state_sha256": "0a5ab65318af2b71d3bcf3a2ff56a213fb887aa9e11be3728a9e76e42fafe210",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.05124009999963164,
+        0.05313380000006873
+      ],
+      "verification_s": [
+        0.09672180000052322,
+        0.11365110000042478
+      ],
+      "reference_s": 0.00038219999987632036
+    },
+    {
+      "profile": "readmission-expanded-v2",
+      "case": "D",
+      "scenario": "quantity-skew",
+      "sites": [
+        "sim-a",
+        "sim-c"
+      ],
+      "expected_counts": [
+        80,
+        10,
+        20
+      ],
+      "accepted_counts": [
+        80,
+        20
+      ],
+      "total": 100,
+      "weights": [
+        0.8,
+        0.2
+      ],
+      "payload_bytes": 899,
+      "synthetic_state_sha256": "31cd702c92c3958a044e29cec9e88066ed49d82c4b51004869cb154c089b9f9a",
+      "identical": true,
+      "reference_match": true,
+      "verified_both": true,
+      "primary_s": [
+        0.05257469999924069,
+        0.051078800001050695
+      ],
+      "verification_s": [
+        0.09754350000002887,
+        0.09432979999837698
+      ],
+      "reference_s": 0.0003631999989011092
+    }
+  ]
+}
