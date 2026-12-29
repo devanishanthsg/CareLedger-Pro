@@ -1,0 +1,96 @@
+{
+  "boundaries": {
+    "genuine_access": false,
+    "matrix_reruns": 0,
+    "registry_writes": 0,
+    "research_fits": 0
+  },
+  "historical_task04": {
+    "cpu_s": 7.671875,
+    "matrix_s": 7.828634900000907,
+    "order": "ascending then descending",
+    "participation": "A/B full, C/D explicit partial, quorum two",
+    "policy": "m09-full-sample-v1",
+    "primary_calls": 40,
+    "primary_s": 2.2775120999995124,
+    "recomputations": 40,
+    "reference_batches": 20,
+    "reference_s": 0.006824599995525205,
+    "reproducible_pairs": 20,
+    "scope": "M09 Task 04 synthetic only, sequential local CPU",
+    "verification_calls": 40,
+    "verification_s": 4.248918400004186,
+    "verification_to_primary": 1.8655964111036316,
+    "windows_process_peak_working_set_bytes": 155021312
+  },
+  "limitations": [
+    "Trusted original evidence required",
+    "State digest excludes contributor provenance",
+    "Synthetic results only",
+    "G03 integration pending"
+  ],
+  "m08_commit": "5e0c1b10e4ff8680f7cf6e5f31019438c2971262",
+  "m08_manifest_sha256": "d840a4533cdc05d72c39dfca07384cd9f403c209a7e80eaf3a2da52c58ed83dd",
+  "module": "M09",
+  "peer_review": "pending",
+  "primary_payload_bytes": 29160,
+  "publication_sha256": {
+    "2a27ffbb50b9d886a2a936be2df11a97e1024704": {
+      "docs/m09/aggregation-specification.md": "4d862b7ba4bdf59534ef7064278d1734a026c0259b50fc79fc2bca6bfca839db",
+      "docs/m09/architecture.md": "9f4be76572073ce7bf247f4285abd3e42d91af2f3bf5017bf06be262d7ba14ad",
+      "docs/m09/task-01-implementation-report.md": "83972ed5b97972e19c2de174fbc191171caa224dcdea9adf237962e821049c6e",
+      "docs/m09/verification-plan.md": "aafb75d336cfd2a1b95c1091b8b5139c7688637993e5efa1b6c4341d4762e0da"
+    },
+    "d7861856d5c1439a632822e12ad206fbbe5448a5": {
+      "docs/m09/candidate-verification.md": "19364ebf487b5fdc414f996181741ff4bf828cf1f910ceafad36dd76a5b132c5",
+      "docs/m09/synthetic-verification-results.json": "7f4fabf2f4beef008eaddb0ca366fed31a2682027acb65390d29777533660942",
+      "docs/m09/task-04-implementation-report.md": "6a113852e31d1df65f4480ca29fdc734725102bfadd581647278164f8dfae539",
+      "federated_learning/candidate_verification.py": "aede3119e305951da4736d138ac80cfeb3c7f9e5c254c5a1a8a23139a6cb69bc",
+      "tests/m09_matrix.py": "3f8b1ceaf46a519625cd4c8d67dd8b4bb138dd572de82c8a7b158e6308560c75",
+      "tests/test_m09_candidate_verification.py": "a96915ded6f469263d1002eabf1eab82c2539b86f303e15567dfd45c220ff2a6"
+    },
+    "e7ef4b7f226937d78f9e0a75ea8177b8364255c3": {
+      "docs/m09/contribution-admission.md": "2a020a02b8353b29dd622c4bfa34b3234bd18684e810976bb08d6327d63499ee",
+      "docs/m09/task-02-implementation-report.md": "68d037169855e19c615e8882cf9111e82f3b456169b43b4ab3e8c2e47946d338",
+      "federated_learning/admission.py": "74276305905a51a1699aa0b508cab68a39d76a65d493c88452de22f82df7cacf",
+      "tests/test_federated_admission.py": "09ca918d2672ee2e69d6305324759a26d5e23c7914d7b48c951704830ef08567"
+    },
+    "fb0e10d0d46e97102196b93f363b506feca3cd00": {
+      "docs/m09/numerical-aggregation.md": "10b6c50b7d44de29a8840a0d6ab3275d4def759ebb4be5af4f12c7432d5a34f2",
+      "docs/m09/task-03-implementation-report.md": "a48500c34f4c8e58b504f99259e74d55231a450aa97e44ced4fbb49b2ac4a534",
+      "federated_learning/aggregation.py": "06acb4bde9f72b92bcdf91b3c058099f5d81170908cb5a4eef373a5e019c51c1",
+      "tests/test_federated_aggregation.py": "f2b928dc2548a493e59dac0105e153d5696c133fe63ba3b692195d0bdf6e9de4"
+    }
+  },
+  "regression": {
+    "discovered": 437,
+    "errors": 0,
+    "failed": 0,
+    "passed": 436,
+    "seconds": 58.699,
+    "skip": "NumericalMatrix.test_matrix_once",
+    "skipped": 1,
+    "success_rejection_pairs": {
+      "direct": [
+        39,
+        12
+      ],
+      "nested_reconstruction": [
+        28,
+        4
+      ],
+      "verification": [
+        3,
+        39
+      ]
+    }
+  },
+  "scope": "synthetic engineering closure",
+  "task": "05",
+  "task05_files_sha256": {
+    "docs/m09/m10-handover.md": "832eb680e8b7e538d8137770ef84644ce94aad08a01420eb2b7e47b0d8315f8b",
+    "docs/m09/module-closure-report.md": "b0623d2d9de6a33e7e4283f2a948c112c77f898609ce99aef1b0e8398e094cb9",
+    "docs/m09/task-05-implementation-report.md": "46d60c0643a7b071b1df196ff7ee090fe3e428422cf0f4b9dc4a57acb7ab4171",
+    "tests/test_m09_closure.py": "e8705da1cbd1379b8ea01ad036fc60f1255cd11bbe8a8eb3edd7be97245065f1"
+  }
+}
