@@ -1,0 +1,11 @@
+# Historical exposure review • M12 Task 01
+
+The review used tracked reports and metadata only. No source or partition replay was conducted on genuine records.
+
+- M01 acquisition, dictionary validation and dataset audits traversed source data before splitting. M02 applied eligibility, outcomes and grouping, constructed partitions and audited class and group counts. Authentication can traverse all studies including reserved observations.
+- [M03 closure](../m03/module-completion-report.md) documents feature-level overlap across splits. Original predictor groups can collapse to common encoded patterns. No feature selection from this audit was documented. Pattern grouping cannot establish patient isolation. Whole-patient readmission grouping still leaves correlated encounters within a partition.
+- [Diabetes](../m04/module-completion-report.md), [heart](../m05/module-completion-report.md) and [readmission](../m06/task-04-implementation-report.md) development used training and validation evidence. Historical test class inventories and sensitivity arithmetic do not establish model scoring.
+- M07 simulated allocations operated on training records. M08 used bounded local training. M09 aggregation and M10 registry work provide no evidence of test-based selection. See the [M10 handover](../m10/m11-handover.md).
+- [M11 reconciliation](../m11/task-04-stage-d.md), [closure](../m11/task-05-verification-report.md) and [handover](../m11/downstream-handover.md) record 351 fits, 10,930,185 visits, 216 aggregation calls, 117 validation evaluations, 135 logical references and zero reserved evaluations. The three optimization seeds share partitions. Validation reuse constrains interpretation.
+
+No documented previous reserved scoring, test-driven tuning or model selection was identified. Undocumented external access cannot be excluded. Require owner confirmation before genuine execution and halt for scientific review if contrary evidence appears. Describe these as reserved internal populations. Neither external clinical independence nor wholly unseen records can be established. Heart has only 44 reserved observations. Simulated quantity imbalance cannot establish distributional robustness.
