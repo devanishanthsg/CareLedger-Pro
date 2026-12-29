@@ -49,13 +49,22 @@ func matches(m Object, keys string, re *regexp.Regexp) bool {
 // The short development chain stores the accepted log in sequence order.
 // Latest model, signer cursor and identity indexes are projections of this log.
 type State struct {
-	Key    string
-	Height int64
-	Events []Object
+	network string
+	Key     string
+	Height  int64
+	Events  []Object
+}
+
+// The original prototype (including its retained snapshots) uses Chain.
+func (s State) chainID() string {
+	if s.network == "" {
+		return Chain
+	}
+	return s.network
 }
 
 func (s State) Document() Object {
-	return Object{"version": 1, "chain_id": Chain, "signer_id": Signer, "public_key": s.Key, "sequence": len(s.Events), "events": s.Events}
+	return Object{"version": 1, "chain_id": s.chainID(), "signer_id": Signer, "public_key": s.Key, "sequence": len(s.Events), "events": s.Events}
 }
 func (s State) AppHash() []byte {
 	x := sha256.Sum256(Domain("CLP/STATE/1", s.Document()))
@@ -71,7 +80,7 @@ func (s State) Apply(raw []byte, height int64) (State, string) {
 	if !fields(tx, "transaction_version chain_id event_id event_type signer_id sequence payload signature") || num(tx, "transaction_version") != 1 || !uuid.MatchString(str(tx, "event_id")) {
 		return s, "envelope"
 	}
-	if str(tx, "chain_id") != Chain {
+	if str(tx, "chain_id") != s.chainID() {
 		return s, "chain"
 	}
 	if str(tx, "signer_id") != Signer {
